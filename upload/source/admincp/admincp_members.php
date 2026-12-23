@@ -1928,9 +1928,9 @@ EOF;
 				$query = C::t('home_pic')->fetch_all_by_uid($member['uid']);
 				foreach($query as $value) {
 					$picids[] = $value['picid'];
-					deletepicfiles($value);
 				}
 				if(!empty($picids)) {
+					deletepicfiles($query);
 					C::t('common_moderate')->delete_moderate($picids, 'picid');
 				}
 				C::t('home_pic')->delete_by_uid($member['uid']);
@@ -2020,6 +2020,12 @@ EOF;
 				C::t('home_pokearchive')->delete_by_uid_or_fromuid($member['uid']);
 				// 論壇推廣清理
 				C::t('forum_promotion')->delete_by_uid($member['uid']);
+			}
+
+			if(in_array('avatar', $_GET['clear'])) {
+				loaducenter();
+				C::t('common_member'.$tableext)->update($member['uid'], array('avatarstatus'=>0));
+				uc_user_deleteavatar($member['uid']);
 			}
 
 			if($membercount) {
