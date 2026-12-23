@@ -31,14 +31,12 @@ Releases 頁面將僅提供正式版本的打包版，也建議使用。
 |
 [備用下載地址](https://www.dismall.com/thread-14660-1-1.html)
 
-### **免費協助安裝** 
+### **協助安裝** 
 
-為方便站長基於 Discuz! X 搭建網站，[Discuz! 應用程式中心](https://addon.dismall.com/) 為站長提供免費安裝 Discuz! X 的服務，詳情諮詢 QQ 1453650
-
+為方便站長基於 Discuz! X 搭建網站，[Discuz! 應用程式中心](https://addon.dismall.com/service-install.html) 為站長提供安裝 Discuz! X 的服務，詳情諮詢 QQ 1453650
 
 ### **安裝、升級指南**
 使用發佈版的使用者，查閱安裝包中的 readme.html 檔案，使用碼雲原版的使用者，檢視：[安裝指南](https://gitee.com/Discuz/DiscuzX/wikis/%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B?sort_id=3466132)、[升級指南](https://gitee.com/Discuz/DiscuzX/wikis/%E5%8D%87%E7%BA%A7%E6%96%B9%E6%B3%95?sort_id=9978)
-
 
 ### **相關網站**
  
@@ -65,8 +63,8 @@ Discuz! X 提供 3.5 的每日建構，在有提交的第二天早上，可以�
 ### **友情提示**
 - Git 版的 Release 版本號不再更新，但[正式版](https://gitee.com/Discuz/DiscuzX/attach_files)會更新
 - X3.2、X3.3、X3.4 已停更，無重大漏洞的情況下，將不再更新 X3.4 版本。請隨時關注更新清單，您可進行手動修補，讓自己的網站時刻保持最安全的狀態！
-- X3.5 已經於 2023 年 5 月 21 日切換為預設分支
-- X5.0 分支[點選這裡進入](https://gitee.com/Discuz/DiscuzX/tree/MitFrame/)
+- X3.5 分支將於 2026 年 5 月 4 日停更，無重大漏洞的情況下，將不再更新 X3.5 版本。請隨時關注[更新列表](https://gitee.com/Discuz/DiscuzX/commits/v3.5)，您可進行手動修補，讓自己的網站時刻保持最安全的狀態！
+- MitFrame 分支將於 2026 年 5 月 4 日切換為預設分支，當前分支不再接受 PR，有新的 PR 請提交至 [MitFrame 分支](https://gitee.com/Discuz/DiscuzX/tree/MitFrame/)
 
 ### 截圖
 ![系統資訊](./readme/screenshot.png "系統資訊截圖")
