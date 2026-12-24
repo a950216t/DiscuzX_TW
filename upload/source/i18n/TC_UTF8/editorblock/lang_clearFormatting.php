@@ -12,5 +12,5 @@ if(!defined('IN_DISCUZ')) {
 
 $lang = [
 	'name' => '清理格式',
-	'description' => '用於清理文本格式',
+	'description' => '用於清理文字格式',
 ];

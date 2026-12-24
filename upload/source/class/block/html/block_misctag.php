@@ -115,12 +115,12 @@ class block_misctag extends discuz_block {
 		return ['html' => '', 'data' => $list];
 	}
 	private function process_tags_by_hot_score($tags) {
-		// 检查是否有标签数据
+		// 檢查是否有標籤資料
 		if (empty($tags)) {
 			return [];
 		}
 
-		// 找出最大和最小的hot_score值
+		// 找出最大和最小的 hot_score 值
 		$maxHotScore = PHP_INT_MIN;
 		$minHotScore = PHP_INT_MAX;
 
@@ -130,7 +130,7 @@ class block_misctag extends discuz_block {
 			$minHotScore = min($minHotScore, $hotScore);
 		}
 
-		// 如果所有标签的hot_score都相同，将它们都设为中等大小和颜色
+		// 如果所有標籤的 hot_score 都相同，將它們都設為中等大小和顏色
 		if ($maxHotScore == $minHotScore) {
 			foreach ($tags as &$tag) {
 				$tag['size_level'] = 3;
@@ -139,15 +139,15 @@ class block_misctag extends discuz_block {
 			return $tags;
 		}
 
-		// 计算每个等级的区间宽度
+		// 計算每個等級的區間寬度
 		$range = $maxHotScore - $minHotScore;
 		$interval = $range / 5;
 
-		// 为每个标签分配等级
+		// 為每個標籤分配等級
 		foreach ($tags as &$tag) {
 			$hotScore = (int)$tag['hot_score'];
 
-			// 根据hot_score确定等级 (1-5)
+			// 根據 hot_score 確定等級 (1-5)
 			if ($hotScore >= $minHotScore && $hotScore < $minHotScore + $interval) {
 				$level = 1;
 			} elseif ($hotScore < $minHotScore + $interval * 2) {
@@ -160,7 +160,7 @@ class block_misctag extends discuz_block {
 				$level = 5;
 			}
 
-			// 添加等级信息到标签数据
+			// 新增等級資訊到標籤資料
 			$tag['size_level'] = $level;
 			$tag['color_level'] = $level;
 		}

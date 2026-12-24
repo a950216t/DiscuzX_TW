@@ -62,7 +62,7 @@ class table_home_doing_attachment extends discuz_table
 
 	public function insert($data, $return_insert_id = false, $replace = false, $silent = false, $null = false)
 	{
-		// $null 需要在取消兼容层后删除
+		// $null 需要在取消相容層後刪除
 		if (defined('DISCUZ_DEPRECATED')) {
 			throw new Exception('UnsupportedOperationException');
 		} else {
@@ -72,7 +72,7 @@ class table_home_doing_attachment extends discuz_table
 
 	public function fetch($id, $force_from_db = false, $null = false)
 	{
-		// $null 需要在取消兼容层后删除
+		// $null 需要在取消相容層後刪除
 		if (defined('DISCUZ_DEPRECATED')) {
 			throw new Exception('UnsupportedOperationException');
 		} else {
@@ -82,7 +82,7 @@ class table_home_doing_attachment extends discuz_table
 
 	public function fetch_all($ids, $force_from_db = false, $null1 = false, $null2 = false)
 	{
-		// $null 1~n 需要在取消兼容层后删除
+		// $null 1~n 需要在取消相容層後刪除
 		if (defined('DISCUZ_DEPRECATED')) {
 			throw new Exception('UnsupportedOperationException');
 		} else {
@@ -159,7 +159,7 @@ class table_home_doing_attachment extends discuz_table
 			if ($orderby) {
 				$orderby = 'ORDER BY ' . $orderby;
 			} else {
-				// 按displayorder字段排序，实现自定义排序
+				// 按 displayorder 欄位排序，實作自訂排序
 				$orderby = 'ORDER BY displayorder ASC, dateline ASC';
 			}
 			$isimage = $isimage === false ? '' : ' AND ' . DB::field('isimage', $isimage);

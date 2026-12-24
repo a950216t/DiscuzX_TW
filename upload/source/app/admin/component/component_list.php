@@ -13,7 +13,7 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /*
-扩充设置范例：
+擴充設定範例：
 [
  {"type": "text", "field": "f1", "name": "text1", "width": 80, "maxlen": "2,4"},
  {"type": "radio", "field": "f2", "name": "radio1"},
@@ -29,27 +29,27 @@ if(!defined('IN_DISCUZ')) {
 
 class component_list {
 
-	var $name = '自定义列表';
+	var $name = '自訂清單';
 
 	var $desc = '
 <pre>	
 [
 	{
-		"type": "类型", "field": "字段名", "name": "显示名称", "options": [
-			{"name":"显示名称","value":"值","default":"默认(bool)"}
+		"type": "類型", "field": "欄位名", "name": "顯示名稱", "options": [
+			{"name":"顯示名稱","value":"值","default":"預設(bool)"}
 			...
 		]
 	},
 	...
 ]
-type: 支持 text(文本)、radio(开关)、mradio(单选)、checkbox(复选)、select(下拉)、color(颜色)
-options: type 为 mradio、checkbox、select 时有效
-optionstype: type 为 select 时有效，可选值：groups(用户组)、forums(版块)、portalcat(门户分类)、extcredit(积分)
-field: 字段变量名称
-name: 字段显示名称
-width: 显示宽度
-maxlen: 最大长度，type 为 text、color 有效
-mask: 星号掩码，格式“s,l”，s=起始位，l=长度，type 为 text 有效
+type: 支援 text(文字)、radio(開關)、mradio(單選)、checkbox(複選)、select(下拉)、color(顏色)
+options: type 為 mradio、checkbox、select 時有效
+optionstype: type 為 select 時有效，可選值：groups(用戶組)、forums(版區)、portalcat(門戶分類)、extcredit(積分)
+field: 欄位變數名稱
+name: 欄位顯示名稱
+width: 顯示寬度
+maxlen: 最大長度，type 為 text、color 有效
+mask：星號遮罩，格式「s,l」，s=起始位，l=長度，type 為 text 有效
 </pre>
 	';
 
@@ -111,7 +111,7 @@ function addRow(id) {
 			$c++;
 		}
 		$addCols .= '{_col_'.$c.'_}<input type="text" name="'.$var['variable'].'[_order_][]" value="{_i_}" style="width: 50px;">{/_col_'.$c.'_}';
-		$var['type'] .= '</table><a href="javascript:;" onclick="addRow(\''.$_id.'\')" class="addtr">添加</a>';
+		$var['type'] .= '</table><a href="javascript:;" onclick="addRow(\''.$_id.'\')" class="addtr">增加</a>';
 		$var['type'] .= '<script type="text/html" id="row_'.$_id.'">'.$addCols.'</script>';
 		$var['widemode'] = true;
 	}

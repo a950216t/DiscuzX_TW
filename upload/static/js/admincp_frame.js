@@ -388,7 +388,7 @@ var _framemenu = (function () {
 		doane();
 	}
 
-	// 定义菜单结构
+	// 定義選單結構
 	function createContextMenu() {
 		var menu = document.createElement('ul');
 		menu.classList.add('context-menu');
@@ -403,7 +403,7 @@ var _framemenu = (function () {
 		return menu;
 	}
 
-	// 显示菜单
+	// 顯示選單
 	function showContextMenu(e) {
 		var frameid = e.target.id.replace('_tab', '');
 		var menu = createContextMenu();
@@ -531,32 +531,32 @@ var _framemenu = (function () {
 		}
 	}
 
-	// 监听滚轮事件
-	// 获取 tabs 容器
+	// 監聽滾輪事件
+	// 取得 tabs 容器
 	var tabsContainer = document.querySelector('.ifmcontainer #tabs');
 
-	// 绑定滚动事件
+	// 綁定捲動事件
 	tabsContainer.addEventListener('wheel', function (event) {
-		event.preventDefault(); // 阻止默认滚动行为
+		event.preventDefault(); // 阻止預設捲動行為
 
-		// 判断滚动方向
+		// 判斷捲動方向
 		if (event.deltaY > 0) {
-			// 向下滚动
+			// 向下捲動
 			rollPage("right", '#tabs');
 		} else if (event.deltaY < 0) {
-			// 向上滚动
+			// 向上捲動
 			rollPage("left", '#tabs');
 		}
 	});
 	$('favbar_list').addEventListener('wheel', function (event) {
-		event.preventDefault(); // 阻止默认滚动行为
+		event.preventDefault(); // 阻止預設捲動行為
 
-		// 判断滚动方向
+		// 判斷捲動方向
 		if (event.deltaY > 0) {
-			// 向下滚动
+			// 向下捲動
 			rollPage("right", '#favbar_list');
 		} else if (event.deltaY < 0) {
-			// 向上滚动
+			// 向上捲動
 			rollPage("left", '#favbar_list');
 		}
 	});
@@ -631,7 +631,7 @@ var _framemenu = (function () {
 		}
 	});
 
-	// tab拖拽部分 开始
+	// tab 拖曳部分 開始
 	document.getElementById('tabs').addEventListener('dragover', dragOverTab);
 	document.getElementById('tabs').addEventListener('drop', dropTab);
 
@@ -667,7 +667,7 @@ var _framemenu = (function () {
 		}
 	}
 
-	// tab拖拽部分 结束
+	// tab 拖曳部分 結束
 
 	function tabOnMain() {
 		if (!isleftmenu() || document.body.clientWidth < 575) {

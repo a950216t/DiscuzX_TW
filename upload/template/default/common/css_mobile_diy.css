@@ -1,4 +1,4 @@
-/* 原CSS */
+/* 原 CSS */
 #outerbox {width:970px;margin:auto}
 .float_left {margin:0 0 0 34px}
 .float_center {margin:auto}
@@ -26,11 +26,11 @@ body#space .frame, body#space .frame-tab {padding:0}
 .frame-tab .tabcontent {width:98%;border:1px solid #09f;margin:3px;float:left}
 .tabactivity {background:#FFF}
 .title .tmpbox {float:left}
-/* 拖拽及页面 DIY */
+/* 拖曳及頁面 DIY */
 .frame, .frame-tab {margin:10px 0;border-top:1px solid var(--dz-BOR-ed);border-bottom:1px solid var(--dz-BOR-ed);background:var(--dz-BG-0)}
 .title {padding:0 10px;height:32px;font-size:14px;font-weight:700;line-height:32px;overflow:hidden}
 .frame-title, .frametitle, .tab-title {background:var(--dz-BG-0)}
-/* 新的框架结构 */
+/* 新的框架結構 */
 .frame-1-1-l, .frame-1-1-1-l, .frame-1-1-1-c, .frame-2-1-l, .frame-1-2-l, .frame-3-1-l, .frame-1-3-l {float:left}
 .frame-1-1-r, .frame-1-1-1-r, .frame-2-1-r, .frame-1-2-r, .frame-3-1-r, .frame-1-3-r {float:right}
 .frame-1-1-l, .frame-1-1-r {width:49.9%}
@@ -39,7 +39,7 @@ body#space .frame, body#space .frame-tab {padding:0}
 .frame-3-1-l, .frame-1-3-r {width:74.9%}
 .frame-3-1-r, .frame-1-3-l {width:24.9%}
 /* End */
-/* X1 之前的框架结构 */
+/* X1 之前的框架結構 */
 .frame .mn {margin-bottom:0}
 .frame .sd {min-height:0}
 .frame-1-1 .col-r {float:right;width:49.9%}
@@ -58,7 +58,7 @@ body#space .frame, body#space .frame-tab {padding:0}
 .frame .frame-1-1-1 .col-l, .frame .frame-1-1-1 .col-c, .frame .frame-1-1-1 .col-r {padding:0;width:33%}
 .frame .frame-1-1 .col-l, .frame .frame-1-1 .col-r {width:49.9%}
 /* End */
-/* X5内置DIY模块样式兼容*/
+/* X5 內建 DIY 模組樣式相容*/
 .area {margin:0;min-height:10px;background:#ddf0df}
 .frame .column {padding:6px 15px}
 .frame .blocktitle, .frame .frame-title {height:44px;line-height:44px;font-size:16px;font-weight:600;border-bottom:1px solid var(--dz-BOR-ed)}

@@ -3,7 +3,7 @@ jQuery.extend({
 		try {
 			var reader = new FileReader();
 			var canvaszoom = false;
-			//×¢ÊÍ´ËÂß¼­£¬Ä¿Ç°ÍøÂç´ø¿í´óÁË£¬²»ÐèÒªÍ¼Æ¬Ñ¹Ëõ
+			//è¨»è§£æ­¤é‚è¼¯ï¼Œç›®å‰ç¶²è·¯é »å¯¬å¤§äº†ï¼Œä¸éœ€è¦åœ–ç‰‡å£“ç¸®
 			// if(s.maxfilesize && s.files[0].size > s.maxfilesize * 1024) {
 			// 	canvaszoom = true;
 			// }

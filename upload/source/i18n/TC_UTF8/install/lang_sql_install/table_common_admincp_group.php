@@ -14,12 +14,12 @@ $data = [[
     'cpgroupname' => '論壇管理員',
   ],[
     'cpgroupid' => '3',
-    'cpgroupname' => '圈子管理員',
+    'cpgroupname' => '群組管理員',
   ],[
     'cpgroupid' => '4',
     'cpgroupname' => '空間管理員',
   ],[
     'cpgroupid' => '5',
-    'cpgroupname' => '用戶管理員',
+    'cpgroupname' => '會員管理員',
   ],
 ];

@@ -31,7 +31,7 @@
             var dot = document.createElement('button');
             dot.type = 'button';
             dot.setAttribute('data-sg-slide-to', i);
-            dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张：' + (slides[i].querySelector('h2') ? slides[i].querySelector('h2').innerText : '精选内容'));
+            dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 張：' + (slides[i].querySelector('h2') ? slides[i].querySelector('h2').innerText : '精選內容'));
             dotsRoot.appendChild(dot);
             dots.push(dot);
         }

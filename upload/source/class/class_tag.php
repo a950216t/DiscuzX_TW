@@ -11,42 +11,42 @@ if(!defined('IN_DISCUZ')) {
 }
 
 class tag {
-	// 时间衰减系数 - 热度随时间衰减的速率
+	// 時間衰減係數 - 熱度隨時間衰減的速率
 	private const DECAY_FACTOR = 0.8;
 
-	// 基础热度值 - 新关联内容的初始热度
+	// 基础熱度值 - 新關聯內容的初始熱度
 	private const BASE_HOT_SCORE = 10;
 
-	// 热度计算时间窗口(小时)
+	// 熱度計算時間視窗（小時）
 	private const TIME_WINDOW = 72;
 
 	/**
-	 * 获取不同内容类型的权重
+	 * 取得不同內容類型的權重
 	 *
-	 * @param string $itemType 内容类型
-	 * @return float 权重值
+	 * @param string $itemType 內容類型
+	 * @return float 權重值
 	 */
 	private static function getContentWeight(string $itemType): float {
 		$weights = [
-			'tid' => 1.0,    // 主题
-			'pid' => 0.5,      // 回复
+			'tid' => 1.0,    // 主題
+			'pid' => 0.5,      // 回覆
 			'articleid' => 1.2,   // 文章
-			'commentid' => 0.5,   // 评论
-			'blogid' => 1.0,     // 日志
-			'doid' => 0.5,     // 记录
-			// 可以添加更多Discuz!内容类型
+			'commentid' => 0.5,   // 評論
+			'blogid' => 1.0,     // 日誌
+			'doid' => 0.5,     // 記錄
+			// 可以新增更多 Discuz!內容類型
 		];
 
 		return $weights[$itemType] ?? 1.0;
 	}
 
 	/**
-	 * 添加标签
+	 * 新增標籤
 	 *
-	 * @param string $tags 标签字符串
-	 * @param int $itemid 关联内容ID
-	 * @param string $idtype 内容类型
-	 * @param int $returnarray 返回格式
+	 * @param string $tags 標籤字串
+	 * @param int $itemid 關聯內容 ID
+	 * @param string $idtype 內容類型
+	 * @param int $returnarray 回傳格式
 	 * @return mixed
 	 */
 	public function add_tag($tags, $itemid, $idtype = 'tid', $returnarray = 0) {
@@ -83,14 +83,14 @@ class tag {
 						if(!table_common_tagitem::t()->select($tagid, $itemid, $idtype)) {
 							table_common_tagitem::t()->replace($tagid, $itemid, $idtype);
 
-							// 增加标签关联计数并触发热度计算
+							// 增加標籤關聯計數並觸發熱度計算
 							table_common_tag::t()->increase($tagid, ['related_count' => 1]);
 
-							// 异步更新热度，避免影响主线程性能
+							// 非同步更新熱度，避免影響主執行緒效能
 							//if(empty($_G['setting']['tag_hot_async']) || $_G['setting']['tag_hot_async'] != 1) {
 							self::update_tag_hot_score($tagid);
 							//} else {
-							//todo 使用Discuz!的任务队列机制异步更新热度
+							//todo 使用 Discuz!的任務佇列機制非同步更新熱度
 							//}
 						}
 					}
@@ -111,38 +111,38 @@ class tag {
 	}
 
 	/**
-	 * 更新标签热度值
+	 * 更新標籤熱度值
 	 *
-	 * @param int $tagId 标签ID
-	 * @return float|false 新的热度值，失败时返回false
+	 * @param int $tagId 標籤 ID
+	 * @return float|false 新的熱度值，失敗時回傳 false
 	 */
 	public static function update_tag_hot_score(int $tagId): float|false {
-		// 1. 获取当前标签信息
+		// 1. 取得目前標籤資訊
 		$tag = table_common_tag::t()->fetch_by_tagid($tagId);
 		if (empty($tag)) {
 			return false;
 		}
 
-		// 2. 获取上次更新时间
+		// 2. 取得上次更新時間
 		$lastUpdateTime = $tag['updated_at'] ?? 0;
 		$now = TIMESTAMP;
 
-		// 3. 如果是首次计算或上次更新时间超过时间窗口，则完全重新计算
+		// 3. 如果是首次計算或上次更新時間超過時間視窗，則完全重新計算
 		if (empty($lastUpdateTime) || ($now - $lastUpdateTime) > (self::TIME_WINDOW * 3600)) {
 			$hotScore = self::calculate_new_content_hot($tagId);
 		} else {
-			// 4. 否则，只计算上次更新后新增内容的热度
+			// 4. 否則，只計算上次更新後新增內容的熱度
 			$newContentHot = self::calculate_new_content_hot($tagId, $lastUpdateTime);
 
-			// 5. 计算旧热度的衰减值
+			// 5. 計算舊熱度的衰減值
 			$hoursDiff = ($now - $lastUpdateTime) / 3600;
 			$decayedHot = $tag['hot_score'] * pow(self::DECAY_FACTOR, $hoursDiff);
 
-			// 6. 合并新旧热度
+			// 6. 合併新舊熱度
 			$hotScore = round($decayedHot + $newContentHot, 2);
 		}
 
-		// 7. 更新标签热度值
+		// 7. 更新標籤熱度值
 		table_common_tag::t()->update($tagId, [
 			'hot_score' => $hotScore,
 			'updated_at' => $now
@@ -152,34 +152,34 @@ class tag {
 	}
 
 	/**
-	 * 计算新内容带来的热度
+	 * 計算新內容帶來的熱度
 	 *
-	 * @param int $tagId 标签ID
-	 * @param int $startTime 开始时间戳，默认为时间窗口开始时间
-	 * @return float 新内容带来的热度值
+	 * @param int $tagId 標籤 ID
+	 * @param int $startTime 開始時間戳，預設為時間視窗開始時間
+	 * @return float 新內容帶來的熱度值
 	 */
 	private static function calculate_new_content_hot(int $tagId, int $startTime = 0): float {
-		// 如果未指定开始时间，则使用时间窗口
+		// 如果未指定開始時間，則使用時間視窗
 		if (empty($startTime)) {
 			$startTime = TIMESTAMP - (self::TIME_WINDOW * 3600);
 		}
 
-		// 获取指定时间后的关联记录
+		// 取得指定時間後的關聯記錄
 		$records = table_common_tagitem::t()->fetch_all_by_tagid_and_time($tagId, $startTime);
 		$hotScore = 0;
 		$now = TIMESTAMP;
 
 		foreach ($records as $record) {
-			// 计算内容创建时间与当前时间的差值(小时)
+			// 計算內容建立時間與目前時間的差值（小時）
 			$hoursDiff = ($now - $record['created_at']) / 3600;
 
-			// 根据时间衰减计算热度贡献
+			// 根據時間衰減計算熱度貢獻
 			$timeFactor = pow(self::DECAY_FACTOR, $hoursDiff);
 
-			// 不同内容类型可以有不同的热度权重
+			// 不同內容類型可以有不同的熱度權重
 			$weight = self::getContentWeight($record['idtype']);
 
-			// 累加热度值
+			// 累加熱度值
 			$hotScore += self::BASE_HOT_SCORE * $timeFactor * $weight;
 		}
 
@@ -187,14 +187,14 @@ class tag {
 	}
 
 	/**
-	 * 批量更新标签热度(用于定时任务)
+	 * 批量更新標籤熱度（用於定時任務）
 	 *
-	 * @param int $limit 每次更新的标签数量
+	 * @param int $limit 每次更新的標籤數量
 	 * @param int $start 起始位置
-	 * @return int 更新的标签数量
+	 * @return int 更新的標籤數量
 	 */
 	public static function batch_update_tag_hot($limit = 100, $start = 0): int {
-		// 获取需要更新的标签ID列表(按热度排序，优先更新热门标签)
+		// 取得需要更新的標籤 ID 清單（按熱度排序，優先更新熱門標籤）
 		$tags = table_common_tag::t()->fetch_all_by_hot(NULL, $start, $limit, 'DESC');
 
 		$updatedCount = 0;
@@ -208,11 +208,11 @@ class tag {
 	}
 
 	/**
-	 * 初始化所有标签的热度值
-	 * 用于系统升级后首次计算热度
+	 * 初始化所有標籤的熱度值
+	 * 用於系統升級後首次計算熱度
 	 *
-	 * @param int $limit 每次处理的标签数量
-	 * @return int 处理的标签数量
+	 * @param int $limit 每次處理的標籤數量
+	 * @return int 處理的標籤數量
 	 */
 	public static function initialize_all_tag_hot($limit = 100): int {
 		$count = 0;
@@ -237,13 +237,13 @@ class tag {
 	}
 
 	/**
-	 * 更新标签字段
+	 * 更新標籤欄位
 	 *
-	 * @param string $tags 标签字符串
-	 * @param int $itemid 内容ID
-	 * @param string $idtype 内容类型
-	 * @param array $typeinfo 类型信息
-	 * @return string 更新后的标签字符串
+	 * @param string $tags 標籤字串
+	 * @param int $itemid 內容 ID
+	 * @param string $idtype 內容類型
+	 * @param array $typeinfo 類型資訊
+	 * @return string 更新後的標籤字串
 	 */
 	public function update_field($tags, $itemid, $idtype = 'tid', $typeinfo = []) {
 		if($idtype == 'tid') {
@@ -284,7 +284,7 @@ class tag {
 				$removedTags[] = $tagid;
 			}
 		}
-		// 更新被删除标签的热度
+		// 更新被刪除標籤的熱度
 		foreach($removedTags as $tagid) {
 			table_common_tag::t()->increase($tagid, ['related_count' => -1]);
 			self::update_tag_hot_score($tagid);

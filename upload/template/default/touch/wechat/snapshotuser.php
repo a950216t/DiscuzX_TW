@@ -9,7 +9,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: fangsong;
+            font-family: "Microsoft JhengHei", "PingFang TC", "PMingLiU", sans-serif;
             height: 60vh;
             margin: 0;
             background-color: #ffffff;
@@ -38,10 +38,10 @@
 <div class="container">
     <div>
         <img src="<!--{if $_G['style']['boardimg']}-->{$_G['style']['boardimg']}<!--{else}-->static/image/common/logo.png<!--{/if}-->" alt="Discuz！" style="width: 150px;height: auto;">
-        <h2>温馨提示</h2>
-        <p>为保证您的使用体验</p>
-        <p>请您点击下方"<span style="color: green;"><strong>使用完整服务</strong></span>"进行授权</p>
-        <p>本次授权将获取您的<span style="color: blue;">微信昵称、头像</span></p>
+        <h2>溫馨提示</h2>
+        <p>為確保您的使用體驗</p>
+        <p>請點選下方「<span style="color: green;"><strong>使用完整服務</strong></span>」進行授權</p>
+        <p>本次授權將取得您的<span style="color: blue;">微信暱稱、頭像</span></p>
     </div>
     <div>
         <img src="static/image/wechat/tip.png" alt="Discuz！" class="footer-tip">

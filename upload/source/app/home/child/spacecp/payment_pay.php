@@ -35,13 +35,13 @@ if(submitcheck('paysubmit')) {
 		showmessage('payment_type_no_exist', $_G['siteurl'].'home.php?mod=spacecp&ac=payment&op=pay&order_id='.$order_id, [], ['showdialog' => true, 'locationtime' => 3]);
 	}
 
-	// 记录本次使用的支付渠道，便于主动查单与对账（支付完成后会被 finish_order 覆盖为实际渠道）
+	// 記錄本次使用的支付渠道，便於主動查單與對帳（支付完成後會被 finish_order 覆蓋為實際渠道）
 	if($order['channel'] != $pay_channel) {
 		table_common_payment_order::t()->update($order_id, ['channel' => $pay_channel]);
 		$order['channel'] = $pay_channel;
 	}
 
-	// QQ 钱包 JSAPI 支付
+	// QQ 錢包 JSAPI 支付
 	if($pay_channel == 'qpay' && checkmobile() && str_contains($_SERVER['HTTP_USER_AGENT'], ' QQ') && str_contains($_SERVER['HTTP_USER_AGENT'], 'MQQBrowser')) {
 		$ec_qpay = table_common_setting::t()->fetch_setting('ec_qpay', true);
 		if($ec_qpay['jsapi']) {
@@ -95,7 +95,7 @@ if(submitcheck('paysubmit')) {
 	$title = dhtmlspecialchars($order['subject']);
 	include template('home/spacecp_payment_wxjsapi');
 } elseif($_GET['sop'] == 'status') {
-	// 前端轮询：主动向支付渠道查单，回调丢失时也能自动补单
+	// 前端輪詢：主動向支付渠道查單，回呼丟失時也能自動補單
 	$channel = daddslashes($_GET['channel'] ?? '');
 	if(!$channel) {
 		$channel = $order['channel'];

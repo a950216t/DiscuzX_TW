@@ -33,7 +33,7 @@ if(submitcheck('settingsubmit')) {
 	showsetting('setting_ranklist_index_cache_time', 'settingnew[ranklist][cache_time]', $setting['ranklist']['cache_time'], 'text');
 	showsetting('setting_ranklist_index_select', ['settingnew[ranklist][index_select]', [['all', cplang('dateline_all')], ['thismonth', cplang('thismonth')], ['thisweek', cplang('thisweek')], ['today', cplang('today')]]], $setting['ranklist']['index_select'], 'select');
 	showsetting('setting_ranklist_ignorefid', 'settingnew[ranklist][ignorefid]', $setting['ranklist']['ignorefid'], 'text');
-	// 新增 竞价排名开关和公告信息
+	// 新增 競價排名開關和公告資訊
 	showsetting('setting_ranklist_member_show', 'settingnew[ranklist][membershow]', $setting['ranklist']['membershow'], 'radio', 0, 1);
 	showsetting('setting_ranklist_member_show_announcement', 'settingnew[ranklist][membershowannouncement]', $setting['ranklist']['membershowannouncement'], 'textarea');
 	showtablefooter();

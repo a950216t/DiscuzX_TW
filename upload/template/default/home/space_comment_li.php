@@ -48,7 +48,7 @@
 		<!--{/if}-->
         <!--{if checkperm('managecomment')}-->
 			<!--{eval $value['ip'] = ip::to_display($value['ip']);}-->
-			<!-- Todo: 暂时找不到值的来源，临时处理。 -->
+			<!-- Todo: 暫時找不到值的來源，臨時處理。 -->
 			<span class="xg1 xw0">IP: $value[ip]:$value[port]</span>
 		<!--{/if}-->
 			<!--a href="home.php?mod=spacecp&ac=common&op=report&idtype=comment&id=$value[cid]&handlekey=reportcommenthk_{$value[cid]}" id="a_report_$value[cid]" onclick="showWindow(this.id, this.href, 'get', 0);">{lang report}</a-->

@@ -25,7 +25,7 @@ if(!$nocache && !$_G['setting']['ftp']['on']) {
 	}
 }
 
-//优化第三方云存储,流量不走服务器,减轻压力。
+//最佳化第三方雲端儲存，流量不走伺服器，減輕壓力。
 $oss = null;
 $oss_config = getglobal('setting/oss');
 if($_G['setting']['ftp']['on'] == 2) {

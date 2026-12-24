@@ -81,7 +81,7 @@ class account_discuz extends account_base {
 			showmessage('account_api_error', '', ['message' => ': '.$ret['ret'].', /authtoken']);
 		}
 
-		//获取访问用户身份
+		//取得瀏覽會員身份
 		$ret = $this->_request('/profile', array('uid' => $ret['data']['uid']));
 		if(!$ret || $ret['ret'] > 0) {
 			account_base::error_logger('discuz login failed: /profile ret='.($ret['ret'] ?? 'null'));

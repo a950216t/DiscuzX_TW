@@ -56,7 +56,7 @@ class table_common_stat extends discuz_table {
 	}
 
 	public function fetch_all($ids, $force_from_db = false, $null = '*') {
-		// $null 需要在取消兼容层后删除
+		// $null 需要在取消相容層後刪除
 		if(defined('DISCUZ_DEPRECATED')) {
 			throw new Exception('NotImplementedException');
 			return parent::fetch_all($ids, $force_from_db);

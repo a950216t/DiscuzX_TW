@@ -14,13 +14,13 @@ class editorblock_emoji {
 
 	var $version = '1.1.5';
 	var $name = 'name';
-	var $available = 1; // 默认启用状态 0:不启用 1:启用
-	var $columns = 0; //  默认是否支持多列 0:不支持 1:支持
+	var $available = 1; // 預設啟用狀態 0:不啟用 1:啟用
+	var $columns = 0; //  預設是否支援多列 0:不支援 1:支援
 	var $identifier = 'emoji';
 	var $description = 'description';
 	var $filename = 'emoji';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
-	var $type = '0'; // 0:数据类型 1:图片类型 2:附件类型 3:视频类型 4:音频类型 5:文件类型
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">雲諾</a>';
+	var $type = '0'; // 0:資料類型 1:圖片類型 2:附件類型 3:影片類型 4:音訊類型 5:檔案類型
 
 	function __construct() {
 
@@ -41,7 +41,7 @@ EOF;
 	}
 
 	/*
-	 * 结构(左顶头)：
+	 * 結構（左頂頭）：
 	 * 	{
 	 * 		emojis_$identifier: {
 	 * 			$identifier: {
@@ -58,39 +58,39 @@ EOF;
 		class: EmojiInlineTool,
 		config: {
 		    'editorid': 'editorjs',
-		    'title': '插入Emoji',
+		    'title': '插入 Emoji',
 		    'defaultLocale': 'zh-CN',
 		    'locales': {
 		      'zh-CN': { name: '简体中文', status: true },
 		      'zh-TW': { name: '繁體中文', status: true },
 		      'en': { name: 'English', status: true },
-		      'demo': { name: 'Demo语言', status: false }
+		      'demo': { name: 'Demo 語言', status: false }
 		    },
 		    i18n: {
 		       messages: {
 		          'demo': {
 			        categories: {
-			          'smileys-emotion': 'Demo 表情与情感',
-			          'people-body': 'Demo 人物与身体',
-			          'animals-nature': 'Demo 动物与自然',
-			          'food-drink': 'Demo 食物与饮料',
-			          'travel-places': 'Demo 旅行与地点',
-			          'activities': 'Demo 活动',
+			          'smileys-emotion': 'Demo 表情與情感',
+			          'people-body': 'Demo 人物與身體',
+			          'animals-nature': 'Demo 動物與自然',
+			          'food-drink': 'Demo 食物與飲料',
+			          'travel-places': 'Demo 旅行與地點',
+			          'activities': 'Demo 活動',
 			          'objects': 'Demo 物品',
-			          'symbols': 'Demo 符号',
-			          'flags': 'Demo 旗帜'
+			          'symbols': 'Demo 符號',
+			          'flags': 'Demo 旗幟'
 			        },
 			        skinTones: {
-			          'default': 'Demo 默认',
-			          'light': 'Demo 浅色',
-			          'medium-light': 'Demo 中浅色',
+			          'default': 'Demo 預設',
+			          'light': 'Demo 淺色',
+			          'medium-light': 'Demo 中淺色',
 			          'medium': 'Demo 中等',
 			          'medium-dark': 'Demo 中深色',
 			          'dark': 'Demo 深色'
 			        },
 			        statusMessages: {
-			          loading: 'Demo 加载中...',
-			          noEmoji: 'Demo 该分类下没有表情'
+			          loading: 'Demo 載入中...',
+			          noEmoji: 'Demo 該分類下沒有表情'
 			        }
 			  },
 		       },

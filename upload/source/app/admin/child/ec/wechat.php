@@ -98,7 +98,7 @@ if(!submitcheck('wechatsubmit')) {
 	if($wechatsettings['ec_wechat_version'] && $wechatsettings['appid'] && $wechatsettings['mch_id'] && $wechatsettings['v3_key'] && $wechatsettings['v3_private_key'] && $wechatsettings['v3_serial_no']) {
 		$payment = payment::get('wechat');
 		$result = $payment->v3_wechat_certificates();
-		// 记录本次刷新时间，避免回调侧在短时间内重复请求平台证书
+		// 記錄本次重新整理時間，避免回呼側在短時間內重複請求平台憑證
 		$wechatsettings['v3_certificates_time'] = TIMESTAMP;
 		if($result['code'] == 200 && !empty($result['data'])) {
 			$wechatsettings['v3_certificates'] = $result['data'];

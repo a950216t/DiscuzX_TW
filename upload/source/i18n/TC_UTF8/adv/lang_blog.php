@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'blog_name' => '空間 日誌廣告',
-	'blog_desc' => '展現方式: 日誌廣告顯示於日誌右方。',
+	'blog_name' => '空間 網誌廣告',
+	'blog_desc' => '展現方式：網誌廣告顯示於網誌右方。',
 	];
 

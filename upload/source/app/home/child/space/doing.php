@@ -24,7 +24,7 @@ $page = empty($_GET['page']) ? 0 : intval($_GET['page']);
 if($page < 1) $page = 1;
 $start = ($page - 1) * $perpage;
 
-// 评论分页参数
+// 評論分頁參數
 $comment_perpage = 10;
 $comment_page = empty($_GET['page_c']) ? 0 : intval($_GET['page_c']);
 if($comment_page < 1) $comment_page = 1;
@@ -118,7 +118,7 @@ if(empty($count)) {
 
 if($count) {
 	$query = table_home_doing::t()->fetch_all_search($start, $perpage, 1, $uids, '', $searchkey, '', '', '', 1, $doid, $f_index);
-	// 收集所有动态ID
+	// 收集所有動態 ID
 	foreach($query as $value) {
 		if($value['status'] == 0 || $value['uid'] == $_G['uid'] || $_G['adminid'] == 1) {
 			$all_doids[] = $value['doid'];
@@ -126,7 +126,7 @@ if($count) {
 			$pricount++;
 		}
 	}
-	// 批量查询点赞状态
+	// 批量查詢按讚狀態
 	$recommend_status = array();
 	if($_G['uid'] && !empty($all_doids)) {
 		$recommend_status = table_home_doing_recomend_log::t()->fetch_all_by_doids_uid($all_doids, $_G['uid']);
@@ -150,24 +150,24 @@ if($doid && is_numeric($doid)) {
 }
 
 
-// 查询记录对应的附件信息
+// 查詢記錄對應的附件資訊
 $attachments = [];
 if (!empty($all_doids)) {
 	$attach_list = table_home_doing_attachment::t()->fetch_all_by_id(0, 'doid', $all_doids);
 	foreach ($attach_list as $attach) {
-		// 视频等非图片附件不生成缩略图
+		// 影片等非圖片附件不產生縮圖
 		$attach['thumb'] = $attach['isimage'] ? getdiscuzimg('doing', $attach['aid'], 0, 140, 140) : '';
 		$attachments[$attach['doid']][] = $attach;
 	}
 }
-// 将附件信息添加到记录数据中
+// 將附件資訊新增到記錄資料中
 foreach ($dolist as &$dv) {
 	$dv['attachments'] = isset($attachments[$dv['doid']]) ? $attachments[$dv['doid']] : [];
 }
 unset($dv);
 
-// 列表页外透每条记录最热门的前3条一级评论（单条详情页无需外透，本身展示完整评论）
-// 注意：列表模式下 $doid 为 0（empty 默认值），标签页为数组，单条查看为正整数
+// 清單頁外透每條記錄最熱門的前 3 條一級評論（單條詳情頁無需外透，本身展示完整評論）
+// 注意：清單模式下 $doid 為 0（empty 預設值），標籤頁為陣列，單條檢視為正整數
 $hotcomment_count = [];
 if (empty($doid) && !empty($all_doids)) {
 	$hotcomments = table_home_docomment::t()->fetch_hot_top_by_doids($all_doids, 3);
@@ -183,22 +183,22 @@ if (empty($doid) && !empty($all_doids)) {
 	unset($dv);
 }
 
-// 处理评论
+// 處理評論
 $clist = [];
 $showdoinglist = [];
 $comment_multi = [];
 
-// 无论是单条动态还是多条动态列表，都初始化空的评论数组，点击按钮时异步加载
+// 無論是單條動態還是多條動態清單，都初始化空的評論陣列，點選按鈕時非同步載入
 $clist = [];
 $showdoinglist = [];
 $comment_multi = [];
 
-// 单条动态查看时，为分页链接做准备
+// 單條動態檢視時，為分頁連結做準備
 if($doid && is_numeric($doid)) {
-	// 只获取评论总数用于生成分页链接，评论数据通过ajax异步加载
+	// 只取得評論總數用於產生分頁連結，評論資料透過 ajax 非同步載入
 	$top_comment_count = intval(table_home_docomment::t()->count_top_by_doid($doid));
 	
-	// 生成评论分页链接
+	// 產生評論分頁連結
 	if($top_comment_count > $comment_perpage) {
 		$comment_url = "home.php?mod=space&do=doing&doid=$doid&page_c={page}";
 		$comment_multi[$doid] = multi($top_comment_count, $comment_perpage, $comment_page, $comment_url);
@@ -230,7 +230,7 @@ if($_G['uid'] != $space['uid'] && $space['username']) {
 $metakeywords = $navtitle;
 $metadescription = $navtitle;
 
-// 移动端列表页顶部内嵌发布框（微博式）所需的模板变量初始化
+// 行動版清單頁頂部內嵌發布框（微博式）所需的模板變數初始化
 $type = '';
 $id = 0;
 $topicid = 0;

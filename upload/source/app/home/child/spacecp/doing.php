@@ -19,8 +19,8 @@ if(!$_G['setting']['doingstatus']) {
 }
 
 /**
- * 读取记录上传限制设置（含默认值）
- * 设置项保存在 common_setting，可在 后台->设置->空间设置->记录设置 中修改
+ * 讀取記錄上傳限制設定（含預設值）
+ * 設定項儲存在 common_setting，可在 後台->設定->空間設定->記錄設定 中修改
  */
 if(!function_exists('doing_upload_limits')) {
 	function doing_upload_limits() {
@@ -39,7 +39,7 @@ if(!function_exists('doing_upload_limits')) {
 }
 
 /**
- * 校验单张记录图片是否合法，合法返回空字符串，否则返回错误语言键
+ * 校驗單張記錄圖片是否合法，合法回傳空字串，否則回傳錯誤語言鍵
  */
 if(!function_exists('doing_check_image_file')) {
 	function doing_check_image_file($file, $limits) {
@@ -108,7 +108,7 @@ if($_GET['op'] == 'delete') {
 		showmessage('docomment_error');
 	}
 
-	// 移动端单条详情页内联加载时只返回表单片段（不含整页头尾）
+	// 行動版單條詳情頁內聯載入時只回傳表單片段（不含整頁頭尾）
 	if(defined('IN_MOBILE') && !empty($_GET['fragment'])) {
 		include template('home/spacecp_doing_formfragment');
 	} else {
@@ -132,27 +132,27 @@ if($_GET['op'] == 'delete') {
 	$has_more = false;
 
 	if(empty($_GET['close'])) {
-		// 获取顶级评论总数
+		// 取得頂級評論總數
 		$top_comment_count = intval(table_home_docomment::t()->count_top_by_doid($doid));
 		
-		// 1. 获取分页的顶级评论
+		// 1. 取得分頁的頂級評論
 		$top_comments = table_home_docomment::t()->fetch_all_top_by_doid($doid, $comment_start, $comment_perpage);
 		$top_ids = array_column($top_comments, 'id');
 		
-		// 检查是否有更多评论（只有在列表页通过AJAX加载时才显示更多链接）
-		// 在单条动态详情页，通过URL参数判断，应该显示分页而不是更多链接
-		// 列表页AJAX请求：不包含page_c参数，显示"更多"链接
-		// 单条动态详情页AJAX请求：包含page_c参数，显示分页，不显示"更多"链接
+		// 檢查是否有更多評論（只有在清單頁透過 AJAX 載入時才顯示更多連結）
+		// 在單條動態詳情頁，透過 URL 參數判斷，應該顯示分頁而不是更多連結
+		// 清單頁 AJAX 請求：不包含 page_c 參數，顯示「更多」連結
+		// 單條動態詳情頁 AJAX 請求：包含 page_c 參數，顯示分頁，不顯示「更多」連結
 		$is_ajax_list = isset($_GET['inlist']);
 		$has_more = $is_ajax_list && $top_comment_count > $comment_perpage;
 		
-		// 2. 获取所有子评论
+		// 2. 取得所有子評論
 		$child_comments = table_home_docomment::t()->fetch_all_child_by_doid($doid);
 		
-		// 3. 合并评论
+		// 3. 合併評論
 		$all_comments = array_merge($top_comments, $child_comments);
 		
-		// 4. 构建评论映射表
+		// 4. 建置評論對應表
 		$comment_map = [];
 		$root_comments = [];
 		
@@ -170,26 +170,26 @@ if($_GET['op'] == 'delete') {
 			$count++;
 		}
 		
-		// 5. 构建评论树结构
+		// 5. 建置評論樹結構
 		$comment_tree = [];
 		foreach($comment_map as $comment_id => $comment) {
 			$parent_id = $comment['upid'];
 			if($parent_id == 0) {
-				// 根评论
+				// 根評論
 				$comment_tree[$comment_id] = $comment;
 				$comment_tree[$comment_id]['children'] = [];
 			} else {
-				// 子评论，添加到顶级评论的children数组中，形成扁平的二级结构
+				// 子評論，新增到頂級評論的 children 陣列中，形成扁平的二級結構
 				if(isset($comment_map[$parent_id])) {
 					$parent_comment = $comment_map[$parent_id];
 					
-					// 找到顶级父评论
+					// 找到頂級父評論
 					$top_parent_id = $parent_id;
 					while($top_parent_id > 0 && isset($comment_map[$top_parent_id]) && $comment_map[$top_parent_id]['upid'] > 0) {
 						$top_parent_id = $comment_map[$top_parent_id]['upid'];
 					}
 					
-					// 只有当顶级父评论是前10条根评论时，才显示当前子评论
+					// 只有當頂級父評論是前 10 條根評論時，才顯示目前子評論
 					if(in_array($top_parent_id, $top_ids)) {
 						$comment_tree[$top_parent_id]['children'][] = $comment;
 					}
@@ -197,10 +197,10 @@ if($_GET['op'] == 'delete') {
 			}
 		}
 		
-		// 6. 遍历评论树，生成评论列表
+		// 6. 走訪評論樹，產生評論清單
 		foreach($comment_tree as $root_id => $root_comment) {
 			
-			// 显示根评论
+			// 顯示根評論
 			$root_comment['layer'] = 0;
 			$root_comment['style'] = "padding-left:0em;";
 			$root_comment['class'] = '';
@@ -209,24 +209,24 @@ if($_GET['op'] == 'delete') {
 			$root_comment['reply_uid'] = 0;
 			$root_comment['avatar'] = avatar($root_comment['uid'], 'small', true);
 			$root_comment['dateline_formatted'] = dgmdate($root_comment['dateline'], 'u');
-			// 判断是否可以删除评论
+			// 判斷是否可以刪除評論
 			$root_comment['can_delete'] = ($root_comment['uid'] == $_G['uid'] || $doing_info['uid'] == $_G['uid'] || checkperm('managedoing'));
 			
-			// 移除高亮逻辑，因为$highlight和$space变量未初始化
+			// 移除高亮邏輯，因為$highlight和$space變數未初始化
 			// if($root_comment['id'] == $highlight && $root_comment['uid'] == $space['uid']) {
 			// 	$root_comment['style'] .= 'color:#F60;';
 			// }
 			
 			$list[] = $root_comment;
 			
-			// 显示子评论，只显示前3条，超过则提供展开/折叠功能
+			// 顯示子評論，只顯示前 3 條，超過則提供展開/折疊功能
 			if(!empty($root_comment['children'])) {
 				$child_count = count($root_comment['children']);
 				$show_child_count = 3;
 				$show_children = array_slice($root_comment['children'], 0, $show_child_count);
 				$hide_children = array_slice($root_comment['children'], $show_child_count);
 				
-				// 显示前3条子评论
+				// 顯示前 3 條子評論
 				foreach($show_children as $child_comment) {
 					$child_comment['layer'] = 2;
 					$child_comment['style'] = "padding-left:4em;";
@@ -235,16 +235,16 @@ if($_GET['op'] == 'delete') {
 					$child_comment['is_hidden'] = false;
 					$child_comment['avatar'] = avatar($child_comment['uid'], 'small', true);
 					$child_comment['dateline_formatted'] = dgmdate($child_comment['dateline'], 'u');
-					// 判断是否可以删除评论
+					// 判斷是否可以刪除評論
 					$child_comment['can_delete'] = ($child_comment['uid'] == $_G['uid'] || $doing_info['uid'] == $_G['uid'] || checkperm('managedoing'));
 					
-					// 设置回复信息：只有当回复的是其他子评论时，才显示回复信息
+					// 設定回覆資訊：只有當回覆的是其他子評論時，才顯示回覆資訊
 					$child_comment['reply_to_user'] = '';
 					$child_comment['reply_uid'] = 0;
 					
 					if($child_comment['upid'] > 0 && isset($comment_map[$child_comment['upid']])) {
 						$parent_comment = $comment_map[$child_comment['upid']];
-						// 只有当父评论也是子评论时，才显示回复信息
+						// 只有當父評論也是子評論時，才顯示回覆資訊
 						if($parent_comment['upid'] > 0) {
 							$child_comment['reply_to_user'] = $parent_comment['username'];
 							$child_comment['reply_uid'] = $parent_comment['uid'];
@@ -254,9 +254,9 @@ if($_GET['op'] == 'delete') {
 					$list[] = $child_comment;
 				}
 				
-				// 如果有隐藏的子评论，显示展开按钮
+				// 如果有隱藏的子評論，顯示展開按鈕
 				if(!empty($hide_children)) {
-					// 添加展开/折叠按钮
+					// 新增展開/折疊按鈕
 					$toggle_comment = array(
 						'id' => "toggle_{$root_id}",
 						'doid' => $root_comment['doid'],
@@ -276,7 +276,7 @@ if($_GET['op'] == 'delete') {
 					);
 					$list[] = $toggle_comment;
 					
-					// 添加隐藏的子评论
+					// 新增隱藏的子評論
 					foreach($hide_children as $child_comment) {
 						$child_comment['layer'] = 2;
 						$child_comment['style'] = "padding-left:2em; display: none;";
@@ -286,16 +286,16 @@ if($_GET['op'] == 'delete') {
 						$child_comment['root_id'] = $root_id;
 						$child_comment['avatar'] = avatar($child_comment['uid'], 'small', true);
 						$child_comment['dateline_formatted'] = dgmdate($child_comment['dateline'], 'u');
-						// 判断是否可以删除评论
+						// 判斷是否可以刪除評論
 						$child_comment['can_delete'] = ($child_comment['uid'] == $_G['uid'] || $doing_info['uid'] == $_G['uid'] || checkperm('managedoing'));
 						
-						// 设置回复信息：只有当回复的是其他子评论时，才显示回复信息
+						// 設定回覆資訊：只有當回覆的是其他子評論時，才顯示回覆資訊
 						$child_comment['reply_to_user'] = '';
 						$child_comment['reply_uid'] = 0;
 						
 						if($child_comment['upid'] > 0 && isset($comment_map[$child_comment['upid']])) {
 							$parent_comment = $comment_map[$child_comment['upid']];
-							// 只有当父评论也是子评论时，才显示回复信息
+							// 只有當父評論也是子評論時，才顯示回覆資訊
 							if($parent_comment['upid'] > 0) {
 								$child_comment['reply_to_user'] = $parent_comment['username'];
 								$child_comment['reply_uid'] = $parent_comment['uid'];
@@ -309,44 +309,44 @@ if($_GET['op'] == 'delete') {
 		}
 	}
 	
-	// 生成评论分页链接（只有在单条动态详情页AJAX请求时才显示）
+	// 產生評論分頁連結（只有在單條動態詳情頁 AJAX 請求時才顯示）
 	$comment_multi = array();
 	if (isset($_GET['page_c'])) {
 		if($top_comment_count > $comment_perpage) {
-			// 生成AJAX分页链接，指向当前的getcomment接口
+			// 產生 AJAX 分頁連結，指向目前的 getcomment 介面
 			$comment_url = "home.php?mod=spacecp&ac=doing&op=getcomment&doid=$doid&key=$key&page_c={page}";
 			$comment_multi[$doid] = multi($top_comment_count, $comment_perpage, $comment_page, $comment_url);
 			
-			// 修改分页链接的onclick事件，使其异步加载
-			// 使用正则表达式匹配并替换每个分页链接，处理包含ajaxtarget属性的情况
-			// 匹配所有分页链接，包括page_c=数字、page_c=空和没有page_c参数的情况
+			// 修改分頁連結的 onclick 事件，使其非同步載入
+			// 使用正則表達式匹配並替換每個分頁連結，處理包含 ajaxtarget 屬性的情況
+			// 匹配所有分頁連結，包括 page_c=數字、page_c=空和沒有 page_c 參數的情況
 			preg_match_all('/<a\s+href="([^"]*?)"[^>]*>/', $comment_multi[$doid], $matches);
 			if(!empty($matches[0])) {
 				foreach($matches[0] as $index => $full_match) {
 					$href = $matches[1][$index];
-					// 解析页码，处理不同情况：page_c=数字、page_c=空、没有page_c参数
-					$page_num = 1; // 默认第一页
+					// 解析頁碼，處理不同情況：page_c=數字、page_c=空、沒有 page_c 參數
+					$page_num = 1; // 預設第一頁
 					if(preg_match('/page_c=(\d+)/', $href, $page_match)) {
-						// 有明确的页码，如page_c=2
+						// 有明確的頁碼，如 page_c=2
 						$page_num = $page_match[1];
 					} elseif(strpos($href, 'page_c=') !== false) {
-						// page_c后面为空，如page_c=
+						// page_c 後面為空，如 page_c=
 						$page_num = 1;
 					}
-					// 生成新的链接，使用javascript:;和onclick事件，移除原有的href和ajaxtarget属性
+					// 產生新的連結，使用 javascript:;和 onclick 事件，移除原有的 href 和 ajaxtarget 屬性
 					$new_link = '<a href="javascript:;" onclick="docomment_get_page('.$doid.', \''.$key.'\', '.$page_num.');" data-page="'.$page_num.'">';
 					$comment_multi[$doid] = str_replace($full_match, $new_link, $comment_multi[$doid]);
 				}
 			}
 			
-			// 处理当前页的链接（通常是<span>标签）
+			// 處理目前頁的連結（通常是<span>標籤）
 			$comment_multi[$doid] = preg_replace('/<span[^>]*>(\d+)<\/span>/', '<span data-page="$1">$1</span>', $comment_multi[$doid]);
 		}
 	}
 	
-	// 检查是否是移动端请求，返回JSON数据
+	// 檢查是否是行動版請求，回傳 JSON 資料
 	if (defined('IN_MOBILE')) {
-		// 返回JSON数据，包含分页信息而非HTML
+		// 回傳 JSON 資料，包含分頁資訊而非 HTML
 		$response = array(
 			'list' => $list,
 			'count' => $count,
@@ -357,17 +357,17 @@ if($_GET['op'] == 'delete') {
 			'total_comments' => $top_comment_count
 		);
 
-		// 设置响应头为JSON
+		// 設定響應頭為 JSON
 		header('Content-Type: application/json; charset=utf-8');
 		echo json_encode($response);
 		dexit();
 	} else {
-		// 输出评论列表
+		// 輸出評論清單
 		include template('home/space_doing_comment_li');
 		dexit();
 	}
 } elseif($_GET['op'] == 'recommend') {
-	// 处理点赞请求
+	// 處理按讚請求
 	$doid = intval($_GET['doid']);
 	$uid = $_G['uid'];
 
@@ -383,12 +383,12 @@ if($_GET['op'] == 'delete') {
 	$exists = table_home_doing_recomend_log::t()->fetch_by_doid_uid($doid, $uid);
 
 	if($exists) {
-		// 取消点赞
+		// 取消按讚
 		table_home_doing::t()->update_recommendnum_by_doid(-1, $doid);
 		table_home_doing_recomend_log::t()->delete_by_doid_uid($doid, $uid);
 		$status = 0;
 	} else {
-		// 添加点赞
+		// 新增按讚
 		table_home_doing::t()->update_recommendnum_by_doid(1, $doid);
 		table_home_doing_recomend_log::t()->insert(array(
 			'doid' => $doid,
@@ -398,7 +398,7 @@ if($_GET['op'] == 'delete') {
 		$status = 1;
 	}
 
-	// 重新获取点赞数
+	// 重新取得按讚數
 	$doing = table_home_doing::t()->fetch($doid);
 	$recomends = $doing['recomends'];
 
@@ -406,7 +406,7 @@ if($_GET['op'] == 'delete') {
 		showmessage('doing_recommend_success', '', array(), array('status' => $status,'count' => $recomends));
 		exit();
 	}else{
-		// 直接返回JSON格式数据
+		// 直接回傳 JSON 格式資料
 		header('Content-Type: application/json');
 		echo json_encode(array(
 			'message' => 'doing_recommend_success',
@@ -423,7 +423,7 @@ if($_GET['op'] == 'delete') {
 		showmessage('no_privilege_doing', '', array(), array('login' => 1));
 	}
 
-	// 服务端强制校验：图片数量、单张尺寸、图片类型
+	// 伺服器端強制校驗：圖片數量、單張尺寸、圖片類型
 	$limits = doing_upload_limits();
 	$errkey = '';
 	if(empty($_FILES['Filedata']) || !is_array($_FILES['Filedata']) || is_array($_FILES['Filedata']['name'])) {
@@ -500,7 +500,7 @@ if($_GET['op'] == 'delete') {
 			}
 		}
 
-		// 构建结果
+		// 建置結果
 		if ($image) {
 			$result = [
 				'status' => 'success',
@@ -510,7 +510,7 @@ if($_GET['op'] == 'delete') {
 			$result = [
 				'status' => 'error',
 				'message' => 'Upload failed or no valid image found',
-				'debug_info' => $f // 仅用于调试，实际部署时应移除
+				'debug_info' => $f // 僅用於除錯，實際部署時應移除
 			];
 			
 			if(defined('IN_RESTFUL')) {
@@ -731,7 +731,7 @@ if($_GET['op'] == 'delete') {
 			break;
 
 		case 'thread':
-			//此段如果修改，须对应修改source/app/forum/extend/extend_thread_doing.php
+			//此段如果修改，須對應修改 source/app/forum/extend/extend_thread_doing.php
 			$feed_hash_data = "tid{$id}";
 
 			$thread = table_forum_thread::t()->fetch_thread($id);
@@ -813,7 +813,7 @@ if($_GET['op'] == 'delete') {
 				'username' => $sdoing['username'],
 				'dateline' => dgmdate($sdoing['dateline']),
 			];
-			// 查询记录对应的附件信息
+			// 查詢記錄對應的附件資訊
 			$attachment = table_home_doing_attachment::t()->fetch_max_image(0, 'doid', $id);
 			if($attachment) {
 				$arr['image'] = $arr['body_data']['image'] = getdiscuzimg('doing', $attachment['aid'], 0, 140, 140);
@@ -857,25 +857,25 @@ if($_GET['op'] == 'delete') {
 			$doing_status = 0;
 		}
 
-		// AT功能处理
+		// AT 功能處理
 		if($_G['group']['allowat']) {
 			$atlist = parse_at_user($message);
 			if($atlist) {
-				// 处理AT标签，生成链接
+				// 處理 AT 標籤，產生連結
 				$atsearch = [];
 				$atreplace = [];
 				foreach($atlist as $atuid => $atusername) {
 					$atsearch[] = '/@'.preg_quote($atusername, '/').' /i';
 					$atreplace[] = '<a href="home.php?mod=space&uid='.$atuid.'" class="atuser" target="_blank" c="1">@'.$atusername.'</a> ';
 
-					// 匹配新格式：@[用户名]（带方括号）
+					// 匹配新格式：@[會員名稱]（帶方括號）
 					$atsearch[] = '/@\['.preg_quote($atusername, '/').'\]/i';
 					$atreplace[] = '<a href="home.php?mod=space&uid='.$atuid.'" class="atuser" target="_blank" c="1">@'.$atusername.'</a> ';
 				}
 				$updated_message = preg_replace($atsearch, $atreplace, $message.' ', 1);
 				$updated_message = substr($updated_message, 0, strlen($updated_message) - 1);
 				
-				// 存储AT信息到fields字段
+				// 存儲 AT 資訊到 fields 欄位
 				$updatefields['at'] = $atlist;
 				$message = $updated_message;
 			}
@@ -898,14 +898,14 @@ if($_GET['op'] == 'delete') {
 		];
 		$newdoid = table_home_doing::t()->insert($setarr, 1);
 
-		// 标签提取和处理
+		// 標籤提取和處理
 		$class_tag = new tag();
 		$tags = '';
-		// 从消息中提取标签（假设标签格式为#标签名#）
+		// 從訊息中提取標籤（假設標籤格式為#標籤名#）
 		preg_match_all('/#([^#]+)#/', $message, $matches);
 		if (!empty($matches[1])) {
 			$tags = implode(',', $matches[1]) . ',';
-			// 添加标签关联
+			// 新增標籤關聯
 			if($tags) {
 				$tagsarr = $class_tag->add_tag($tags, $newdoid, 'doid',true);
 			}
@@ -914,7 +914,7 @@ if($_GET['op'] == 'delete') {
 			$updatefields['tags'] = $tagsarr;
 		}
 		if($atlist) {
-			// 发送通知给被AT的用户
+			// 傳送通知給被 AT 的會員
 			foreach($atlist as $atuid => $atusername) {
 				notification_add($atuid, 'at', 'at_doing', array('from_id' => $newdoid, 'from_idtype' => 'at', 'buyerid' => $_G['uid'], 'buyer' => $_G['username'], 'doid' => $newdoid));
 			}
@@ -936,7 +936,7 @@ if($_GET['op'] == 'delete') {
 			$imageaids = array_filter($imageaids);
 
 			if (!empty($imageaids)) {
-				// 仅允许绑定当前用户自己上传的、尚未关联记录的临时图片
+				// 僅允許綁定目前會員自己上傳的、尚未關聯記錄的臨時圖片
 				$validaids = [];
 				foreach ($imageaids as $aid) {
 					$attach = table_home_doing_attachment::t()->fetch_attachment('aid:'.$aid, $aid);
@@ -953,7 +953,7 @@ if($_GET['op'] == 'delete') {
 		if (!empty($_FILES)) {
 			$limits = doing_upload_limits();
 
-			// 规范化本次提交的图片文件列表（$_FILES['photos'] 为多文件结构）
+			// 規範化本次送出的圖片檔案清單（$_FILES['photos'] 為多檔案結構）
 			$photofiles = [];
 			if (!empty($_FILES['photos']) && is_array($_FILES['photos']['name'])) {
 				foreach ($_FILES['photos']['name'] as $k => $v) {
@@ -970,12 +970,12 @@ if($_GET['op'] == 'delete') {
 				}
 			}
 
-			// 已绑定临时图片数 + 本次上传图片数 不得超过数量上限
+			// 已綁定臨時圖片數 + 本次上傳圖片數 不得超過數量上限
 			if (count($photofiles) + count($imageaids) > $limits['imgmaxnum']) {
 				showmessage('doing_upload_image_too_many', '', ['num' => $limits['imgmaxnum']]);
 			}
 
-			// 单张图片类型与尺寸校验
+			// 單張圖片類型與尺寸校驗
 			foreach ($photofiles as $p) {
 				$errkey = doing_check_image_file($p, $limits);
 				if ($errkey) {
@@ -986,7 +986,7 @@ if($_GET['op'] == 'delete') {
 				}
 			}
 
-			// 视频校验：仅允许 1 个，且需在后台开启
+			// 影片校驗：僅允許 1 個，且需在後台開啟
 			$hasvideo = false;
 			if (!empty($_FILES['video']) && is_array($_FILES['video']) && !is_array($_FILES['video']['name'])
 				&& $_FILES['video']['name'] !== '' && $_FILES['video']['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -1003,7 +1003,7 @@ if($_GET['op'] == 'delete') {
 				$hasvideo = true;
 			}
 
-			// 仅将通过校验的文件交给上传类处理
+			// 僅將透過校驗的檔案交給上傳類處理
 			$files = [];
 			if (!empty($photofiles)) {
 				foreach (['name', 'type', 'tmp_name', 'error', 'size'] as $field) {
@@ -1018,25 +1018,25 @@ if($_GET['op'] == 'delete') {
 			$upload = new upload('doing');
 			$f = $upload->upload();
 
-			// 检查上传结果
+			// 檢查上傳結果
 			$photos = [];
 			if (!empty($f['photos'])) {
-				// 处理多图上传情况
+				// 處理多圖上傳情況
 				if (isset($f['photos'][0])) {
-					// 多图数组
+					// 多圖陣列
 					$photos = $f['photos'];
 				} else {
-					// 单图情况
+					// 單圖情況
 					$photos[] = $f['photos'];
 				}
 			}
 
-			// 保存图片信息到数据库
+			// 儲存圖片資訊到資料庫
 			if (!empty($photos)) {
 				foreach ($photos as $key => $value) {
 					if (!$value['attachment']) continue;
 
-					// 保存图片信息
+					// 儲存圖片資訊
 					table_home_doing_attachment::t()->insert_attachment([
 						'doid' => $newdoid,
 						'uid' => $_G['uid'],
@@ -1053,7 +1053,7 @@ if($_GET['op'] == 'delete') {
 				}
 			}
 
-			// 保存视频附件信息到数据库（isimage=0）
+			// 儲存影片附件資訊到資料庫（isimage=0）
 			if ($hasvideo && !empty($f['video']) && is_array($f['video']) && !empty($f['video']['attachment']) && empty($f['video']['error'])) {
 				$value = $f['video'];
 				table_home_doing_attachment::t()->insert_attachment([
@@ -1070,7 +1070,7 @@ if($_GET['op'] == 'delete') {
 					'displayorder' => 0
 				], true);
 
-				// 保存客户端截取的视频封面（DPlayer 默认读取「附件名.thumb.jpg」作为封面）
+				// 儲存用戶端截取的影片封面（DPlayer 預設讀取「附件名.thumb.jpg」作為封面）
 				if (!empty($_POST['videoposter']) && preg_match('/^data:image\/(?:jpeg|jpg|png);base64,([A-Za-z0-9+\/=]+)$/', trim($_POST['videoposter']), $pmatch)) {
 					$posterdata = base64_decode($pmatch[1], true);
 					if (strlen($posterdata) > 0) {
@@ -1082,7 +1082,7 @@ if($_GET['op'] == 'delete') {
 								dmkdir(dirname($thumbpath));
 							}
 							if (@file_put_contents($thumbpath, $posterdata)) {
-								// 远程附件时同步封面到 FTP
+								// 遠端附件時同步封面到 FTP
 								if (!empty($value['remote']) && $_G['setting']['ftp']['on']) {
 									ftpcmd('upload', 'doing/'.$thumbname);
 								}

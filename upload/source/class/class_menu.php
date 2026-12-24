@@ -23,33 +23,33 @@ class menu {
 
 	const newTemplate = '<?xml version="1.0" encoding="ISO-8859-1"?>
 <root>
-	<name><![CDATA[新平台]]></name>
-	<title><![CDATA[新平台]]></title>
+	<name><![CDATA[新平臺]]></name>
+	<title><![CDATA[新平臺]]></title>
 	<framecss><![CDATA[xxx.css]]></framecss>
 	<pagecss><![CDATA[ccc.css]]></pagecss>	
 	<logo><![CDATA[<a class="logo"><img src="static/image/admincp/logo.svg"></a>]]></logo>
 	<navbar><![CDATA[<form></form>]]></navbar>
-	<defaultId><![CDATA[默认首页的menuId]]></defaultId>
+	<defaultId><![CDATA[預設首頁的 menuId]]></defaultId>
 	<menu>
-		<menuId>主菜单1</menuId>
+		<menuId>主選單 1</menuId>
 		<sub>
 			<subId>action_operation_do1</subId>
-			<title>子菜单1</title>
+			<title>子功能表 1</title>
 		</sub>
 		<sub>
 			<subId>action_operation_do2</subId>
-			<title>子菜单2</title>
+			<title>子功能表 2</title>
 		</sub>
 	</menu>
 	<menu>
-		<menuId>主菜单2</menuId>
+		<menuId>主選單 2</menuId>
 		<sub>
 			<subId>plugin_id:pmod1</subId>
-			<title>子菜单3</title>
+			<title>子功能表 3</title>
 		</sub>
 		<sub>
 			<subId>plugin_id:pmod2</subId>
-			<title>子菜单4</title>
+			<title>子功能表 4</title>
 		</sub>
 	</menu>
 	<userdef><![CDATA[1]]></userdef>
@@ -156,7 +156,7 @@ class menu {
 		return $menuData;
 	}
 
-	// 补全平台菜单的 logo 与 navbar：未提供、或 logo 中不含图片时使用默认值，避免后台顶部用户信息显示错位
+	// 補全平臺選單的 logo 與 navbar：未提供、或 logo 中不含圖片時使用預設值，避免後台頂部會員資訊顯示錯位
 	private static function fixdefault(&$menuData) {
 		if(empty($menuData['logo']) || (stripos($menuData['logo'], '<img') === false && stripos($menuData['logo'], '<svg') === false)) {
 			$menuData['logo'] = self::defaultLogo;
@@ -166,11 +166,11 @@ class menu {
 		}
 	}
 
-	// 以平台表为准全量重建缓存里的 platform 列表。
-	// 平台注册/卸载过去是「改进程内 $_G['cache']['admin'] 再整份 savecache」，
-	// 一旦调用方没先 loadcache('admin')，单条写入就会把其它平台从缓存里挤掉，
-	// 之后又被平台管理页的旧值回填固化成 NULL（右上角「全部应用」只剩图标没有名字）。
-	// 因此写库后一律从库全量重建，顺带丢弃 NULL / 缺 name / 缺 menu 的坏条目。
+	// 以平臺表為準全量重建快取裡的 platform 清單。
+	// 平臺注冊/卸載過去是「改處理程式內 $_G['cache']['admin'] 再整份 savecache」，
+	// 一旦呼叫方沒先 loadcache('admin')，單條寫入就會把其它平臺從快取裡擠掉，
+	// 之後又被平臺管理頁的舊值回填固化成 NULL（右上角「全部應用」只剩圖示沒有名字）。
+	// 因此寫庫後一律從庫全量重建，順帶丟棄 NULL / 缺 name / 缺 menu 的壞條目。
 	public static function platform_refresh() {
 		global $_G;
 
@@ -191,18 +191,18 @@ class menu {
 			}
 			$platforms[$platform] = $menuData;
 		}
-		// system（框架自带后台）固定排在最前，不受显示顺序与注册先后影响
+		// system（框架自帶後台）固定排在最前，不受顯示順序與注冊先後影響
 		if(isset($platforms['system'])) {
 			$system = $platforms['system'];
 			unset($platforms['system']);
 			$platforms = ['system' => $system] + $platforms;
 		}
 
-		// 用严格比较：键顺序也算变更（system 必须始终在最前）
+		// 用嚴格比較：鍵順序也算變更（system 必須始終在最前）
 		if(isset($cache['platform']) && is_array($cache['platform']) && $cache['platform'] === $platforms) {
 			return $platforms;
 		}
-		// 进程内 admin 缓存不完整时以已存缓存为底，避免整份缓存被写成只剩 platform
+		// 處理程式內 admin 快取不完整時以已存快取為底，避免整份快取被寫成隻剩 platform
 		if(!isset($cache['platform'])) {
 			$stored = table_common_syscache::t()->fetch_syscache('admin');
 			if(is_array($stored)) {
@@ -215,7 +215,7 @@ class menu {
 		return $platforms;
 	}
 
-	// 缓存里的平台列表是否已损坏（NULL 条目 / 缺 name / 缺 menu），后台入口据此自愈
+	// 快取裡的平臺清單是否已損壞（NULL 條目 / 缺 name / 缺 menu），後台入口據此自愈
 	public static function platform_cache_broken() {
 		global $_G;
 

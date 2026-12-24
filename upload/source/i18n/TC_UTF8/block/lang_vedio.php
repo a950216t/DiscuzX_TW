@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'vedio_url' => '影片地址',
-	'vedio_width' => '影片寬度',
-	'vedio_height' => '影片高度',
+	'vedio_url' => '視訊影片網址',
+	'vedio_width' => '視訊影片寬度',
+	'vedio_height' => '視訊影片高度',
 	];

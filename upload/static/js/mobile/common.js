@@ -242,7 +242,7 @@ var dialog = {
 			.success(function(s) {
 				popup.open(s.lastChild.firstChild.nodeValue);
 				evalscript(s.lastChild.firstChild.nodeValue);
-				// 初始化弹窗中的 sort_sel 选择器
+				// 初始化彈窗中的 sort_sel 選擇器
 				if (typeof window.initAllSortSel === 'function') {
 					setTimeout(function() {
 						window.initAllSortSel();
@@ -277,7 +277,7 @@ var formdialog = {
 			.success(function(s) {
 				popup.open(s.lastChild.firstChild.nodeValue);
 				evalscript(s.lastChild.firstChild.nodeValue);
-				// 初始化弹窗中的 sort_sel 选择器
+				// 初始化彈窗中的 sort_sel 選擇器
 				if (typeof window.initAllSortSel === 'function') {
 					setTimeout(function() {
 						window.initAllSortSel();
@@ -388,10 +388,10 @@ function addImageZoomStyles() {
 		height: 100%;
 		background: rgba(0, 0, 0, 0.98);
 		z-index: 999999;
-		/* 防止页面缩放 */
+		/* 防止頁面縮放 */
 		touch-action: none;
 	}
-	/* 确保自动创建的弹窗容器也有足够高的z-index */
+	/* 確保自動建立的彈窗容器也有足夠高的 z-index */
 	#imgzoom_pop_popmenu {
 		z-index: 999999 !important;
 	}
@@ -791,7 +791,7 @@ function footlink() {
 function initdhnav(containerSelector = '#dhnavs_li', activeClass = 'mon', customOptions = {}) {
     const container = document.querySelector(containerSelector);
     if (!container) {
-        console.warn('Swiper容器不存在:', containerSelector);
+        console.warn('Swiper 容器不存在：', containerSelector);
         return null;
     }
 
@@ -853,11 +853,11 @@ function home_getgroup(gid) {
                 if (targetNames) {
                     targetNames.innerHTML += s + ',';
                 } else {
-                    console.warn('未找到ID为target_names的元素');
+                    console.warn('未找到 ID 為 target_names 的元素');
                 }
             })
             .catch(error => {
-                console.error('请求失败:', error);
+                console.error('請求失敗：', error);
             });
     }
 }
@@ -896,16 +896,16 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	}
 
 	const title = popup.querySelector('.title');
-	if (title) title.textContent = $L('select_datetime') || '选择日期时间';
+	if (title) title.textContent = $L('select_datetime') || '選擇日期時間';
 
 	const content = popup.querySelector('.discuz-calendar-content');
 	content.innerHTML = '';
 
-	// 日期区域
+	// 日期區域
 	const dateSection = document.createElement('div');
 	dateSection.style.marginBottom = '16px';
 
-	// 年份导航
+	// 年份導航
 	const yearRow = document.createElement('div');
 	yearRow.className = 'discuz-calendar-nav';
 
@@ -936,7 +936,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	yearRow.appendChild(nextYear);
 	dateSection.appendChild(yearRow);
 
-	// 月份导航
+	// 月份導航
 	const monthRow = document.createElement('div');
 	monthRow.className = 'discuz-calendar-nav';
 
@@ -975,7 +975,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	monthRow.appendChild(nextMonth);
 	dateSection.appendChild(monthRow);
 
-	// 星期标题
+	// 星期標題
 	const weekHeader = document.createElement('div');
 	weekHeader.className = 'discuz-calendar-week';
 	const weekDays = [$L('sun')||'日', $L('mon')||'一', $L('tue')||'二', $L('wed')||'三', $L('thu')||'四', $L('fri')||'五', $L('sat')||'六'];
@@ -986,20 +986,20 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	}
 	dateSection.appendChild(weekHeader);
 
-	// 日期网格
+	// 日期網格
 	const daysGrid = document.createElement('div');
 	daysGrid.className = 'discuz-calendar-days';
 	dateSection.appendChild(daysGrid);
 	content.appendChild(dateSection);
 
-	// 时间选择
+	// 時間選擇
 	if (addtime) {
 		const timeSection = document.createElement('div');
 		timeSection.className = 'discuz-calendar-time';
 
 		const timeLabel = document.createElement('div');
 		timeLabel.className = 'discuz-calendar-time-label';
-		timeLabel.textContent = $L('select_time') || '选择时间';
+		timeLabel.textContent = $L('select_time') || '選擇時間';
 		timeSection.appendChild(timeLabel);
 
 		const timeRow = document.createElement('div');
@@ -1009,7 +1009,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 		for (let h = 0; h < 24; h++) {
 			const opt = document.createElement('option');
 			opt.value = h;
-			opt.textContent = zerofill(h) + ($L('hour') || '时');
+			opt.textContent = zerofill(h) + ($L('hour') || '時');
 			if (h == selectedHour) opt.selected = true;
 			hourSelect.appendChild(opt);
 		}
@@ -1039,7 +1039,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	popup.classList.add('show');
 	lockBodyScroll(true);
 
-	// 绑定按钮事件
+	// 綁定按鈕事件
 	const cancelBtn = popup.querySelector('.btn-cancel');
 	const confirmBtn = popup.querySelector('.btn-confirm');
 
@@ -1136,8 +1136,8 @@ function createCalendarDom() {
 	popup.innerHTML = `
 		<div class="discuz-calendar-header">
 			<button class="btn-cancel">${$L('cancel') || '取消'}</button>
-			<div class="title">${$L('select_datetime') || '选择日期时间'}</div>
-			<button class="btn-confirm">${$L('confirm') || '确定'}</button>
+			<div class="title">${$L('select_datetime') || '選擇日期時間'}</div>
+			<button class="btn-confirm">${$L('confirm') || '確定'}</button>
 		</div>
 		<div class="discuz-calendar-content"></div>
 	`;
@@ -1247,7 +1247,7 @@ function zerofill(s) {
 		lockBodyScroll(true);
 		config.popupOpenTime = Date.now();
 
-		// 滚动到选中项（等弹窗动画完成 300ms）
+		// 捲動到選中項（等彈窗動畫完成 300ms）
 		setTimeout(() => {
 			scrollToSelected();
 		}, 350);
@@ -1262,7 +1262,7 @@ function zerofill(s) {
 			const wrapRect = wrap.getBoundingClientRect();
 			const itemRect = activeItem.getBoundingClientRect();
 			let scrollTop = optBox.scrollTop + (itemRect.top - wrapRect.top) - (wrapRect.height / 2) + (itemRect.height / 2);
-			// 限制在合法滚动范围内
+			// 限製在合法捲動範圍內
 			const maxScroll = optBox.scrollHeight - optBox.clientHeight;
 			scrollTop = Math.max(0, Math.min(scrollTop, maxScroll));
 			optBox.scrollTop = scrollTop;

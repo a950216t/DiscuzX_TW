@@ -68,7 +68,7 @@
 				const obj = this;
 				const cid = parseInt(obj.getAttribute('cid'), 10);
 
-				// 构建请求URL
+				// 建置請求 URL
 				const timestamp = Math.floor(Date.now() / 1000);
 				const random = Math.random() * 1000;
 				const url = 'misc.php?mod=darkroom&cid='+cid+'&ajaxdata=json&t='+parseInt((+new Date()/1000)/(Math.random()*1000));
@@ -79,15 +79,15 @@
 				obj.style.display = 'none';
 
 				try {
-					// 使用Fetch API发送请求
+					// 使用 Fetch API 傳送請求
 					const response = await fetch(url);
 
-					// 检查HTTP响应状态
+					// 檢查 HTTP 響應狀態
 					if (!response.ok) {
 						throw new Error('error: '+response.status);
 					}
 
-					// 解析JSON响应
+					// 解析 JSON 響應
 					const s = await response.json();
 
 					if (s && s.message) {
@@ -121,9 +121,9 @@
 						}
 					}
 				} catch (error) {
-					// 处理所有可能的错误（网络错误、JSON解析错误等）
+					// 處理所有可能的錯誤（網路錯誤、JSON 解析錯誤等）
 					console.error('error:', error);
-					// 出错时恢复按钮显示，允许用户重试
+					// 出錯時恢復按鈕顯示，允許會員重試
 					obj.style.display = 'block';
 				}
 			};

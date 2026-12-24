@@ -11,9 +11,9 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /**
- * 标签数据表操作类
+ * 標籤資料表操作類
  *
- * 提供标签的增删改查等功能
+ * 提供標籤的增刪改查等功能
  *
  * @package discuz_core
  * @subpackage table
@@ -23,9 +23,9 @@ if(!defined('IN_DISCUZ')) {
  */
 class table_common_tag extends discuz_table {
 	/**
-	 * 获取类的单例实例
+	 * 取得類的單例實例
 	 *
-	 * @return table_common_tag 单例对象
+	 * @return table_common_tag 單例物件
 	 */
 	public static function t() {
 		static $_instance;
@@ -36,9 +36,9 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 类构造函数
+	 * 類構造函式
 	 *
-	 * 初始化表名、主键和缓存前缀
+	 * 初始化表名、主鍵和快取前缀
 	 */
 	public function __construct() {
 		$this->_table = 'common_tag';
@@ -48,25 +48,25 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 通过标签ID获取标签信息
+	 * 透過標籤 ID 取得標籤資訊
 	 *
-	 * @param int $tagid 标签ID
-	 * @return array 标签数据数组，不存在则返回空数组
+	 * @param int $tagid 標籤 ID
+	 * @return array 標籤資料陣列，不存在則回傳空陣列
 	 */
 	public function fetch_by_tagid($tagid) {
 		return DB::fetch_first('SELECT * FROM %t WHERE tagid=%d', [$this->_table, $tagid]);
 	}
 
 	/**
-	 * 根据状态获取标签列表
+	 * 根據狀態取得標籤清單
 	 *
-	 * @param int|null $status 标签状态，NULL表示获取除3以外的所有状态
-	 * @param string $tagname 标签名搜索关键词
-	 * @param int $startlimit 起始位置，用于分页
-	 * @param int $count 返回数量，0表示不限制
-	 * @param bool $returncount 是否返回总数而不是列表
+	 * @param int|null $status 標籤狀態，NULL 表示取得除 3 以外的所有狀態
+	 * @param string $tagname 標籤名搜索關鍵詞
+	 * @param int $startlimit 起始位置，用於分頁
+	 * @param int $count 回傳數量，0 表示不限制
+	 * @param bool $returncount 是否回傳總數而不是清單
 	 * @param string $order 排序方式
-	 * @return array|int 标签数据数组或总数（根据$returncount参数决定）
+	 * @return array|int 標籤資料陣列或總數（根據 $returncount 參數決定）
 	 */
 	public function fetch_all_by_status($status = NULL, $tagname = '', $startlimit = 0, $count = 0, $returncount = 0, $order = '') {
 		if($status === NULL) {
@@ -86,14 +86,14 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 插入标签数据
+	 * 插入標籤資料
 	 *
-	 * @param array $data 标签数据数组
-	 * @param bool $return_insert_id 是否返回插入ID
-	 * @param bool $replace 是否使用REPLACE INTO
-	 * @param bool $silent 是否静默模式，忽略错误
-	 * @return int|bool 插入ID或布尔值（根据$return_insert_id参数决定）
-	 * @throws Exception 如果启用了DISCUZ_DEPRECATED常量
+	 * @param array $data 標籤資料陣列
+	 * @param bool $return_insert_id 是否回傳插入 ID
+	 * @param bool $replace 是否使用 REPLACE INTO
+	 * @param bool $silent 是否靜默模式，忽略錯誤
+	 * @return int|bool 插入 ID 或布爾值（根據 $return_insert_id 參數決定）
+	 * @throws Exception 如果啟用了 DISCUZ_DEPRECATED 常量
 	 */
 	public function insert($data, $return_insert_id = false, $replace = false, $silent = false) {
 		if(defined('DISCUZ_DEPRECATED')) {
@@ -106,11 +106,11 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 插入新标签
+	 * 插入新標籤
 	 *
-	 * @param string $tagname 标签名
-	 * @param int $status 标签状态，默认0
-	 * @return int 插入的标签ID
+	 * @param string $tagname 標籤名
+	 * @param int $status 標籤狀態，預設 0
+	 * @return int 插入的標籤 ID
 	 */
 	public function insert_tag($tagname, $status = 0) {
 		DB::query('INSERT INTO %t (tagname, status, related_count, hot_score, created_at) VALUES (%s, %d, 0, 0, %d)', [$this->_table, $tagname, $status, TIMESTAMP]);
@@ -118,10 +118,10 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 通过标签ID数组获取标签列表
+	 * 透過標籤 ID 陣列取得標籤清單
 	 *
-	 * @param array|int $ids 标签ID数组或单个ID
-	 * @return array 标签数据数组，键为标签ID
+	 * @param array|int $ids 標籤 ID 陣列或單個 ID
+	 * @return array 標籤資料陣列，鍵為標籤 ID
 	 */
 	public function get_byids($ids) {
 		if(empty($ids)) {
@@ -134,11 +134,11 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 通过标签名获取标签信息
+	 * 透過標籤名取得標籤資訊
 	 *
-	 * @param string $tagname 标签名
-	 * @param string $type 查询类型，'uid'表示获取状态为3的标签，其他表示获取状态小于3的标签
-	 * @return array 标签数据数组，不存在则返回空数组
+	 * @param string $tagname 標籤名
+	 * @param string $type 查詢類型，'uid'表示取得狀態為 3 的標籤，其他表示取得狀態小於 3 的標籤
+	 * @return array 標籤資料陣列，不存在則回傳空陣列
 	 */
 	public function get_bytagname($tagname, $type) {
 		if(empty($tagname)) {
@@ -149,11 +149,11 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 获取标签基本信息
+	 * 取得標籤基本資訊
 	 *
-	 * @param int $tagid 标签ID
-	 * @param string $tagname 标签名
-	 * @return array 标签基本信息数组，不存在则返回空数组
+	 * @param int $tagid 標籤 ID
+	 * @param string $tagname 標籤名
+	 * @return array 標籤基本資訊陣列，不存在則回傳空陣列
 	 */
 	public function fetch_info($tagid, $tagname = '') {
 		if(empty($tagid) && empty($tagname)) {
@@ -171,10 +171,10 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 通过标签ID数组删除标签
+	 * 透過標籤 ID 陣列刪除標籤
 	 *
-	 * @param array|int $ids 标签ID数组或单个ID
-	 * @return bool 是否删除成功
+	 * @param array|int $ids 標籤 ID 陣列或單個 ID
+	 * @return bool 是否刪除成功
 	 */
 	public function delete_byids($ids) {
 		if(empty($ids)) {
@@ -187,13 +187,13 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 按热度排序获取标签列表
+	 * 按熱度排序取得標籤清單
 	 *
-	 * @param int|null $status 标签状态，NULL表示获取除3以外的所有状态
-	 * @param int $startlimit 起始位置，用于分页
-	 * @param int $count 返回数量
-	 * @param string $order 排序方式，默认DESC
-	 * @return array 标签列表
+	 * @param int|null $status 標籤狀態，NULL 表示取得除 3 以外的所有狀態
+	 * @param int $startlimit 起始位置，用於分頁
+	 * @param int $count 回傳數量
+	 * @param string $order 排序方式，預設 DESC
+	 * @return array 標籤清單
 	 */
 	public function fetch_all_by_hot($status = NULL, $startlimit = 0, $count = 0, $order = 'DESC', $order_by = 'hot_score') {
 		if($status === NULL) {
@@ -210,10 +210,10 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 批量获取标签热度
+	 * 批量取得標籤熱度
 	 *
-	 * @param array $tagids 标签ID数组
-	 * @return array 标签热度信息，键为标签ID，值为热度分数
+	 * @param array $tagids 標籤 ID 陣列
+	 * @return array 標籤熱度資訊，鍵為標籤 ID，值為熱度分數
 	 */
 	public function fetch_hot_by_tagids($tagids) {
 		if(empty($tagids)) {
@@ -223,10 +223,10 @@ class table_common_tag extends discuz_table {
 	}
 
 	/**
-	 * 增加标签关联数据
+	 * 增加標籤關聯資料
 	 *
-	 * @param array|int $tagids 标签ID数组或单个ID
-	 * @param array $setarr 更新的字段数组，支持的字段：related_count
+	 * @param array|int $tagids 標籤 ID 陣列或單個 ID
+	 * @param array $setarr 更新的欄位陣列，支援的欄位：related_count
 	 */
 	public function increase($tagids, $setarr) {
 		$tagids = array_map('intval', (array)$tagids);

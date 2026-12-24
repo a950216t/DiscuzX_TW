@@ -132,7 +132,7 @@
 					popup.open(STATUSMSG[dataarr[2]] + sizelimit, 'alert');
 				}
 			};
-			if(typeof FileReader != 'undefined' && this.files[0]) {//note 支持html5上传新特性
+			if(typeof FileReader != 'undefined' && this.files[0]) {//note 支援 html5 上傳新特性
 				for (const file of this.files) {
 					var tmpfiles = [];
 					tmpfiles[0] = file;
@@ -174,7 +174,7 @@
 					popup.open(STATUSMSG[dataarr[2]] + sizelimit, 'alert');
 				}
 			};
-			if(typeof FileReader != 'undefined' && this.files[0]) {//note 支持html5上传新特性
+			if(typeof FileReader != 'undefined' && this.files[0]) {//note 支援 html5 上傳新特性
 				for (const file of this.files) {
 					var tmpfiles = [];
 					tmpfiles[0] = file;
@@ -252,7 +252,7 @@
 					popup.open(STATUSMSG[dataarr[2]] + sizelimit, 'alert');
 				}
 			};
-			if(typeof FileReader != 'undefined' && this.files[0]) {//note 支持html5上传新特性
+			if(typeof FileReader != 'undefined' && this.files[0]) {//note 支援 html5 上傳新特性
 				for (const file of this.files) {
 					if (file.type.startsWith('video/')) {
 						getFirstFrame(file, function(base64Image) {

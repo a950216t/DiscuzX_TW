@@ -15,7 +15,7 @@ class memory_common_session {
 
 	const DEFAULT_TTL = 43200;
 
-	// 一段公用LUA代码，用于基于sids array，逐个加载数据，并返回
+	// 一段公用 LUA 程式碼，用於基於 sids array，逐個載入資料，並回傳
 	const LUA_RETURN_DATA = <<<LUA
 	local rs = {}
 	for _, key in ipairs(sids) do
@@ -29,7 +29,7 @@ LUA;
 		$this->_pre_cache_key = 'common_session_';
 	}
 
-	// 在memory启用的情况下，直接从memory中读取
+	// 在 memory 啟用的情況下，直接從 memory 中讀取
 	public function fetch($sid, $ip = false, $uid = false) {
 		if(empty($sid)) {
 			return [];
@@ -45,22 +45,22 @@ LUA;
 	}
 
 	/*
-	 * memory下，基于以下几个SortedSet进行集合运算
-	 * 		idx_invisible_$invisible: SortedSet, member是sid, score是lastactivity
-	 * 		idx_uid_group_0: uid=0的SortedSet, member是sid, score是lastactivity，
-	 * 		idx_uid_group_1: uid>0的SortedSet, member是sid, score是lastactivity，
-	 * 		idx_lastactivity: SortedSet, member是sid, score是lastactivity
+	 * memory 下，基於以下幾個 SortedSet 進行集合運算
+	 * 		idx_invisible_$invisible: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_uid_group_0: uid=0 的 SortedSet, member 是 sid, score 是 lastactivity，
+	 * 		idx_uid_group_1: uid>0 的 SortedSet, member 是 sid, score 是 lastactivity，
+	 * 		idx_lastactivity: SortedSet, member 是 sid, score 是 lastactivity
 	 */
 	public function fetch_member($ismember = 0, $invisible = 0, $start = 0, $limit = 0) {
-		if($ismember < 1 || $ismember > 2) $ismember = 0; // $ismember只有0, 1, 2是合法值
-		if($invisible < 1 || $invisible > 2) $invisible = 0; // invisible只有0, 1, 2是合法值
+		if($ismember < 1 || $ismember > 2) $ismember = 0; // $ismember只有 0, 1, 2 是合法值
+		if($invisible < 1 || $invisible > 2) $invisible = 0; // invisible 只有 0, 1, 2 是合法值
 
 		list($ss, $ee) = $this->get_start_and_end($start, $limit);
-		($invisible == 2) ? $inv_idx = 0 : $inv_idx = 1; // $invisible == 2，相当于sql条件 invisible = 0
-		($ismember == 2) ? $uid_idx = 0 : $uid_idx = 1; // $ismember == 2，相当于sql条件 uid = 0
+		($invisible == 2) ? $inv_idx = 0 : $inv_idx = 1; // $invisible == 2，相當於 sql 條件 invisible = 0
+		($ismember == 2) ? $uid_idx = 0 : $uid_idx = 1; // $ismember == 2，相當於 sql 條件 uid = 0
 
-		// $ismember == 0，表示不使用uid条件，$invisible == 0，表示不使用invisible条件
-		if($ismember == 0 && $invisible == 0) { // 使用idx_lastactivity
+		// $ismember == 0，表示不使用 uid 條件，$invisible == 0，表示不使用 invisible 條件
+		if($ismember == 0 && $invisible == 0) { // 使用 idx_lastactivity
 			$script = <<<LUA
 			local prefix = ARGV[1]
 			local start = ARGV[2]
@@ -68,7 +68,7 @@ LUA;
 			local sids = redis.call('ZREVRANGE', prefix..'idx_lastactivity', start, stop)
 LUA;
 			$data = memory('eval', $script.self::LUA_RETURN_DATA, [$ss, $ee], 'fetch_member_1st', $this->_pre_cache_key);
-		} elseif($ismember == 0) { // 使用idx_invisible_xx
+		} elseif($ismember == 0) { // 使用 idx_invisible_xx
 			$script = <<<LUA
 			local prefix = ARGV[1]
 			local inv_idx = ARGV[2]
@@ -77,7 +77,7 @@ LUA;
 			local sids = redis.call('ZREVRANGE', prefix..'idx_invisible_'..inv_idx, start, stop)
 LUA;
 			$data = memory('eval', $script.self::LUA_RETURN_DATA, [$inv_idx, $ss, $ee], 'fetch_member_2nd', $this->_pre_cache_key);
-		} elseif($invisible == 0) { // 使用idx_uid_group_0/1
+		} elseif($invisible == 0) { // 使用 idx_uid_group_0/1
 			$script = <<<LUA
 			local prefix = ARGV[1]
 			local uid_idx = ARGV[2]
@@ -86,7 +86,7 @@ LUA;
 			local sids = redis.call('ZREVRANGE', prefix..'idx_uid_group_'..uid_idx, start, stop)
 LUA;
 			$data = memory('eval', $script.self::LUA_RETURN_DATA, [$uid_idx, $ss, $ee], 'fetch_member_3rd', $this->_pre_cache_key);
-		} else { // 对 idx_invisible_$inv_idx与idx_uid_group_$uid_idx 求交集
+		} else { // 對 idx_invisible_$inv_idx與 idx_uid_group_$uid_idx 求交集
 			global $_G;
 			$temp_uniq = substr(md5(substr(TIMESTAMP, 0, -3).substr($_G['config']['security']['authkey'], 3, -3)), 1, 8);
 			$script = <<<LUA
@@ -107,15 +107,15 @@ LUA;
 	}
 
 	/*
-	 * memory下，基于 idx_invisible_$invisible: SortedSet, member是sid, score是lastactivity
+	 * memory 下，基於 idx_invisible_$invisible: SortedSet, member 是 sid, score 是 lastactivity
 	 */
 	public function count_invisible($type = 1) {
 		return memory('zcard', 'idx_invisible_'.$type, $this->_pre_cache_key);
 	}
 
 	/*
-	 * memory时三种情况：
-	 * 		1. 无条件(所有行)：直接使用idx_lastactivity的大小
+	 * memory 時三種情況：
+	 * 		1. 無條件（所有行）：直接使用 idx_lastactivity 的大小
 	 * 		2. uid = 0: 使用 idx_uid_group_0 的大小
 	 * 		3. uid > 0: 使用 idx_uid_group_1 的大小
 	 */
@@ -128,19 +128,19 @@ LUA;
 	}
 
 	/*
-	 * 基于以下几种情况删除：
-	 * 		$sid，基于key直接删除: $prefix$sid
-	 * 		$lastactivity < $onlinehold: 基于 idx_lastactivity sortedset筛选
-	 * 		$uid = 0 and $ip = clientip and $lastactivity > $guestspan: 基于 idx_uid_group_0 sortedset筛选
-	 * 		$uid = $session['uid']: 基于uid set
-	 * 删除后要更新所有索引
-	 * 		idx_ip_$ipaddress: SortedSet，member是sid, score是lastactivity
-	 * 		idx_invisible_$invisible: SortedSet, member是sid, score是lastactivity
-	 * 		idx_fid_$fid: SortedSet, member是sid, score是lastactivity
-	 * 		idx_uid_group_0: uid=0的SortedSet, member是sid, score是lastactivity，
-	 * 		idx_uid_group_1: uid>0的SortedSet, member是sid, score是lastactivity，
-	 * 		idx_lastactivity: SortedSet, member是sid, score是lastactivity
-	 * 		idx_uid_$uid: Set, member是sid
+	 * 基於以下幾種情況刪除：
+	 * 		$sid，基於 key 直接刪除：$prefix$sid
+	 * 		$lastactivity < $onlinehold: 基於 idx_lastactivity sortedset篩選
+	 * 		$uid = 0 and $ip = clientip and $lastactivity > $guestspan: 基於 idx_uid_group_0 sortedset 篩選
+	 * 		$uid = $session['uid']: 基於 uid set
+	 * 刪除後要更新所有索引
+	 * 		idx_ip_$ipaddress: SortedSet，member 是 sid, score 是 lastactivity
+	 * 		idx_invisible_$invisible: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_fid_$fid: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_uid_group_0: uid=0 的 SortedSet, member 是 sid, score 是 lastactivity，
+	 * 		idx_uid_group_1: uid>0 的 SortedSet, member 是 sid, score 是 lastactivity，
+	 * 		idx_lastactivity: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_uid_$uid: Set, member 是 sid
 	 *
 	 */
 	public function delete_by_session($session, $onlinehold, $guestspan) {
@@ -148,8 +148,8 @@ LUA;
 		$onlinehold = time() - $onlinehold;
 		$guestspan = time() - $guestspan;
 
-		// 以下脚本，按原来SQL的条件逐个删除，记录删除的所有数据，之后利用删除的数据更新索引。
-		// 在脚本执行的过程中，前面删除过的数据，后面就获取不到数据，因此不会被加入到 rs 中，因此 rs 中是没有重复的数据的
+		// 以下腳本，按原來 SQL 的條件逐個刪除，記錄刪除的所有資料，之後利用刪除的資料更新索引。
+		// 在腳本執行的過程中，前面刪除過的資料，後面就取得不到資料，因此不會被加入到 rs 中，因此 rs 中是沒有重複的資料的
 		global $_G;
 		$temp_uniq = substr(md5(substr(TIMESTAMP, 0, -3).substr($_G['config']['security']['authkey'], 3, -3)), 1, 8);
 		$script = <<<LUA
@@ -236,13 +236,13 @@ LUA;
 
 		$sids = memory('smembers', 'idx_uid_'.$uid, $this->_pre_cache_key);
 		foreach($sids as $sid) {
-			return $this->get_data_by_pk($sid); // 返回第一个
+			return $this->get_data_by_pk($sid); // 回傳第一個
 		}
 		return false;
 	}
 
 	// $prefix_idx_uid_$uid: Set
-	// $uids 可能是 array，多个uid
+	// $uids 可能是 array，多個 uid
 	public function fetch_all_by_uid($uids, $start = 0, $limit = 0) {
 		if(empty($uids)) {
 			return [];
@@ -281,13 +281,13 @@ LUA;
 	}
 
 	// $prefix_idx_uid_$uid: Set
-	// 一个UID如果对应多个SID，都更新
+	// 一個 UID 如果對應多個 SID，都更新
 	public function update_by_uid($uid, $data) {
 		if(!($uid = dintval($uid)) || empty($data) || !is_array($data)) {
 			return 0;
 		}
 
-		// 先把所有UID对应的数据取出来
+		// 先把所有 UID 對應的資料取出來
 		$script = <<<LUA
 		local prefix = ARGV[1]
 		local uid = ARGV[2]
@@ -299,7 +299,7 @@ LUA;
 		memory('pipeline');
 		foreach($items as $olditem) {
 			$sid = $olditem['sid'];
-			$data['sid'] = $sid;        // $data中可能没有sid
+			$data['sid'] = $sid;        // $data中可能沒有 sid
 			memory('hmset', $sid, $data, 0, $this->_pre_cache_key);
 			memory('expire', $sid, self::DEFAULT_TTL, prefix: $this->_pre_cache_key);
 			$this->update_memory_index($sid, $data, $olditem);
@@ -308,18 +308,18 @@ LUA;
 	}
 
 	public function update_max_rows($max_rows) {
-		// 使用memory时不支持(无需)设置最大行数
+		// 使用 memory 時不支援（無需）設定最大行數
 		return TRUE;
 	}
 
 	public function clear() {
-		// 使用memory时不支持清除操作
-		// 现在只有admincp_setting中一处，在调用了update_max_rows之后，可能调用此操作
-		// memory中不支持max_rows设置，因此也不在此处支持clear操作
+		// 使用 memory 時不支援清除操作
+		// 現在只有 admincp_setting 中一處，在呼叫了 update_max_rows 之後，可能呼叫此操作
+		// memory 中不支援 max_rows 設定，因此也不在此處支援 clear 操作
 		return TRUE;
 	}
 
-	// $prefix_idx_fid_$fid: SortedSet, member是sid, score是lastactivity
+	// $prefix_idx_fid_$fid: SortedSet, member 是 sid, score 是 lastactivity
 	public function count_by_fid($fid) {
 		$fid = dintval($fid);
 		if(!$fid) return 0;
@@ -340,7 +340,7 @@ LUA;
 		return $data;
 	}
 
-	// $prefix_idx_fid_$fid: SortedSet, member是sid, score是lastactivity
+	// $prefix_idx_fid_$fid: SortedSet, member 是 sid, score 是 lastactivity
 	public function fetch_all_by_fid($fid, $limit = 12) {
 		$fid = dintval($fid);
 		if(!$fid) return [];
@@ -380,13 +380,13 @@ LUA;
 		return $result;
 	}
 
-	// $prefix_idx_ip_$ipaddress: SortedSet，member是sid, score是lastactivity
+	// $prefix_idx_ip_$ipaddress: SortedSet，member 是 sid, score 是 lastactivity
 	public function count_by_ip($ip) {
 		if(empty($ip)) return 0;
 		return memory('zcard', 'idx_ip_'.$ip, $this->_pre_cache_key);
 	}
 
-	// $prefix_idx_ip_$ipaddress: SortedSet，member是sid, score是lastactivity
+	// $prefix_idx_ip_$ipaddress: SortedSet，member 是 sid, score 是 lastactivity
 	public function fetch_all_by_ip($ip, $start = 0, $limit = 0) {
 		if(empty($ip)) return [];
 
@@ -421,28 +421,28 @@ LUA;
 	}
 
 	/*
-	 * 维护索引
-	 * 以下几个索引：
-	 * 		idx_ip_$ipaddress: SortedSet，member是sid, score是lastactivity
-	 * 		idx_invisible_$invisible: SortedSet, member是sid, score是lastactivity
-	 * 		idx_fid_$fid: SortedSet, member是sid, score是lastactivity
-	 * 		idx_uid_group_0: uid=0的SortedSet, member是sid, score是lastactivity，
-	 * 		idx_uid_group_1: uid>0的SortedSet, member是sid, score是lastactivity，
-	 * 		idx_lastactivity: SortedSet, member是sid, score是lastactivity
-	 * 		idx_uid_$uid: Set, member是sid
+	 * 維護索引
+	 * 以下幾個索引：
+	 * 		idx_ip_$ipaddress: SortedSet，member 是 sid, score 是 lastactivity
+	 * 		idx_invisible_$invisible: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_fid_$fid: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_uid_group_0: uid=0 的 SortedSet, member 是 sid, score 是 lastactivity，
+	 * 		idx_uid_group_1: uid>0 的 SortedSet, member 是 sid, score 是 lastactivity，
+	 * 		idx_lastactivity: SortedSet, member 是 sid, score 是 lastactivity
+	 * 		idx_uid_$uid: Set, member 是 sid
 	 */
 	private function update_memory_index($sid, $newdata, $olddata = []) {
-		if(!empty($olddata) && !isset($olddata['lastactivity'])) { // 如果有原数据，则原数据中必须有lastactivity
+		if(!empty($olddata) && !isset($olddata['lastactivity'])) { // 如果有原資料，則原資料中必須有 lastactivity
 			return;
 		}
-		if(!empty($olddata) && !isset($newdata['lastactivity'])) { // 如果有原数据，但新数据中没有lastactivity，则使用原有的lastactivity
+		if(!empty($olddata) && !isset($newdata['lastactivity'])) { // 如果有原資料，但新資料中沒有 lastactivity，則使用原有的 lastactivity
 			$newdata['lastactivity'] = $olddata['lastactivity'];
 		}
 		foreach($newdata as $col => $value) {
-			// 只针对以下建立索引
+			// 只針對以下建立索引
 			if(!in_array($col, ['ip', 'uid', 'fid', 'lastactivity', 'invisible'])) continue;
-			if(isset($olddata[$col])) { // 从原index中将sid删除
-				if($olddata[$col] === $value && $olddata['lastactivity'] === $newdata['lastactivity']) { // 新旧值相等，且score也没变，则不处理
+			if(isset($olddata[$col])) { // 從原 index 中將 sid 刪除
+				if($olddata[$col] === $value && $olddata['lastactivity'] === $newdata['lastactivity']) { // 新舊值相等，且 score 也沒變，則不處理
 					continue;
 				}
 				switch($col) {
@@ -466,7 +466,7 @@ LUA;
 						continue 2;
 				}
 			}
-			// 在新index中加入sid
+			// 在新 index 中加入 sid
 			switch($col) {
 				case 'ip':
 				case 'fid':
@@ -491,7 +491,7 @@ LUA;
 	}
 
 	/*
-	 * 将以下调用的结果处理成arry返回
+	 * 將以下呼叫的結果處理成 arry 回傳
 	 * 	redis.call("hmget", key, "sid", "ip", "uid", "username", "groupid", "invisible", "action", "lastactivity", "lastolupdate", "fid", "tid")
 	 */
 	private function array_from_memory_result($data) {
@@ -515,7 +515,7 @@ LUA;
 	}
 
 	/*
-	 * 根据sid返回所有数据
+	 * 根據 sid 回傳所有資料
 	 */
 	private function get_data_by_pk($sid) {
 		$data = memory('hgetall', $sid, $this->_pre_cache_key);
@@ -523,8 +523,8 @@ LUA;
 	}
 
 	/*
-	 * 从$start和$limit计算start和end
-	 * 当$limit为0时，$start参数表示limit
+	 * 從 $start 和 $limit 計算 start 和 end
+	 * 當 $limit 為 0 時，$start 參數表示 limit
 	 */
 	private function get_start_and_end($start, $limit) {
 		$limit = intval($limit > 0 ? $limit : 0);

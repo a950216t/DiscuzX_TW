@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 /**
  * QQ
- * 成员管理
+ * 成員管理
  */
 class qq_user {
 	private $token;
@@ -24,14 +24,14 @@ class qq_user {
 	}
 
 	/**
-	 * 设置token
+	 * 設定 token
 	 */
 	public function setToken($token = NULL) {
 		$this->token = $token;
 	}
 
 	/**
-	 * 获取token
+	 * 取得 token
 	 */
 	public function getToken() {
 		return $this->token;
@@ -42,7 +42,7 @@ class qq_user {
 	}
 
 	/**
-	 * 获取访问用户身份
+	 * 取得瀏覽會員身份
 	 * @return array|mixed
 	 */
 	public function getOpenid() {
@@ -54,7 +54,7 @@ class qq_user {
 	}
 
 	/**
-	 * 获取访问用户身份
+	 * 取得瀏覽會員身份
 	 * @return array|mixed
 	 */
 	public function getAuthUser($openid) {

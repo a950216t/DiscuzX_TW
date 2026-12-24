@@ -450,7 +450,7 @@ function block_template($bid) {
 								$ftp = &discuz_ftp::instance();
 								$ftp->connect();
 								if($ftp->connectid && $ftp->ftp_size($thumbpath) > 0) {
-									$picflag = 1; //common_block_pic表中的picflag标识（0本地，1远程）
+									$picflag = 1; //common_block_pic 表中的 picflag 標識（0 本機，1 遠端）
 									$_G['block_makethumb'] = true;
 									@unlink($_G['setting']['attachdir'].'./'.$thumbpath);
 									table_common_block_item::t()->update($itemid, ['picflag' => 2]);
@@ -459,19 +459,19 @@ function block_template($bid) {
 									$image->Thumb($replacevalue, $thumbpath, $block['picwidth'], $block['picheight'], 2);
 									if(file_exists($_G['setting']['attachdir'].'./'.$thumbpath)) {
 										if(ftpperm(fileext($thumbpath), filesize($_G['setting']['attachdir'].'./'.$thumbpath)) && $ftp->upload($_G['setting']['attachdir'].'/'.$thumbpath, $thumbpath)) {
-											$picflag = 1; //common_block_pic表中的picflag标识（0本地，1远程）
+											$picflag = 1; //common_block_pic 表中的 picflag 標識（0 本機，1 遠端）
 											$_G['block_makethumb'] = true;
 											@unlink($_G['setting']['attachdir'].'./'.$thumbpath);
 											table_common_block_item::t()->update($itemid, ['picflag' => 2]);
 											$replacevalue = (preg_match('/^https?:\/\//is', $thumbpath) ? '' : $_G['setting']['ftp']['attachurl']).$thumbpath;
 										} else {
-											$picflag = 0; //common_block_pic表中的picflag标识（0本地，1远程）
+											$picflag = 0; //common_block_pic 表中的 picflag 標識（0 本機，1 遠端）
 											$_G['block_makethumb'] = true;
 										}
 									}
 								}
 							} elseif(file_exists($_G['setting']['attachdir'].'./'.$thumbpath) || ($return = $image->Thumb($replacevalue, $thumbpath, $block['picwidth'], $block['picheight'], 2))) {
-								$picflag = 0; //common_block_pic表中的picflag标识（0本地，1远程）
+								$picflag = 0; //common_block_pic 表中的 picflag 標識（0 本機，1 遠端）
 								$_G['block_makethumb'] = true;
 							}
 							if($_G['block_makethumb']) {
@@ -742,7 +742,7 @@ function block_updateitem($bid, $items = []) {
 			$curitem['displayorder'] = $i;
 
 			$curitem['makethumb'] = 0;
-			if($block['picwidth'] && $block['picheight'] && $curitem['picflag']) { //picflag=0为url地址
+			if($block['picwidth'] && $block['picheight'] && $curitem['picflag']) { //picflag=0 為 url 位址
 				$thumbpath = empty($curitem['thumbpath']) ? block_thumbpath($block, $curitem) : $curitem['thumbpath'];
 				if($_G['setting']['ftp']['on'] && !empty($_G['setting']['ftp']['host'])) {
 					if(empty($ftp)) {

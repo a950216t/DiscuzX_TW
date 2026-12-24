@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '多選列表',
-	'description' => '用於添加多選類區塊。',
+	'name' => '勾選清單',
+	'description' => '用於新增多選類區塊。',
 ];

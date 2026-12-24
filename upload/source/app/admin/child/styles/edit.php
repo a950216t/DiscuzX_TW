@@ -172,7 +172,7 @@ if(!submitcheck('editsubmit')) {
 	</script>
 	<?php
 
-	//是否有自定义配置文件
+	//是否有自訂設定檔案
 	$configflag = false;
 	if(preg_match('/^.?\/template\/([a-z]+[a-z0-9_]*)$/', $style['directory'], $a)) {
 		$configfile = DISCUZ_TEMPLATE($a[1]).'/config.inc.php';
@@ -309,7 +309,7 @@ if(!submitcheck('editsubmit')) {
 		cpmsg('style_not_found', '', 'error');
 	}
 
-	//是否有自定义配置文件
+	//是否有自訂設定檔案
 	$configflag = false;
 	if(preg_match('/^.?\/template\/([a-z]+[a-z0-9_]*)$/', $style['directory'], $a)) {
 		$configfile = DISCUZ_TEMPLATE($a[1]).'/config.inc.php';

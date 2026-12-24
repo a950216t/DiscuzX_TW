@@ -563,7 +563,7 @@ function emailcheck_send($uid, $email) {
 	global $_G;
 
 	if($uid && $email) {
-		// 读取用户论坛表内的时间，限制重发间隔
+		// 讀取會員論壇表內的時間，限制重發間隔
 		$memberauthstr = table_common_member_field_forum::t()->fetch($uid);
 		if(!empty($memberauthstr['authstr'])) {
 			list($dateline) = explode("\t", $memberauthstr['authstr']);
@@ -572,7 +572,7 @@ function emailcheck_send($uid, $email) {
 				return false;
 			}
 		}
-		// 用户论坛字段表内authstr字段保存token和时间戳，实现邮件链接不可重复使用
+		// 會員論壇欄位表內 authstr 欄位儲存 token 和時間戳，實作郵件連結不可重複使用
 		$timestamp = $_G['timestamp'];
 		$idstring = substr(md5($email), 0, 6);
 		table_common_member_field_forum::t()->update($uid, ['authstr' => "$timestamp\t3\t$idstring"]);

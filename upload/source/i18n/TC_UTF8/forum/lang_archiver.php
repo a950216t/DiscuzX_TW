@@ -16,9 +16,9 @@ $lang =
 	'page' => '頁',
 	'replies' => '篇回覆',
 	'anonymous' => '匿名',
-	'full_version' => '查看完整版本',
-	'forum_nonexistence' => '抱歉，您沒有權限訪問這個論壇的存檔或該論壇不存在',
-	'thread_nonexistence' => '抱歉，您沒有權限查看這個話題或該話題不存在',
+	'full_version' => '檢視完整版本',
+	'forum_nonexistence' => '抱歉，您沒有權限瀏覽這個論壇的存檔或該論壇不存在',
+	'thread_nonexistence' => '抱歉，您沒有權限檢視這個話題或該話題不存在',
 	'post_time' => '發表於',
 
 	];

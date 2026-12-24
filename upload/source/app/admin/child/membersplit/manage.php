@@ -24,7 +24,7 @@ if(!submitcheck('membersplit_split_submit', 2)) {
 	} else {
 		$zombiecount = table_common_member::t()->count_zombie();
 		if($zombiecount >= 1) {
-			$zombiecount--;// 考虑到用户分表操作的最后一个用户可能也是数据库中最后一个用户，因此在此固定扣除一个用户，保证最后一个用户不会被移动到归档表，从而避免最后一个用户被移动到归档表导致用户主表自增值异常的问题
+			$zombiecount--;// 考慮到會員分表操作的最後一個會員可能也是資料庫中最後一個會員，因此在此固定扣除一個會員，確保最後一個會員不會被移動到歸檔表，從而避免最後一個會員被移動到歸檔表導致會員主表自增值異常的問題
 		}
 		savecache('membersplitdata', ['zombiecount' => $zombiecount, 'dateline' => TIMESTAMP]);
 	}

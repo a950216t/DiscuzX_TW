@@ -1,5 +1,5 @@
 <?PHP exit('Access Denied');?>
-<!--[name]帖子列表页[/name]-->
+<!--[name]文章清單頁[/name]-->
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <root>
 	<item id="spacecss"><![CDATA[]]></item>
@@ -48,7 +48,7 @@
 				<item id="bid"><![CDATA[275]]></item>
 				<item id="blockclass"><![CDATA[forum_thread]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·热门文章]]></item>
+				<item id="name"><![CDATA[拾光·熱門文章]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -71,10 +71,10 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-hot">
-<div class="sg-diy-card__title"><h2>热门文章</h2></div>
+<div class="sg-diy-card__title"><h2>熱門文章</h2></div>
 <ol class="sg-diy-hot-list">
 [loop]
-<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 阅读</em></li>
+<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 閱讀</em></li>
 [/loop]
 </ol>
 </section>]]></item>
@@ -90,7 +90,7 @@
 						</item>
 						<item id="loopplus">
 						</item>
-						<item id="loop"><![CDATA[<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 阅读</em></li>]]></item>
+						<item id="loop"><![CDATA[<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 閱讀</em></li>]]></item>
 					</item>
 					<item id="hash"><![CDATA[2a30dded]]></item>
 				</item>
@@ -133,7 +133,7 @@
 				<item id="bid"><![CDATA[277]]></item>
 				<item id="blockclass"><![CDATA[member_member]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·活跃会员]]></item>
+				<item id="name"><![CDATA[拾光·活躍會員]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -156,7 +156,7 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-members">
-<div class="sg-diy-card__title"><h2>活跃会员</h2></div>
+<div class="sg-diy-card__title"><h2>活躍會員</h2></div>
 <ul class="sg-diy-member-list">
 [loop]
 <li><a href="{url}"{target}><img src="{avatar_middle}" alt="{title}" /></a><a href="{url}"{target}>{title}</a><em>{posts} 帖</em></li>
@@ -209,7 +209,7 @@
 				<item id="bid"><![CDATA[278]]></item>
 				<item id="blockclass"><![CDATA[forum_forum]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·版块导航]]></item>
+				<item id="name"><![CDATA[拾光·版區導覽]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -231,7 +231,7 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-forums">
-<div class="sg-diy-card__title"><h2>版块导航</h2></div>
+<div class="sg-diy-card__title"><h2>版區導覽</h2></div>
 <div class="sg-diy-forum-grid">
 [loop]
 <a href="{url}"{target}><span>{title}</span><em>{threads}</em></a>

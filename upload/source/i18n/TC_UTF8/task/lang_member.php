@@ -17,15 +17,15 @@ $lang =
 	'member_complete_var_act' => '動作',
 	'member_complete_var_act_favorite' => '收藏主題',
 	'member_complete_var_act_magic' => '使用道具',
-	'member_complete_var_act_userapp' => '添加漫遊應用',
+	'member_complete_var_act_userapp' => '增加漫遊應用',
 	'member_complete_var_num' => '執行動作次數下限',
-	'member_complete_var_num_comment' => '會員需要執行相應動作的最少次數',
-	'member_complete_var_time' => '時間限制(小時)',
-	'member_complete_var_time_comment' => '設定會員從申請任務到完成任務的時間限制，會員在此時間內未能完成任務則不能領取獎勵並標記任務失敗，0 或留空爲不限制',
+	'member_complete_var_num_comment' => '會員需要執行對應動作的最少次數',
+	'member_complete_var_time' => '時間限制（小時）',
+	'member_complete_var_time_comment' => '設定會員從申請任務到完成任務的時間限制，會員在此時間內未能完成任務則不能領取獎勵並標記任務失敗，0 或留空為不限制',
 
 	'task_complete_time_start' => '從申請任務開始計時，',
 	'task_complete_time_limit' => '{value} 小時內，',
-	'task_complete_act_favorite' => '收藏 {value} 個主題',
-	'task_complete_act_magic' => '使用 {value} 次道具。<br />您可以在帖子頁面、日誌頁面、圖片頁面等使用道具',
+	'task_complete_act_favorite' => '收藏 {value} 篇主題',
+	'task_complete_act_magic' => '使用 {value} 次道具。<br />您可以在文章頁面、網誌頁面、圖片頁面等使用道具',
 	];
 

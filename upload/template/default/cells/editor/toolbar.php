@@ -5,59 +5,59 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /*
- * 编辑器工具栏的细胞模板
- * 模板调用方法：{cells editor/toolbar}
+ * 編輯器工具欄的細胞模板
+ * 模板呼叫方法：{cells editor/toolbar}
  */
 
 class editor_toolbar {
 
-	public static $name = '编辑器工具栏';
+	public static $name = '編輯器工具列';
 	public static $useage = '{cells editor/toolbar}';
 
 	public static $pconly = true;
 
 	public static $cellList = array(
-		'editor/font' => '字体',
-		'editor/fontsize' => '字体大小',
-		'editor/hr' => '水平线',
+		'editor/font' => '字型',
+		'editor/fontsize' => '字型大小',
+		'editor/hr' => '水平線',
 		'editor/bold' => '加粗',
-		'editor/italic' => '斜体',
-		'editor/underline' => '下划线',
-		'editor/forecolor' => '字体颜色',
-		'editor/backcolor' => '背景颜色',
-		'editor/url' => '链接',
-		'editor/unlink' => '移除链接',
+		'editor/italic' => '斜體',
+		'editor/underline' => '底線',
+		'editor/forecolor' => '字型顏色',
+		'editor/backcolor' => '背景顏色',
+		'editor/url' => '連結',
+		'editor/unlink' => '移除連結',
 		'editor/table' => '表格',
-		'editor/rformat' => '清除文本格式',
-		'editor/autotypeset' => '自动排版',
-		'editor/jleft' => '左对齐',
-		'editor/jcenter' => '居中对齐',
-		'editor/jright' => '右对齐',
-		'editor/fleft' => '左浮动',
-		'editor/fright' => '右浮动',
+		'editor/rformat' => '清除文字格式',
+		'editor/autotypeset' => '自動排版',
+		'editor/jleft' => '左對齊',
+		'editor/jcenter' => '居中對齊',
+		'editor/jright' => '右對齊',
+		'editor/fleft' => '左浮動',
+		'editor/fright' => '右浮動',
 		'editor/orderlist' => '有序列表',
-		'editor/unorderlist' => '无序列表',
+		'editor/unorderlist' => '無序列表',
 		'editor/smilies' => '表情',
-		'editor/image' => '图片',
+		'editor/image' => '圖片',
 		'editor/attach' => '附件',
-		'editor/media' => '媒体',
+		'editor/media' => '媒體',
 		'editor/at' => '@朋友',
 		'editor/quote' => '引用',
-		'editor/code' => '代码',
-		'editor/free' => '免费内容',
-		'editor/hide' => '隐藏内容',
-		'editor/pasteword' => '从 Word 粘贴内容',
-		'editor/downimage' => '下载远程图片',
-		'editor/page' => '分页',
-		'editor/pindex' => '目录',
+		'editor/code' => '代碼',
+		'editor/free' => '免費內容',
+		'editor/hide' => '隱藏內容',
+		'editor/pasteword' => '從 Word 貼上內容',
+		'editor/downimage' => '下載遠端圖片',
+		'editor/page' => '分頁',
+		'editor/pindex' => '目錄',
 		'editor/magic' => '道具',
-		'editor/password' => '帖子密码',
-		'editor/postbg' => '帖子背景',
-		'editor/beginning' => '起始动画',
-		'editor/custom' => '自定义',
-		'editor/hook_1' => '插件嵌入点1',
-		'editor/hook_2' => '插件嵌入点2',
-		'editor/hook_3' => '插件嵌入点3',
+		'editor/password' => '文章密碼',
+		'editor/postbg' => '文章背景',
+		'editor/beginning' => '起始動畫',
+		'editor/custom' => '自訂',
+		'editor/hook_1' => '外掛程式嵌入點 1',
+		'editor/hook_2' => '外掛程式嵌入點 2',
+		'editor/hook_3' => '外掛程式嵌入點 3',
 	);
 
 	public static $used = array(

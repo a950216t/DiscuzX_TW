@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '下劃線',
-	'description' => '用於給文本增加下劃線',
+	'name' => '底線',
+	'description' => '用於給文字增加底線',
 ];

@@ -10,7 +10,7 @@ if(!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
 
-// 关闭数据库及输出附件内容
+// 關閉資料庫及輸出附件內容
 $db = DB::object();
 $db->close();
 !$_G['config']['output']['gzip'] && ob_end_clean();
@@ -27,7 +27,7 @@ if($attach['remote'] && !$_G['setting']['ftp']['hideurl'] && $isimage) {
 	exit();
 }
 
-//第三方云存储不走服务器
+//第三方雲端儲存不走伺服器
 if($attach['remote'] && !empty($oss)) {
 	$object = $oss_config['oss_rootpath'].'forum/'.$attach['attachment'];
 	$attach['filename'] = str_replace(',', '',$attach['filename']);
@@ -35,15 +35,15 @@ if($attach['remote'] && !empty($oss)) {
 	exit();
 }
 
-// 获取支持h5媒体播放的mimetype，Safari要有mimetype和range支持才能正确播放
+// 取得支援 h5 媒體播放的 mimetype，Safari 要有 mimetype 和 range 支援才能正確播放
 $mimetype = ext_to_mimetype($attach['filename']);
 $filesize = !$attach['remote'] ? filesize($filename) : $attach['filesize'];
-// 如果range_end没有传入，更新range_end
+// 如果 range_end 沒有傳入，更新 range_end
 if ($has_range_header && !$range_end) $range_end = $filesize - 1;
-// 遵循RFC 6266国际标准，按照RFC 5987中的规则对文件名进行编码
+// 遵循 RFC 6266 國際標準，按照 RFC 5987 中的規則對檔案名稱進行編碼
 $filenameencode = strtolower(CHARSET) == 'utf-8' ? rawurlencode($attach['filename']) : rawurlencode(diconv($attach['filename'], CHARSET, 'UTF-8'));
 
-// 连2011年发布的国际标准都没能正确支持的浏览器厂商的黑名单列表
+// 連 2011 年發布的國際標準都沒能正確支援的瀏覽器廠商的黑名單清單
 // 目前包括：UC，夸克，搜狗，百度
 $rfc6266blacklist = strexists($_SERVER['HTTP_USER_AGENT'], 'UCBrowser') || strexists($_SERVER['HTTP_USER_AGENT'], 'Quark') || strexists($_SERVER['HTTP_USER_AGENT'], 'SogouM') || strexists($_SERVER['HTTP_USER_AGENT'], 'baidu');
 
@@ -85,7 +85,7 @@ if(!$attach['remote']) {
 		}
 	}
 
-	// readmod = 1 or 4 的时候，支持Range
+	// readmod = 1 or 4 的時候，支援 Range
 	if (($readmod == 4) || ($readmod == 1)) {
 		dheader('Accept-Ranges: bytes');
 		if($has_range_header) {

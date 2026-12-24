@@ -73,7 +73,7 @@ drag.extend({
 		e = Util.event(e);
 		var id = e.aim.id.replace('cmd_', '');
 		var _row = $(id);
-		//如果不是第一行，则与上一行交换顺序
+		//如果不是第一行，則與上一行交換順序
 		var _node = _row.previousSibling;
 		while (_node && _node.nodeType != 1) {
 			_node = _node.previousSibling;
@@ -88,7 +88,7 @@ drag.extend({
 		e = Util.event(e);
 		var id = e.aim.id.replace('cmd_', '');
 		var _row = $(id);
-		//如果不是最后一行，则与下一行交换顺序
+		//如果不是最後一行，則與下一行交換順序
 		var _node = _row.nextSibling;
 		while (_node && _node.nodeType != 1) {
 			_node = _node.nextSibling;
@@ -98,15 +98,15 @@ drag.extend({
 		}
 	},
 	swapNode: function (node1, node2) {
-		//获取父结点
+		//取得父節點
 		var _parent = node1.parentNode;
-		//获取两个结点的相对位置
+		//取得兩個節點的相對位置
 		var _t1 = node1.nextSibling;
 		var _t2 = node2.nextSibling;
-		//将node2插入到原来node1的位置
+		//將 node2 插入到原來 node1 的位置
 		if (_t1) _parent.insertBefore(node2, _t1);
 		else _parent.appendChild(node2);
-		//将node1插入到原来node2的位置
+		//將 node1 插入到原來 node2 的位置
 		if (_t2) _parent.insertBefore(node1, _t2);
 		else _parent.appendChild(node1);
 	},

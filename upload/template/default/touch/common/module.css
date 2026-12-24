@@ -1,10 +1,10 @@
 /** forum::index **/
-/*----- 论坛首页统计 -----*/
+/*----- 論壇首頁統計 -----*/
 .stat {background-color:var(--dz-BG-0);color:var(--dz-FC-aaa);border-bottom:1px solid var(--dz-BOR-ed);height:40px;padding:15px 0 10px;overflow:hidden}
 .stat li {text-align:center;line-height:20px}
 .stat li em {display:block;font-size:20px;color:var(--dz-FC-333)}
 
-/*----- 论坛首页公告 -----*/
+/*----- 論壇首頁公告 -----*/
 .ann-box {padding:0 15px;height:40px;line-height:40px;background-color:var(--dz-BG-0);border-bottom:1px solid var(--dz-BOR-ed);overflow:hidden}
 .ann-box .mtit {float:left;font-size:12px;height:20px;line-height:20px;padding:0 5px;margin-top:10px;margin-right:8px;background-color:var(--dz-BG-2);color:var(--dz-FC-fff);border-radius:var(--dz-radius-sm)}
 #ann {height:24px;line-height:24px;margin-top:8px;overflow:hidden}
@@ -12,7 +12,7 @@
 #ann li a {display:block;height:24px;line-height:24px;overflow:hidden}
 #ann li em {display:none}
 
-/*----- 在线人数统计 -----*/
+/*----- 線上人數統計 -----*/
 .onlinestat {background-color:var(--dz-BG-0);border-top:1px solid var(--dz-BOR-ed);border-bottom:1px solid var(--dz-BOR-ed);margin-top:10px}
 .onlinestat-link {display:block;padding:12px 15px;color:var(--dz-FC-666)}
 .onlinestat-tit {font-size:14px;color:var(--dz-FC-333);font-weight:500}
@@ -23,7 +23,7 @@
 /** end **/
 
 /** forum::announcement **/
-/*----- 公告列表 -----*/
+/*----- 公告清單 -----*/
 .annlist {background-color:var(--dz-BG-0);border-top:1px solid var(--dz-BOR-ed);overflow:hidden}
 .annlist li {border-bottom:1px solid var(--dz-BOR-ed);padding:10px 15px;overflow:hidden;position:relative}
 .annlist li h2 {font-size:16px;height:24px;line-height:24px;overflow:hidden}
@@ -37,7 +37,7 @@
 /** end **/
 
 /** home::space **/
-/*----- 站内信列表 -----*/
+/*----- 站內信清單 -----*/
 .pm-list {background:var(--dz-BG-0);border-top:1px solid var(--dz-BOR-ed);}
 .pm-list-item {display:flex;align-items:flex-start;padding:12px 15px;border-bottom:1px solid var(--dz-BOR-ed);text-decoration:none;color:var(--dz-FC-333);transition:background-color 0.15s ease;}
 .pm-list-item:active {background-color:var(--dz-BG-5);}
@@ -50,7 +50,7 @@
 .pm-list-time {flex-shrink:0;font-size:12px;color:var(--dz-FC-bbb);margin-left:8px;}
 .pm-list-preview {font-size:14px;color:var(--dz-FC-999);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
-/*----- 站内提醒列表 -----*/
+/*----- 站內提醒清單 -----*/
 .notice-list {background:var(--dz-BG-0);border-top:1px solid var(--dz-BOR-ed);}
 .notice-list-item {display:flex;align-items:flex-start;padding:12px 15px;border-bottom:1px solid var(--dz-BOR-ed);transition:background-color 0.15s ease;}
 .notice-list-item:active {background-color:var(--dz-BG-5);}
@@ -70,7 +70,7 @@
 /** end **/
 
 /** home::spacecp **/
-/*----- 邀请好友表单 -----*/
+/*----- 邀請好友表單 -----*/
 .invite-section {margin:0 15px 16px;background:var(--dz-BG-0);border-radius:var(--dz-radius-md);padding:0 12px;box-shadow:var(--dz-shadow-sm);}
 .invite-section-title {font-size:15px;font-weight:500;color:var(--dz-FC-333);padding:14px 0 10px;border-bottom:1px solid var(--dz-BOR-ed);}
 .invite-info {padding:12px 15px;font-size:14px;color:var(--dz-FC-666);line-height:1.6;background:var(--dz-BG-5);border-radius:var(--dz-radius-md);margin:12px 15px;}
@@ -117,7 +117,7 @@
 .post_btn .btn_pn {width:100%;}
 .post_btn .btn_pn_red {background-color:var(--dz-BG-2);}
 
-/*----- 邮件预览区域 -----*/
+/*----- 郵件預覽區域 -----*/
 .invite-preview-box {padding:12px 0;}
 .invite-preview-avatar {width:64px;height:64px;border-radius:50%;overflow:hidden;margin:0 auto 12px;}
 .invite-preview-avatar img {width:100%;height:100%;object-fit:cover;}
@@ -127,7 +127,7 @@
 .invite-preview-note {padding:10px 12px;background:var(--dz-BG-5);border-radius:var(--dz-radius-sm);border:1px dashed var(--dz-BOR-ed);min-height:36px;}
 .invite-preview-link {font-size:13px;color:var(--dz-BG-color);word-break:break-all;}
 
-/*----- 发消息表单 -----*/
+/*----- 發訊息表單 -----*/
 .pm-form {background:var(--dz-BG-0);}
 .pm-form-body {margin:0 15px;padding:12px 0;}
 .pm-form-row {display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--dz-BOR-ed);}
@@ -147,7 +147,7 @@
 /** end **/
 
 /** forum::viewthread,forum::misc **/
-	/* 点评回复 */
+	/* 點評回覆 */
 	.cmlist .cm-to {display:inline-flex;align-items:center;max-width:100%;height:19px;margin-right:6px;padding:0 8px;background:var(--dz-BG-5);color:var(--dz-FC-999);font-size:12px;line-height:19px;vertical-align:1px;white-space:nowrap;border-radius:10px;}
 		.cmlist .cm-to a {max-width:7em;overflow:hidden;text-overflow:ellipsis;color:var(--dz-BG-color);font-weight:600;text-decoration:none;}
 	.cmlist .cm-act {display:inline-block;padding:0 5px;border-radius:var(--dz-radius-sm);color:var(--dz-FC-999);text-decoration:none;}

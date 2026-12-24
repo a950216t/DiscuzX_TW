@@ -161,7 +161,7 @@ $(document).on('change', '#activityimg', function() {
 				popup.open(STATUSMSG[dataarr[2]] + sizelimit, 'alert');
 			}
 		};
-		if(typeof FileReader != 'undefined' && this.files[0]) {//note 支持html5上传新特性
+		if(typeof FileReader != 'undefined' && this.files[0]) {//note 支援 html5 上傳新特性
 			$.buildfileupload({
 				uploadurl:'misc.php?mod=swfupload&operation=upload&type=image&inajax=yes&infloat=yes&simple=2',
 				files:this.files,

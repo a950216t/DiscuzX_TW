@@ -14,13 +14,13 @@ class editorblock_underline {
 
 	var $version = '1.0.1';
 	var $name = 'name';
-	var $available = 1; // 默认启用状态 0:不启用 1:启用
-	var $columns = 1; //  默认是否支持多列 0:不支持 1:支持
+	var $available = 1; // 預設啟用狀態 0:不啟用 1:啟用
+	var $columns = 1; //  預設是否支援多列 0:不支援 1:支援
 	var $identifier = 'underline';
 	var $description = 'description';
 	var $filename = 'underline';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
-	var $type = '0'; // 0:数据类型 1:图片类型 2:附件类型 3:视频类型 4:音频类型 5:文件类型
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">雲諾</a>';
+	var $type = '0'; // 0:資料類型 1:圖片類型 2:附件類型 3:影片類型 4:音訊類型 5:檔案類型
 
 	function __construct() {
 
@@ -41,7 +41,7 @@ EOF;
 	}
 
 	/*
-	 * 结构(左顶头)：
+	 * 結構（左頂頭）：
 	 * 	{
 	 * 		tools_$identifier: {
 	 * 			$identifier: {
@@ -59,7 +59,7 @@ EOF;
    i18n: {
 	    messages: {
 	        toolNames: {
-	           'Underline': '下划线',
+	           'Underline': '底線',
 	        }
 	    },
    },

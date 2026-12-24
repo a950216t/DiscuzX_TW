@@ -302,7 +302,7 @@
 </style>
 <!--  Load Layui -->
 <script src="{STATICURL}js/layui/layui.js?{VERHASH}"></script>
-<!-- 标签输入框 -->
+<!-- 標籤輸入框 -->
 <script type="text/javascript">
     layui.config({
         base: '{STATICURL}js/layui/extend/'
@@ -317,22 +317,22 @@
     layui.use(['inputTags'],function(){
         var inputTags = layui.inputTags;
         inputTags.render({
-            elem:'#inputtags',//定义输入框input对象
-            elemSave:'#tags',//定义存储tags的input对象
-            content: tags_default,//默认标签
-            aldaBtn: true,//是否开启获取所有数据的按钮
-            done: function(value){ //回车后的回调
+            elem:'#inputtags',//定義輸入框 input 物件
+            elemSave:'#tags',//定義存儲 tags 的 input 物件
+            content: tags_default,//預設標籤
+            aldaBtn: true,//是否開啟取得所有資料的按鈕
+            done: function(value){ //Enter 後的回呼
                 //console.log(value)
             }
         })
     })
 </script>
-<!-- 封面图上传 -->
+<!-- 封面圖上傳 -->
 <script>
     layui.use(['jquery','layer'],function(){
         var upload = layui.upload;
         var $ = layui.jquery;
-        // 渲染
+        // 繪製
         upload.render({
             elem: '#upload-cover-drag',
             url: 'misc.php?mod=swfupload&action=swfupload&operation=jsoneditorupload&fid='+editor_fid,
@@ -342,7 +342,7 @@
                 'hash': editor_hash,
             },
             done: function(res){
-                layer.msg('上传成功');
+                layer.msg('上傳成功');
                 // console.log(res);
                 $('#upload-cover-aid').val(res.file.aid);
                 $('#upload-cover-preview').removeClass('layui-hide')

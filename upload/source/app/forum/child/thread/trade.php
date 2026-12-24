@@ -127,7 +127,7 @@ if(empty($_GET['do']) || $_GET['do'] == 'tradeinfo') {
 			$online = $sessioninfo = C::app()->session->fetch_by_uid($post['authorid']) && empty($sessioninfo['invisible']) ? 1 : 0;
 		}
 
-		// 开始解析json编辑器内容
+		// 開始解析 json 編輯器內容
 		if(is_valid_non_empty_json($post['content'], true)) {
 			$content = json_decode($post['content'], true);
 			if($content['type'] == 'json' && $content['editor'] == 'jsonEditor' && !empty($content['content'])) {
@@ -150,7 +150,7 @@ if(empty($_GET['do']) || $_GET['do'] == 'tradeinfo') {
 				}
 			}
 		}
-		// 结束解析json编辑器内容
+		// 結束解析 json 編輯器內容
 
 		include template('forum/trade_info');
 		exit;

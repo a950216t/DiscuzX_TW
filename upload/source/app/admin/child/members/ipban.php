@@ -135,45 +135,45 @@ if(!$_GET['ipact']) {
 				continue;
 			}
 			if(str_contains($banipaddr, '/')) {
-				// 对于 CIDR 需要校验其合法性, 并判断是否有设置 CIDR 的权限
+				// 對於 CIDR 需要校驗其合法性，並判斷是否有設定 CIDR 的權限
 				if($_G['adminid'] != 1 || !ip::validate_cidr($banipaddr, $banipaddr)) {
 					continue;
 				}
 			} else if(str_contains($banipaddr, '*')) {
-				// 对于带 * 的旧版规则的处理, 只支持转换为标准的 CIDR 网段, 不支持凑段
-				// * 与 CIDR 一样, 需要判断权限
+				// 對於帶 * 的舊版規則的處理，只支援轉換為標準的 CIDR 網段，不支援湊段
+				// * 與 CIDR 一樣，需要判斷權限
 				if($_G['adminid'] != 1) {
 					continue;
 				}
-				// 设置掩码并分解 IP 地址为四段, 如果分解失败或不是四段则忽略
+				// 設定掩碼並分解 IP 位址為四段，如果分解失敗或不是四段則忽略
 				$mask = 0;
 				$ipnew = explode('.', $banipaddr);
 				if(!is_array($ipnew) || count($ipnew) != 4) {
 					continue;
 				}
-				// 只支持能够转化为标准 ABC 类的地址, 否则忽略
+				// 只支援能夠轉化為標準 ABC 類的位址，否則忽略
 				for($i = 0; $i < 4; $i++) {
 					if(strcmp($ipnew[$i], '*') === 0) {
 						if($i == 0) {
-							// * 开头不是合法 IP , 忽略
+							// * 開頭不是合法 IP , 忽略
 							break;
 						} else if($mask) {
-							// 如果子网掩码存在, 则更新本段为 0
+							// 如果子網掩碼存在，則更新本段為 0
 							$ipnew[$i] = 0;
 						} else {
-							// 如果子网掩码不存在, 则更新本段为 0 , 并生成子网掩码
+							// 如果子網掩碼不存在，則更新本段為 0 , 並產生子網掩碼
 							$ipnew[$i] = 0;
 							$mask = $i * 8;
 						}
 					} else {
-						// 如果 * 后面跟数字, 或者不是合法的 IP, 则此条不做转换
+						// 如果 * 後面跟數字，或者不是合法的 IP, 則此條不做轉換
 						if($mask || !is_numeric($ipnew[$i]) || $ipnew[$i] < 0 || $ipnew[$i] > 255) {
 							$mask = 0;
 							break;
 						}
 					}
 				}
-				// 如果生成了子网掩码, 则尝试拼接 CIDR 并送校验, 忽略无法通过校验的规则
+				// 如果產生了子網掩碼，則嘗試串接 CIDR 並送校驗，忽略無法透過校驗的規則
 				if($mask) {
 					$banipaddr = implode('.', $ipnew);
 					$banipaddr = $banipaddr.'/'.$mask;
@@ -184,7 +184,7 @@ if(!$_GET['ipact']) {
 					continue;
 				}
 			} else if(!ip::validate_ip($banipaddr)) {
-				// 忽略不合法的 IP 地址
+				// 忽略不合法的 IP 位址
 				continue;
 			}
 

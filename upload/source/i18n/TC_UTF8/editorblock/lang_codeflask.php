@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '代碼',
-	'description' => '代碼區塊',
+	'name' => '程式碼',
+	'description' => '程式碼區塊',
 ];

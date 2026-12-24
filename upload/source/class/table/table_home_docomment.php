@@ -56,10 +56,10 @@ class table_home_docomment extends discuz_table {
 		if(empty($doid)) {
 			return [];
 		}
-		// 将参数转换为整数类型，避免类型不兼容错误
+		// 將參數轉換為整數類型，避免類型不相容錯誤
 		$doid = intval($doid);
 		$limit = intval($limit);
-		// 顶级评论按时间倒序，最新的在最前面
+		// 頂級評論按時間倒序，最新的在最前面
 		return DB::fetch_all("SELECT * FROM %t WHERE doid=%d AND upid=0 AND uid>0 AND message!='' ORDER BY dateline DESC ".DB::limit(0, $limit), [$this->_table, $doid]);
 	}
 	
@@ -67,11 +67,11 @@ class table_home_docomment extends discuz_table {
 		if(empty($doid)) {
 			return [];
 		}
-		// 将参数转换为整数类型，避免类型不兼容错误
+		// 將參數轉換為整數類型，避免類型不相容錯誤
 		$doid = intval($doid);
 		$start = intval($start);
 		$limit = intval($limit);
-		// 顶级评论按时间倒序，最新的在最前面
+		// 頂級評論按時間倒序，最新的在最前面
 		return DB::fetch_all("SELECT * FROM %t WHERE doid=%d AND upid=0 AND uid>0 AND message!='' ORDER BY dateline DESC ".DB::limit($start, $limit), [$this->_table, $doid]);
 	}
 	
@@ -82,8 +82,8 @@ class table_home_docomment extends discuz_table {
 		return DB::fetch_all("SELECT * FROM %t WHERE doid=%d AND upid>0 AND uid>0 AND message!='' ORDER BY dateline", [$this->_table, $doid]);
 	}
 
-	// 列表页批量取每条记录最热门的前N条一级评论（热度=回复数>推荐数>时间）
-	// 注：SQL 安全检测禁止子查询，改为逐条主键查询（每页 ≤20 条记录，走 doid 索引，开销可忽略）
+	// 清單頁批量取每條記錄最熱門的前 N 條一級評論（熱度=回覆數>推薦數>時間）
+	// 注：SQL 安全檢測禁止子查詢，改為逐條主鍵查詢（每頁 ≤20 條記錄，走 doid 索引，開銷可忽略）
 	public function fetch_hot_top_by_doids($doids, $limit = 3) {
 		$doids = array_filter(array_map('intval', (array)$doids));
 		if(empty($doids)) {
@@ -100,7 +100,7 @@ class table_home_docomment extends discuz_table {
 		return $result;
 	}
 
-	// 批量统计每条记录的一级评论总数（用于列表页「查看全部」入口）
+	// 批量統計每條記錄的一級評論總數（用於清單頁「檢視全部」入口）
 	public function count_top_by_doids($doids) {
 		if(empty($doids)) {
 			return [];

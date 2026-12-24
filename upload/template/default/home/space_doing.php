@@ -189,7 +189,7 @@
 										<!--{if $count == 1}-->
 										<a href="javascript:;" class="doing_comment_btn icon_box" onclick="docomment_get($doid, '$key', 1)" data-doid="$doid" data-key="$key" title="{lang reply}"><i class="fico-comment"></i><span><!--{if $dv['replynum']}-->$dv['replynum']<!--{else}-->{lang reply}<!--{/if}--></span></a>
 										<!--{else}-->
-										<!-- 列表页采用微博式逻辑：热门评论已外透，点击评论数直接进入单条详情页查看/参与全部评论 -->
+										<!-- 清單頁採用微博式邏輯：熱門評論已外透，點選評論數直接進入單條詳情頁檢視/參與全部評論 -->
 										<a href="home.php?mod=space&do=doing&doid=$doid" class="doing_comment_btn icon_box" data-doid="$doid" title="{lang reply}"><i class="fico-comment"></i><span><!--{if $dv['replynum']}-->$dv['replynum']<!--{else}-->{lang reply}<!--{/if}--></span></a>
 										<!--{/if}-->
 										<a href="javascript:;" class="doing_recommend_btn icon_box" data-doid="{$doid}" data-status="<!--{if $dv['recommendstatus']}-->1<!--{else}-->0<!--{/if}-->">
@@ -304,16 +304,16 @@
                     });
             });
         }
-        // 单条动态详情页自动加载评论和评论发布框
+        // 單條動態詳情頁自動載入評論和評論發布框
         <!--{if $count === 1}-->
         var commentLinks = document.querySelectorAll('.doing_comment_btn');
         if (commentLinks.length > 0) {
-            // 获取第一个评论按钮的点击事件中的参数
+            // 取得第一個評論按鈕的點選事件中的參數
                 var doid = {$doid};
                 var key = '{$key}';
-                // 自动加载评论列表
+                // 自動載入評論清單
                 docomment_get(doid, key);
-                // 自动加载评论发布框
+                // 自動載入評論發布框
                 setTimeout(function() {
                     docomment_form(doid, 0, key);
                 }, 100);

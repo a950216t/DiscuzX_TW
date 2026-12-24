@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 $lang =
 	[
 	'repent_name' => '悔悟卡',
-	'repent_desc' => '可以刪除自己的帖子',
-	'repent_forum' => '允許使用本道具的版塊',
-	'repent_info' => '刪除自己的帖子，請輸入帖子的 ID',
-	'repent_info_nonexistence' => '請指定要刪除的帖子',
-	'repent_succeed' => '您操作的帖子已刪除',
-	'repent_info_noperm' => '對不起，主題所在版塊不允許使用本道具',
-	'repent_info_user_noperm' => '對不起，您只能刪除自己的帖子',
-	'repent_do_not_rushreply' => '不能在搶樓帖中使用此道具',
+	'repent_desc' => '可以刪除自己的文章',
+	'repent_forum' => '允許使用本道具的版區',
+	'repent_info' => '刪除自己的文章，請輸入文章的 ID',
+	'repent_info_nonexistence' => '請指定要刪除的文章',
+	'repent_succeed' => '您操作的文章已刪除',
+	'repent_info_noperm' => '對不起，主題所在版區不允許使用本道具',
+	'repent_info_user_noperm' => '對不起，您只能刪除自己的文章',
+	'repent_do_not_rushreply' => '不能在搶樓文章中使用此道具',
 	];
 

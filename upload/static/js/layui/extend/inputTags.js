@@ -3,34 +3,34 @@
 * @Date:   2018-08-31 11:40:42
 * @Last Modified by:   hi916
 * @Last Modified time: 2021-04-15 15:52:33
-* @Last Modified description:添加了flatContent,用于openFlatContent的对象去重;添加了pinArray用于控制标签是否可删除
+* @Last Modified description:新增了 flatContent,用於 openFlatContent 的物件去重;新增了 pinArray 用於控制標籤是否可刪除
 */
 layui.define(['jquery','layer'],function(exports){
   "use strict";
   var $ = layui.jquery,layer = layui.layer
 
 
-      //外部接口
+      //外部介面
       ,inputTags = {
         config: {
-          flatContent:[]  //用于多个content的去重
+          flatContent:[]  //用於多個 content 的去重
         }
 
-        //设置全局项
+        //設定全域項
         ,set: function(options){
           var that = this;
           that.config = $.extend({}, that.config, options);
           return that;
         }
 
-        // 事件监听
+        // 事件監聽
         ,on: function(events, callback){
           return layui.onevent.call(this, MOD_NAME, events, callback)
         }
 
       }
 
-      //操作当前实例
+      //操作目前實例
       ,thisinputTags = function(){
         var that = this
             ,options = that.config;
@@ -40,25 +40,25 @@ layui.define(['jquery','layer'],function(exports){
         }
       }
 
-      //字符常量
+      //字元常量
       ,MOD_NAME = 'inputTags'
 
 
-      // 构造器
+      // 構造器
       ,Class = function(options){
         var that = this;
         that.config = $.extend({}, that.config, inputTags.config, options);
         that.render();
       };
 
-  //默认配置
+  //預設設定
   Class.prototype.config = {
-    close: false  //默认:不开启关闭按钮
-    ,theme: ''   //背景:颜色
-    ,content: [] //默认标签
-    ,pinArray: [] //需要取消删除按钮的元素
-    ,openFlatContent:false //是否开启flatContent
-    ,aldaBtn: false //默认配置
+    close: false  //預設：不開啟關閉按鈕
+    ,theme: ''   //背景：顏色
+    ,content: [] //預設標籤
+    ,pinArray: [] //需要取消刪除按鈕的元素
+    ,openFlatContent:false //是否開啟 flatContent
+    ,aldaBtn: false //預設設定
   };
 
   // 初始化
@@ -67,7 +67,7 @@ layui.define(['jquery','layer'],function(exports){
         ,spans = ''
         ,options = that.config
         ,span = document.createElement("span"),
-        spantext = $(span).text("获取全部数据").addClass('albtn');
+        spantext = $(span).text("取得全部資料").addClass('albtn');
     if(options.aldaBtn){
       $('body').append(spantext)
     }
@@ -95,7 +95,7 @@ layui.define(['jquery','layer'],function(exports){
     that.enter()
   };
 
-  // 回车生成标签
+  // Enter 產生標籤
   Class.prototype.enter = function(){
     var that = this
         ,spans = ''
@@ -141,7 +141,7 @@ layui.define(['jquery','layer'],function(exports){
     //console.log(options.content);
   }
 
-  //事件处理
+  //事件處理
   Class.prototype.events = function(){
     var that = this
         ,options = that.config;

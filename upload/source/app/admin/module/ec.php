@@ -15,7 +15,7 @@ if(!defined('APPTYPEID')) {
 $checktype = $_GET['checktype'];
 cpheader();
 
-// 幂等同步支付对账计划任务：老站点升级后打开本页即自动注册，无需执行 SQL
+// 冪等同步支付對帳排程任務：老網站升級後開啟本頁即自動注冊，無需執行 SQL
 payment::cron_sync();
 
 $operations[$operation] = true;

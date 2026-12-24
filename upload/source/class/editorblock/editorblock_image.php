@@ -14,13 +14,13 @@ class editorblock_image {
 
 	var $version = '1.2.3';
 	var $name = 'name';
-	var $available = 1; // 默认启用状态 0:不启用 1:启用
-	var $columns = 1; //  默认是否支持多列 0:不支持 1:支持
+	var $available = 1; // 預設啟用狀態 0:不啟用 1:啟用
+	var $columns = 1; //  預設是否支援多列 0:不支援 1:支援
 	var $identifier = 'image';
 	var $description = 'description';
 	var $filename = 'image';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
-	var $type = '1'; // 0:数据类型 1:图片类型 2:附件类型 3:视频类型 4:音频类型 5:文件类型
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">雲諾</a>';
+	var $type = '1'; // 0:資料類型 1:圖片類型 2:附件類型 3:影片類型 4:音訊類型 5:檔案類型
 
 	function __construct() {
 
@@ -57,7 +57,7 @@ EOF;
 	}
 
 	/*
-	 * 结构(左顶头)：
+	 * 結構（左頂頭）：
 	 * 	{
 	 * 		tools_$identifier: {
 	 * 			$identifier: {
@@ -85,8 +85,8 @@ EOF;
                 },
                 remote_attachurl: editor_remote_attachurl,
                 attachurl: editor_attachurl,
-                captionPlaceholder: '描述信息',
-                buttonContent: '请选择需要上传的图片',
+                captionPlaceholder: '描述資訊',
+                buttonContent: '請選擇需要上傳的圖片',
             },
             tunes: ['anchorTune', 'hideTune']
         },
@@ -95,14 +95,14 @@ EOF;
        messages: {
           tools: {
             'image': {
-                  'With border': '带边框',
-        	  'Stretch image': '拉伸图像',
-        	  'With background': '带背景色',
-        	  'Unsupported file type': '不支持的文件类型',
-        	  'File has exceptions': '文件存在异常',
-        	  'File size cannot exceed ': '文件大小不可超过 ',
-        	  'User group does not support uploading this type of file': '用户组不支持上传该类型的文件',
-        	  'Couldn’t upload image. Please try another.': '无法上传图片，请尝试另一个。',
+                  'With border': '帶邊框',
+        	  'Stretch image': '拉伸影像',
+        	  'With background': '帶背景色',
+        	  'Unsupported file type': '不支援的檔案類型',
+        	  'File has exceptions': '檔案存在異常',
+        	  'File size cannot exceed ': '檔案大小不可超過 ',
+        	  'User group does not support uploading this type of file': '用戶組不支援上傳該類型的檔案',
+        	  'Couldn’t upload image. Please try another.': '無法上傳圖片，請嘗試另一個。',
             }
           }
         },

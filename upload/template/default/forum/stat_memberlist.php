@@ -1,5 +1,5 @@
 <?php exit('Access Denied');?>
-<!-- 图表数据预计算：Discuz 模板的 eval 标签正则为非贪婪，块内不可出现花括号，故统一用单语句数组函数 -->
+<!-- 圖表資料預計算：Discuz 模板的 eval 標籤正則為非貪婪，塊內不可出現花括號，故統一用單語句陣列函式 -->
 <!--{eval $mposts = array_map('intval', array_column((array)$memberlist, 'posts'));}-->
 <!--{eval $mnames = array_column((array)$memberlist, 'username');}-->
 <!--{eval array_multisort($mposts, SORT_DESC, SORT_NUMERIC, $mnames);}-->
@@ -23,7 +23,7 @@
 				<header class="stat-card-hd stat-card-hd-bar">
 					<div class="stat-card-hd-txt">
 						<h2>{lang member_list}</h2>
-						<p class="stat-card-sub">本页 {echo count($memberlist)} 位会员<!--{if !empty($_GET[srchmem])}--> · {lang search}: $_GET[srchmem]<!--{/if}--></p>
+						<p class="stat-card-sub">本頁 {echo count($memberlist)} 位會員<!--{if !empty($_GET[srchmem])}--> · {lang search}: $_GET[srchmem]<!--{/if}--></p>
 					</div>
 					<form method="post" action="misc.php?mod=stat&op=memberlist" class="stat-search">
 						<input type="hidden" name="formhash" value="{FORMHASH}" />
@@ -35,7 +35,7 @@
 				<!--{eval $sortq = !empty($_GET['srchmem']) ? '&srchmem='.rawurlencode($_GET['srchmem']) : '';}-->
 				<!--{eval $so = isset($_GET['order']) ? $_GET['order'] : '';}-->
 				<!--{eval $sa = !empty($_GET['asc']);}-->
-				<!-- 排序并入表头：点击列头切换排序，箭头指示当前方向，替代独立的排序 chips 行 -->
+				<!-- 排序並入表頭：點選列頭切換排序，箭頭指示目前方向，替代獨立的排序 chips 行 -->
 				<div class="stat-list">
 					<div class="stat-row stat-row-hd">
 						<span class="stat-cell"><a href="$sortbase&order=username{if $so == 'username'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'username'} on{if $sa} asc{/if}{/if}">{lang username}</a></span>
@@ -65,7 +65,7 @@
 				<section class="stat-card">
 					<header class="stat-card-hd">
 						<h2>{lang posts} TOP 10</h2>
-						<p class="stat-card-sub">{lang stats_main_topposter}（本页统计）</p>
+						<p class="stat-card-sub">{lang stats_main_topposter}（本頁統計）</p>
 					</header>
 					<div class="stat-chart stat-chart-h320" id="stat_bar_toppost"></div>
 				</section>

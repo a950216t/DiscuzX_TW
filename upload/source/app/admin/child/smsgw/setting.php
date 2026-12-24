@@ -11,39 +11,39 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 }
 
 if(submitcheck('smsgwsubmit')) {
-	// 是否开启 SMS
+	// 是否開啟 SMS
 	$smsstatus = (int)$_GET['smsstatusnew'];
-	// 默认国际电话区号, 默认 86
+	// 預設國際電話區號，預設 86
 	$smsdefaultcc = (int)$_GET['smsdefaultccnew'];
 	$smsdefaultcc = $smsdefaultcc > 0 ? $smsdefaultcc : 86;
-	// 支持的国际区号, 每行一项
+	// 支援的國際區號，每行一項
 	$smssupportedcc = $_GET['smssupportedccnew'];
-	// 默认短信验证码长度, 默认 4
+	// 預設簡訊驗證碼長度，預設 4
 	$smsdefaultlength = (int)$_GET['smsdefaultlengthnew'];
 	$smsdefaultlength = $smsdefaultlength > 0 ? $smsdefaultlength : 4;
-	// 限制时间区间, 默认 86400 秒
+	// 限制時間區間，預設 86400 秒
 	$smstimelimit = (int)$_GET['smstimelimitnew'];
 	$smstimelimit = $smstimelimit > 0 ? $smstimelimit : 86400;
-	// 单用户/单号码短信限制时间区间内总量, 默认 5 条
+	// 單會員/單號碼簡訊限制時間區間內總量，預設 5 條
 	$smsnumlimit = (int)$_GET['smsnumlimitnew'];
 	$smsnumlimit = $smsnumlimit > 0 ? $smsnumlimit : 5;
-	// 单用户/单号码短信时间间隔, 默认 300 秒
+	// 單會員/單號碼簡訊時間間隔，預設 300 秒
 	$smsinterval = (int)$_GET['smsintervalnew'];
 	$smsinterval = $smsinterval > 0 ? $smsinterval : 300;
-	// 万号段短信限制时间区间内总量, 默认 20 条
+	// 萬號段簡訊限制時間區間內總量，預設 20 條
 	$smsmillimit = (int)$_GET['smsmillimitnew'];
 	$smsmillimit = $smsmillimit > 0 ? $smsmillimit : 20;
-	// 全局短信限制时间区间内总量, 默认 1000 条
+	// 全域簡訊限制時間區間內總量，預設 1000 條
 	$smsglblimit = (int)$_GET['smsglblimitnew'];
 	$smsglblimit = $smsglblimit > 0 ? $smsglblimit : 1000;
-	// 短信验证码有效验证次数, 默认 5 次
+	// 簡訊驗證碼有效驗證次數，預設 5 次
 	$smsverifylimit = (int)$_GET['smsverifylimitnew'];
 	$smsverifylimit = $smsverifylimit > 0 ? $smsverifylimit : 5;
-	// 手机号段黑名单, 英文逗号分隔
+	// 手機號碼段黑名單，英文逗號分隔
 	$smsmobileblacklist = $_GET['smsmobileblacklist'];
-	// 手机号段黑名单, 英文逗号分隔
+	// 手機號碼段黑名單，英文逗號分隔
 	$smsmobilesegmentblacklist = $_GET['smsmobilesegmentblacklist'];
-	// 手机号段白名单, 英文逗号分隔
+	// 手機號碼段白名單，英文逗號分隔
 	$smsmobilesegmentwhitelist = $_GET['smsmobilesegmentwhitelist'];
 
 	table_common_setting::t()->update_setting('smsstatus', $smsstatus);
@@ -70,31 +70,31 @@ if(submitcheck('smsgwsubmit')) {
 		['smsgw_admin_list', 'smsgw&operation=list', 0],
 		['smsgw_admin_test', 'smsgw&operation=test', 0]
 	]);
-	// 是否开启 SMS
+	// 是否開啟 SMS
 	$smsstatus = table_common_setting::t()->fetch_setting('smsstatus');
-	// 默认国际区号, 默认 86
+	// 預設國際區號，預設 86
 	$smsdefaultcc = table_common_setting::t()->fetch_setting('smsdefaultcc');
-	// 支持的国际区号, 每行一项
+	// 支援的國際區號，每行一項
 	$smssupportedcc = table_common_setting::t()->fetch_setting('smssupportedcc');
-	// 默认短信验证码长度, 默认 4
+	// 預設簡訊驗證碼長度，預設 4
 	$smsdefaultlength = table_common_setting::t()->fetch_setting('smsdefaultlength');
-	// 限制时间区间, 默认 86400 秒
+	// 限制時間區間，預設 86400 秒
 	$smstimelimit = table_common_setting::t()->fetch_setting('smstimelimit');
-	// 单用户/单号码短信限制时间区间内总量, 默认 5 条
+	// 單會員/單號碼簡訊限制時間區間內總量，預設 5 條
 	$smsnumlimit = table_common_setting::t()->fetch_setting('smsnumlimit');
-	// 单用户/单号码短信时间间隔, 默认 300 秒
+	// 單會員/單號碼簡訊時間間隔，預設 300 秒
 	$smsinterval = table_common_setting::t()->fetch_setting('smsinterval');
-	// 万号段短信限制时间区间内总量, 默认 20 条
+	// 萬號段簡訊限制時間區間內總量，預設 20 條
 	$smsmillimit = table_common_setting::t()->fetch_setting('smsmillimit');
-	// 全局短信限制时间区间内总量, 默认 1000 条
+	// 全域簡訊限制時間區間內總量，預設 1000 條
 	$smsglblimit = table_common_setting::t()->fetch_setting('smsglblimit');
-	// 短信验证码有效验证次数, 默认 5 次
+	// 簡訊驗證碼有效驗證次數，預設 5 次
 	$smsverifylimit = table_common_setting::t()->fetch_setting('smsverifylimit');
-	// 手机号黑名单
+	// 手機號碼黑名單
 	$smsmobileblacklist = table_common_setting::t()->fetch_setting('smsmobileblacklist');
-	// 手机号段黑名单
+	// 手機號碼段黑名單
 	$smsmobilesegmentblacklist = table_common_setting::t()->fetch_setting('smsmobilesegmentblacklist');
-	// 手机号段白名单
+	// 手機號碼段白名單
 	$smsmobilesegmentwhitelist = C::t('common_setting')->fetch_setting('smsmobilesegmentwhitelist');
 
 	showformheader("smsgw&operation=$operation");

@@ -12,5 +12,5 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'blank_content' => 'HTML代碼',
+	'blank_content' => 'HTML 語法',
 	];

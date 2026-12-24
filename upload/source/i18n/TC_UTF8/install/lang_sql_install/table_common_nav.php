@@ -49,7 +49,7 @@ $data = [[
 ], [
     'id' => '3',
     'parentid' => '0',
-    'name' => '圈子',
+    'name' => '群組',
     'title' => 'Group',
     'url' => 'group.php',
     'identifier' => '3',
@@ -209,7 +209,7 @@ $data = [[
 ], [
     'id' => '11',
     'parentid' => '0',
-    'name' => '日誌',
+    'name' => '網誌',
     'title' => 'Blog',
     'url' => 'home.php?mod=space&do=blog',
     'identifier' => '12',
@@ -309,7 +309,7 @@ $data = [[
 ], [
     'id' => '16',
     'parentid' => '0',
-    'name' => '站點統計',
+    'name' => '網站統計',
     'title' => '',
     'url' => 'misc.php?mod=stat',
     'identifier' => 'stat',
@@ -429,7 +429,7 @@ $data = [[
 ], [
     'id' => '22',
     'parentid' => '0',
-    'name' => '帖子',
+    'name' => '文章',
     'title' => '',
     'url' => 'home.php?mod=space&do=thread&view=me',
     'identifier' => 'thread',
@@ -569,7 +569,7 @@ $data = [[
 ], [
     'id' => '29',
     'parentid' => '0',
-    'name' => '日誌',
+    'name' => '網誌',
     'title' => '',
     'url' => 'home.php?mod=space&do=blog',
     'identifier' => 'blog',
@@ -689,7 +689,7 @@ $data = [[
 ], [
     'id' => '35',
     'parentid' => '0',
-    'name' => '圈子',
+    'name' => '群組',
     'title' => '',
     'url' => 'group.php',
     'identifier' => 'group',
@@ -849,7 +849,7 @@ $data = [[
 ], [
     'id' => '45',
     'parentid' => '0',
-    'name' => '日誌',
+    'name' => '網誌',
     'title' => '',
     'url' => 'home.php?mod=space&do=blog',
     'identifier' => 'blog',
@@ -949,7 +949,7 @@ $data = [[
 ], [
     'id' => '50',
     'parentid' => '0',
-    'name' => '發佈',
+    'name' => '發布',
     'title' => '',
     'url' => 'forum.php?mod=misc&action=nav',
     'identifier' => 'post',

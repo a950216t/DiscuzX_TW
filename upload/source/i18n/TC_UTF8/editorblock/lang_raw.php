@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => 'HTML代碼',
-	'description' => 'HTML代碼',
+	'name' => 'HTML 程式碼',
+	'description' => 'HTML 程式碼',
 ];

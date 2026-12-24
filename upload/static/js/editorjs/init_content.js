@@ -145,7 +145,7 @@ var editor = new EditorJS({
 	 * Enable/Disable the read only mode
 	 */
 	readOnly: false,
-	/** 启用自动对焦 */
+	/** 啟用自動對焦 */
 	autofocus: true,
 
 	/**
@@ -167,7 +167,7 @@ var editor = new EditorJS({
 	tools: main_tools,
 	/*
 	toolbar: {
-	    // 这里设置需要显示的按钮
+	    // 這裡設定需要顯示的按鈕
 	    buttons: ['header', 'bold', 'italic', 'underline', 'strike', 'code', 'link', 'image']
 	},
 	 */
@@ -195,7 +195,7 @@ var editor = new EditorJS({
 	},
 	onChange: function (e) {
 		console.log(e);
-		// 触发自动保存草稿
+		// 觸發自動儲存草稿
 		contentChanged = true;
 		scheduleAutoSave();
 		// console.log('something changed');
@@ -253,7 +253,7 @@ const convertBlock = (type, data = undefined, e) => {
 	const index = editor.blocks.getCurrentBlockIndex();
 	const currentBlock = editor.blocks.getBlockByIndex(index);
 	editor.blocks.convert(currentBlock.id, type, {
-		...data, // 合并预设数据
+		...data, // 合併預設資料
 	}).then((newBlock) => {
 		//console.log("New Block:", newBlock);
 		editor.caret.setToBlock(newBlock.id, 'end');
@@ -317,9 +317,9 @@ const blockEvent = (type, data = undefined, e) => {
 }
 
 /**
- * 绑定按钮悬浮显示指定ID的弹窗
- * @param buttonSelector 按钮选择器
- * @param popoverSelector Popover 选择器 (如 Popover-Header)
+ * 綁定按鈕懸浮顯示指定 ID 的彈窗
+ * @param buttonSelector 按鈕選擇器
+ * @param popoverSelector Popover 選擇器 （如 Popover-Header）
  */
 function bindPopover(buttonSelector, popoverSelector) {
 	const button = document.getElementById(buttonSelector);
@@ -328,22 +328,22 @@ function bindPopover(buttonSelector, popoverSelector) {
 	if (!button || !popover) return;
 
 	let hideTimeout;
-	// 动态定位函数
+	// 動態定位函式
 	const updatePosition = () => {
 		const btnRect = button.getBoundingClientRect();
 
 		popover.style.position = 'absolute';
-		popover.style.top = `${btnRect.bottom + window.scrollY}px`; // 下方8px间距
+		popover.style.top = `${btnRect.bottom + window.scrollY}px`; // 下方 8px 間距
 		popover.style.left = `${btnRect.left + window.scrollX - 20 }px`;
 	};
 
-	// 鼠标进入时激活
+	// 滑鼠進入時啟用
 	button.addEventListener('mouseenter', () => {
 		clearTimeout(hideTimeout);
 		popover.classList.remove('Popover-hidden');
 		updatePosition();
 
-		// 动态监听
+		// 動態監聽
 		window.addEventListener('scroll', updatePosition, { passive: true });
 		window.addEventListener('resize', updatePosition);
 	});
@@ -353,7 +353,7 @@ function bindPopover(buttonSelector, popoverSelector) {
 			popover.classList.remove('Popover-hidden');
 			updatePosition();
 
-			// 动态监听
+			// 動態監聽
 			window.addEventListener('scroll', updatePosition, { passive: true });
 			window.addEventListener('resize', updatePosition);
 		} else {
@@ -376,7 +376,7 @@ function bindPopover(buttonSelector, popoverSelector) {
 		popover.classList.remove('Popover-hidden');
 		updatePosition();
 
-		// 动态监听
+		// 動態監聽
 		window.addEventListener('scroll', updatePosition, { passive: true });
 		window.addEventListener('resize', updatePosition);
 	});

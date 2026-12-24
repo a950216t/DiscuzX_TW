@@ -9,7 +9,7 @@
 const IN_API = true;
 const CURSCRIPT = 'api';
 const DISABLEXSSCHECK = true;
-// 第三方服务器异步通知：不做 IP 白名单/禁止访问时段/计划任务等面向访客的检查
+// 第三方伺服器非同步通知：不做 IP 白名單/禁止瀏覽時段/排程任務等面向訪客的檢查
 const DISABLEDEFENSE = true;
 
 require '../../../source/class/class_core.php';

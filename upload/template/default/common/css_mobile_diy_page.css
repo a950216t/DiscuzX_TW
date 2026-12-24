@@ -1,15 +1,15 @@
 
 
 :root {
-    --mdiy-common-width: 1380px; /*全局宽度*/
-    --mdiy-article-width: 1280px; /*文章页宽度*/
-    --mdiy-sidebar-width: 360px; /*侧边宽度*/
-    --mdiy-sidebar-panel-width: 280px; /*面板侧边宽度*/
-    --mdiy-background-body: #f7fafc; /*全局body背景*/
-    --mdiy-background-card: #ffffff; /*模块卡片背景*/
-    --mdiy-border-color: #eff2f7; /*边框色*/
-    --mdiy-border-radius: 0.25rem; /*圆角*/
-    --mdiy-box-shadow-color: rgb(0 0 0 / 8%); /*边框阴影色*/
+    --mdiy-common-width: 1380px; /*全域寬度*/
+    --mdiy-article-width: 1280px; /*文章頁寬度*/
+    --mdiy-sidebar-width: 360px; /*側邊寬度*/
+    --mdiy-sidebar-panel-width: 280px; /*面板側邊寬度*/
+    --mdiy-background-body: #f7fafc; /*全域 body 背景*/
+    --mdiy-background-card: #ffffff; /*模組卡片背景*/
+    --mdiy-border-color: #eff2f7; /*邊框色*/
+    --mdiy-border-radius: 0.25rem; /*圓角*/
+    --mdiy-box-shadow-color: rgb(0 0 0 / 8%); /*邊框陰影色*/
     --mdiy-table-bg: transparent;
     --mdiy-table-accent-bg: transparent;
     --mdiy-table-striped-color: #354052;
@@ -27,7 +27,7 @@
 ::-moz-selection{background:#6190e8;color:#fff}
 body,html{position:relative;overflow-x:hidden;overflow-y:scroll}
 body::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
-body{background-color:#f7f8fa;color:#323233;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;font-size:12px;overflow-y:scroll;-webkit-font-smoothing:antialiased}
+body{background-color:#f7f8fa;color:#323233;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang TC","Microsoft JhengHei","微軟正黑體","PMingLiU",Arial,sans-serif;font-size:12px;overflow-y:scroll;-webkit-font-smoothing:antialiased}
 article,aside,blockquote,body,button,code,dd,details,div,dl,dt,fieldset,figcaption,figure,footer,form,h1,h2,h3,h4,h5,h6,header,hgroup,hr,input,legend,li,menu,nav,ol,p,pre,section,td,textarea,th,ul{margin:0;padding:0}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 ol,ul{list-style:none}

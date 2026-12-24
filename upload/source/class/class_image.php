@@ -139,7 +139,7 @@ class image {
 			$this->tmpfile = $source = tempnam($_G['setting']['attachdir'].'./temp/', 'tmpimg_');
 			$oss = null;
 			$oss_config = getglobal('setting/oss');
-			if(!$data && $source !== FALSE && $_G['setting']['ftp']['on'] == 2) { //Èç¹û¶ÁÈ¡²»ÁËÎÄ¼şÄÚÈİ£¬²¢ÇÒÊÇµÚÈı·½ÔÆ´æ´¢,ÄÇÃ´¶Ô·½¿ÉÄÜÉèÖÃÁË·ÀµÁÁ´£¬Ö±½ÓÏÂÔØÎÄ¼şÄÚÈİÔÙÊÔÒ»°Ñ¡£
+			if(!$data && $source !== FALSE && $_G['setting']['ftp']['on'] == 2) { //å¦‚æœè®€å–ä¸äº†æª”æ¡ˆå…§å®¹ï¼Œä¸¦ä¸”æ˜¯ç¬¬ä¸‰æ–¹é›²ç«¯å„²å­˜ï¼Œé‚£éº¼å°æ–¹å¯èƒ½è¨­å®šäº†é˜²ç›œé€£ï¼Œç›´æ¥ä¸‹è¼‰æª”æ¡ˆå…§å®¹å†è©¦ä¸€æŠŠã€‚
 				$oss_config['oss_key'] = authcode($oss_config['oss_key'], 'DECODE', md5(getglobal('config/security/authkey')));
 				$oss = oss::loadOSS($oss_config);
 				$object = str_starts_with($parse['path'], '/') ? substr($parse['path'], 1) : $parse['path'];

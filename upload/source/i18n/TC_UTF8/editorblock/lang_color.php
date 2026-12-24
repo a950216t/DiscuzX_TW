@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '文本顏色',
-	'description' => '文本顏色增強',
+	'name' => '文字顏色',
+	'description' => '文字顏色增強',
 ];

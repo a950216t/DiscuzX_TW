@@ -73,7 +73,7 @@ if(!submitcheck('editorblocksubmit')) {
 			}
 		}
 	}
-	// 如果有新增加的文件, 需要添加到列表内
+	// 如果有新增加的檔案，需要新增到清單內
 	if(count($avaliableeditorblock) > 0) {
 		foreach($avaliableeditorblock as $editorblock) {
 			$arr = [

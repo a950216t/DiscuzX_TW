@@ -12,12 +12,12 @@ if(!defined('IN_DISCUZ')) {
 
 $lang = [
 	'credits_CREDITS' => '總積分',
-	'credits_DIGESTPOSTS' => '精華帖數',
-	'credits_POSTS' => '發帖數',
+	'credits_DIGESTPOSTS' => '精華文章數',
+	'credits_POSTS' => '發文數',
 	'credits_THREADS' => '主題數',
-	'credits_REPLIES' => '回帖數',
-	'credits_OLTIME' => '在線時間(小時)',
-	'credits_BLOGS' => '日誌數',
+	'credits_REPLIES' => '回覆數',
+	'credits_OLTIME' => '上線時間（小時）',
+	'credits_BLOGS' => '網誌數',
 	'credits_FRIENDS' => '好友數',
 	'credits_ALBUMS' => '相簿數',
 	'credits_DOINGS' => '記錄數',

@@ -33,7 +33,7 @@ if($_G['setting']['darkroom']) {
 			$search_no_result = 1;
 		}
 
-		// 加载模板并显示结果
+		// 載入模板並顯示結果
 		include_once template('misc/darkroom');
 		exit;
 	}

@@ -78,7 +78,7 @@ if($uid && $id && $sign === make_getpws_sign($uid, $id)) {
 		table_common_member::t()->update($uid, ['password' => $password]);
 		table_common_member_field_forum::t()->update($uid, ['authstr' => '']);
 
-		// 给邮箱发送重置或修改密码的邮件
+		// 給信箱傳送重置或修改密碼的郵件
 		if(!function_exists('sendmail')) {
 			include libfile('function/mail');
 		}

@@ -58,12 +58,12 @@ EOT;
 			table_common_nav::t()->delete_by_navtype_id(6, $_GET['delete']);
 		}
 
-		// 先将所有导航项的identifier设为空
+		// 先將所有導航項的 identifier 設為空
 		foreach($navlist as $nav) {
 			table_common_nav::t()->update($nav['id'], ['identifier' => '']);
 		}
 
-		// 处理现有导航项
+		// 處理現有導航項
 		if(is_array($_GET['namenew'])) {
 			foreach($_GET['namenew'] as $id => $name) {
 				$name = trim(dhtmlspecialchars($name));
@@ -90,7 +90,7 @@ EOT;
 			}
 		}
 
-		// 处理新添加的导航项
+		// 處理新增的導航項
 		if(is_array($_GET['newname'])) {
 			foreach($_GET['newname'] as $k => $v) {
 				$v = dhtmlspecialchars(trim($v));
@@ -111,7 +111,7 @@ EOT;
 						'navtype' => 6
 					];
 					$new_id = table_common_nav::t()->insert($data);
-					// 如果新添加的是发布按钮，更新其identifier
+					// 如果新新增的是發布按鈕，更新其 identifier
 					if($newis_post) {
 						table_common_nav::t()->update($new_id, ['identifier' => 'post']);
 					}
@@ -138,7 +138,7 @@ EOT;
 
 		showformheader("nav&operation=mnav&do=edit&id=$id");
 		showtableheader();
-		showsetting('misc_customnav_icon', 'iconnew', $nav['icon'], 'text', '', 0, '支持图片URL或字体图标代码，例如：<br/>图片URL: http://example.com/icon.png<br/>字体图标: &amp;#xf015; (FontAwesome图标代码)');
+		showsetting('misc_customnav_icon', 'iconnew', $nav['icon'], 'text', '', 0, '支援圖片 URL 或字型圖示代碼，例如：<br/>圖片 URL: http://example.com/icon.png<br/>字型圖示：&amp;#xf015;（FontAwesome 圖示代碼）');
 		showsetting('misc_customnav_name', 'namenew', $nav['name'], 'text');
 		showsetting('misc_customnav_url', 'urlnew', $nav['url'], 'text', $nav['type'] == '0');
 		if($nav['type']) {

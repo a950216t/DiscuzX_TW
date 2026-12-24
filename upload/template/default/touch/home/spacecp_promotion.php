@@ -4,7 +4,7 @@
 	<!--{hook/spacecp_promotion_top}-->
 	<!--{if $_G['setting']['creditspolicy']['promotion_visit'] || $_G['setting']['creditspolicy']['promotion_register']}-->
 		<div class="profile-form promotion-form">
-			<!-- 推广说明 -->
+			<!-- 推廣說明 -->
 			<div class="promotion-info">
 				<!--{if $_G['setting']['creditspolicy']['promotion_visit']}-->
 					<div class="promotion-info-item">

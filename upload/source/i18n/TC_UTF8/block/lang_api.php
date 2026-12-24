@@ -12,5 +12,5 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'api_url' => '接口地址',
+	'api_url' => '介面地址',
 	];

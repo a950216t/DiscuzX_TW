@@ -456,11 +456,11 @@ if(!submitcheck('editsubmit')) {
 		if($isfirstpost && $isorigauthor && $_G['group']['allowreplycredit']) {
 			$param['replycredit_rule'] = $replycredit_rule;
 		}
-		// 原创声明 0未声明、1声明原创、-1非原创
+		// 原創聲明 0 未聲明、1 聲明原創、-1 非原創
 		if(!empty($original)) {
 			$param['original'] = $original;
 		}
-		// 文章来源
+		// 文章來源
 		if(!empty($source)) {
 			$param['source'] = $source;
 		}
@@ -480,7 +480,7 @@ if(!submitcheck('editsubmit')) {
 		}
 		// cover end
 
-		// 开始处理json编辑器内容中的图片、视频等附件
+		// 開始處理 json 編輯器內容中的圖片、影片等附件
 		if(is_valid_non_empty_json($param['content'], true)) {
 			$blocksData = json_decode($param['content'], true);
 
@@ -512,7 +512,7 @@ if(!submitcheck('editsubmit')) {
 				}
 			}
 		}
-		// 结束处理json编辑器内容中的图片、视频等附件
+		// 結束處理 json 編輯器內容中的圖片、影片等附件
 
 		$modpost->editpost($param);
 

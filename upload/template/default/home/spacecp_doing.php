@@ -58,16 +58,16 @@ function succeedhandle_$_GET[handlekey](url, msg, values) {
 	var key = '$_GET[key]';
 	var docid = $docid;
 	
-	// 区分对动态的回复和对评论的回复
+	// 區分對動態的回覆和對評論的回覆
 	if (docid == 0) {
-		// 对动态的一级回复，发布成功后刷新到第一页，以便显示新评论
+		// 對動態的一級回覆，發布成功後重新整理到第一頁，以便顯示新評論
 		if (typeof current_comment_pages !== 'undefined') {
-			// 重置当前页码为1
+			// 重置目前頁碼為 1
 			current_comment_pages[doid] = 1;
 		}
 		docomment_get(doid, key, 1);
 	} else {
-		// 对评论的回复，发布成功后保留在当前页
+		// 對評論的回覆，發布成功後保留在目前頁
 		docomment_get(doid, key);
 	}
 }

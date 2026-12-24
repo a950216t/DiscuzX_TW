@@ -63,7 +63,7 @@ function show_todo() {
 		return;
 	}
 
-	// 计算各类待办总数
+	// 計算各類待辦總數
 	$contentmod = $threadsmod + $postsmod + $blogsmod + $doingsmod + $picturesmod + $sharesmod + $commentsmod + $articlesmod + $articlecommentsmod + $topiccommentsmod;
 	$othermod = $medalsmod + $groupmod + $reportcount + $threadsdel + ($verify ? array_sum(array_column($verify, 1)) : 0) + $errcredits;
 	$totalcount = $membersmod + $contentmod + $othermod;
@@ -74,15 +74,15 @@ function show_todo() {
 function show_sitestatus() {
 	global $_G, $lang;
 
-	// 仅创始人可见
+	// 僅創始人可見
 	if(!isfounder()) {
 		return;
 	}
 
-	// 获取服务器资源信息
+	// 取得伺服器資源資訊
 	$sitestatus = [];
 
-	// 检测 shell_exec 是否可用
+	// 檢測 shell_exec 是否可用
 	$shellExecEnabled = function_exists('shell_exec') && !in_array('shell_exec', array_map('trim', explode(',', ini_get('disable_functions'))));
 	$sitestatus['shell_exec_enabled'] = $shellExecEnabled;
 
@@ -90,7 +90,7 @@ function show_sitestatus() {
 	$sitestatus['cpu'] = 0;
 	$sitestatus['cpu_supported'] = false;
 	if(!str_starts_with(PHP_OS, 'WIN')) {
-		// 读取 /proc/stat 的辅助函数：优先 file_get_contents，受 open_basedir 限制时回退 shell_exec
+		// 讀取 /proc/stat 的輔助函式：優先 file_get_contents，受 open_basedir 限制時回退 shell_exec
 		$readCpuStat = function() use ($shellExecEnabled) {
 			$line = '';
 			$line = @file_get_contents('/proc/stat');
@@ -104,7 +104,7 @@ function show_sitestatus() {
 		};
 		$stat1 = $readCpuStat();
 		if($stat1) {
-			usleep(1000000); // 1秒采样间隔
+			usleep(1000000); // 1 秒采樣間隔
 			$stat2 = $readCpuStat();
 			if($stat2) {
 				$total1 = array_sum($stat1);
@@ -119,13 +119,13 @@ function show_sitestatus() {
 			}
 		}
 
-		// 内存使用率
+		// 記憶體使用率
 		$sitestatus['memory'] = 0;
 		$sitestatus['memory_total'] = 0;
 		$sitestatus['memory_used'] = 0;
 		$sitestatus['memory_supported'] = false;
 
-		// 优先 file_get_contents，受 open_basedir 限制时回退 shell_exec
+		// 優先 file_get_contents，受 open_basedir 限制時回退 shell_exec
 		$meminfo = @file_get_contents('/proc/meminfo');
 		if(!$meminfo && $shellExecEnabled) {
 			$meminfo = @shell_exec('cat /proc/meminfo 2>/dev/null');
@@ -144,7 +144,7 @@ function show_sitestatus() {
 		}
 	}
 
-	// 磁盘使用率
+	// 磁碟使用率
 	$diskTotal = 0;
 	$diskFree = 0;
 	$diskFunctionsEnabled = function_exists('disk_total_space') && function_exists('disk_free_space') && !in_array('disk_total_space', array_map('trim', explode(',', ini_get('disable_functions')))) && !in_array('disk_free_space', array_map('trim', explode(',', ini_get('disable_functions'))));
@@ -166,7 +166,7 @@ function show_sitestatus() {
 	$sitestatus['dbsize'] = '<span id="dbsizeMsg"><a class="sysinfo-detail" onclick="dbsize(this.href, event)" href="'.ADMINSCRIPT.'?action=index&formhash='.FORMHASH.'&operation=dbsize">'.$lang['detail'].'</a></span>';
 	$sitestatus['attachsize'] = '<span id="attachsizeMsg"><a class="sysinfo-detail" onclick="attachsize(this.href, event)" href="'.ADMINSCRIPT.'?action=index&formhash='.FORMHASH.'&operation=attachsize">'.$lang['detail'].'</a></span>';
 
-	// MySQL 状态
+	// MySQL 狀態
 	try {
 		$dbStatus = DB::fetch_first("SHOW STATUS LIKE 'Threads_connected'");
 		$sitestatus['mysql_threads'] = $dbStatus['Value'] ?? 0;
@@ -176,7 +176,7 @@ function show_sitestatus() {
 		$sitestatus['mysql_threads'] = 0;
 	}
 
-	// Redis 状态
+	// Redis 狀態
 	$sitestatus['redis_status'] = 'none';
 	if(function_exists('redis') || class_exists('Redis')) {
 		try {
@@ -196,7 +196,7 @@ function show_sitestatus() {
 		}
 	}
 
-	// 备份状态
+	// 備份狀態
 	$backupDir = DISCUZ_ROOT.'data/backup_';
 	$backups = glob($backupDir.'*', GLOB_ONLYDIR);
 	if($backups) {
@@ -210,11 +210,11 @@ function show_sitestatus() {
 		$sitestatus['backup_status'] = 'warning';
 	}
 
-	// 安全评分计算
+	// 安全評分計算
 	$securityScore = 100;
 	$securityIssues = [];
 
-	// 检查关键配置 - 使用纯文本提示，避免HTML标签
+	// 檢查關鍵設定 - 使用純文字提示，避免 HTML 標籤
 	if(empty($_G['config']['admincp']['founder'])) {
 		$securityScore -= 15;
 		$securityIssues[] = cplang('sitestatus_issue_nofounder');

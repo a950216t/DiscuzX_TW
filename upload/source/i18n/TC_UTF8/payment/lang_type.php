@@ -11,7 +11,7 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'payment_credit' => '積分充值',
+	'payment_credit' => '積分儲值',
 	'payment_invite' => '購買邀請碼',
 ];
 

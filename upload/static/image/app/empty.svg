@@ -8,7 +8,7 @@
             <use xlink:href="#path-1" fill="black"></use>
         </mask>
     </defs>
-    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g id="頁面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="空白">
             <rect id="矩形" fill="#DEDEDE" x="0" y="0" width="80" height="80" rx="10"></rect>
             <use id="矩形" stroke="#979797" mask="url(#mask-2)" stroke-width="4" stroke-linejoin="bevel" stroke-dasharray="4" xlink:href="#path-1"></use>

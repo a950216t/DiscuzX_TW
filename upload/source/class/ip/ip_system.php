@@ -38,7 +38,7 @@ class ip_system {
 	private $memoryCacheTTL = 86400;
 
 	/**
-	 * 构造函数
+	 * 構造函式
 	 */
 	public function __construct() {
 		$sys_lang = getglobal('i18n');
@@ -49,7 +49,7 @@ class ip_system {
 	}
 
 	/**
-	 * 析构函数
+	 * 析構函式
 	 */
 	public function __destruct() {
 		if($this->filePointer !== null) {

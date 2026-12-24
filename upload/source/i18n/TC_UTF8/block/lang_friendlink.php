@@ -13,17 +13,17 @@ if(!defined('IN_DISCUZ')) {
 $lang =
 	[
 	'friendlink_content' => '展示樣式',
-	'friendlink_content_both' => 'logo和文字',
-	'friendlink_content_logo' => '僅logo',
+	'friendlink_content_both' => 'logo 和文字',
+	'friendlink_content_logo' => '僅 logo',
 	'friendlink_content_text' => '僅文字',
-	'friendlink_type' => '鏈接分組',
-	'friendlink_type_group1' => '分組1',
-	'friendlink_type_group2' => '分組2',
-	'friendlink_type_group3' => '分組3',
-	'friendlink_type_group4' => '分組4',
-	'friendlink_titlelength' => '站點名稱長度',
-	'friendlink_titlelength_comment' => '設定站點名稱的最大長度',
+	'friendlink_type' => '連結分組',
+	'friendlink_type_group1' => '分組 1',
+	'friendlink_type_group2' => '分組 2',
+	'friendlink_type_group3' => '分組 3',
+	'friendlink_type_group4' => '分組 4',
+	'friendlink_titlelength' => '網站名稱長度',
+	'friendlink_titlelength_comment' => '設定網站名稱的最大長度',
 	'friendlink_summarylength' => '簡介長度',
-	'friendlink_summarylength_comment' => '設定站點簡介最大長度',
+	'friendlink_summarylength_comment' => '設定網站簡介最大長度',
 	];
 

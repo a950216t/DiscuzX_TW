@@ -71,7 +71,7 @@ if(submitcheck('settingsubmit')) {
 	}
 	showsetting('setting_doing_dynamic_fname', 'settingnew[doing_dynamic_fname]', $setting['doing_dynamic_fname'], 'radio');
 
-	// 记录图片/视频上传限制设置，未保存过设置时显示默认值
+	// 記錄圖片/影片上傳限制設定，未儲存過設定時顯示預設值
 	$setting['doingimgmaxnum'] = isset($setting['doingimgmaxnum']) ? $setting['doingimgmaxnum'] : 9;
 	$setting['doingimgmaxsize'] = isset($setting['doingimgmaxsize']) ? $setting['doingimgmaxsize'] : 2048;
 	$setting['doingvideoallow'] = isset($setting['doingvideoallow']) ? $setting['doingvideoallow'] : 1;

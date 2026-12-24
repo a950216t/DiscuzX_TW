@@ -4,7 +4,7 @@
     "plugin": {
       "available": "1",
       "adminid": "1",
-      "name": "我的马甲",
+      "name": "我的分身",
       "identifier": "myrepeats",
       "description": "",
       "datatables": "",
@@ -14,7 +14,7 @@
       "__modules": [
         {
           "name": "memcp",
-          "menu": "我的马甲",
+          "menu": "我的分身",
           "url": "",
           "type": "7",
           "adminid": "0",
@@ -42,14 +42,14 @@
     "var": [
       {
         "displayorder": "0",
-        "title": "允许使用马甲",
-        "description": "设置哪些用户组可以使用马甲切换功能",
+        "title": "允許使用分身",
+        "description": "設定哪些用戶組可以使用分身切換功能",
         "variable": "usergroups",
         "type": "groups",
         "extra": ""
       }
     ],
-    "intro": "本插件方便用户快速的在自己的多个账户间自由切换",
+    "intro": "本外掛方便會員快速在自己的多個帳戶間自由切換",
     "installfile": "install.php",
     "uninstallfile": "uninstall.php"
   }

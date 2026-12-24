@@ -594,7 +594,7 @@ class editorBlock {
 
 	/*
 	 * [media id,url,width]
-	 * 支持audio、video解析，用法：[media id,[url data.file.url,data.file.remote,data.file.directory],300]
+	 * 支援 audio、video 解析，用法：[media id,[url data.file.url,data.file.remote,data.file.directory],300]
 	 */
 	const rMedia = '/\[media ([a-zA-Z\.]+),([^,\]]+),([a-zA-Z0-9%\.]+)(?:,([^,\]]+))?\]/s';
 
@@ -674,7 +674,7 @@ class editorBlock {
 				// in the editor changes.
 			    // console.log(code)
 			});
-			// flask.updateCode('云诺');
+			// flask.updateCode('雲諾');
 			// This will also trigger .onUpdate()
 			flask$rand.updateCode(code$rand);
 
@@ -701,31 +701,31 @@ class editorBlock {
 			const copyBtn$rand = document.getElementById('codeflask-copy-{id}');
 			copyBtn$rand.addEventListener('click', function() {
 			    try {
-			        // 先检查 Clipboard API 是否可用
+			        // 先檢查 Clipboard API 是否可用
 			        if (navigator.clipboard && navigator.clipboard.writeText) {
-			            // 使用 Clipboard API 复制代码
+			            // 使用 Clipboard API 複製代碼
 			            navigator.clipboard.writeText(code$rand).then(function() {
-			                // 复制成功提示
+			                // 複製成功提示
 			                const originalText = copyBtn$rand.innerHTML;
-			                copyBtn$rand.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 已复制';
+			                copyBtn$rand.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 已複製';
 
-			                // 一段时间后恢复原文本
+			                // 一段時間後恢復原文字
 			                setTimeout(function() {
 			                    copyBtn$rand.innerHTML = originalText;
 			                }, 2000);
 			            }).catch(function(err) {
-			                // 复制失败处理
-			                console.error('复制失败:', err);
+			                // 複製失敗處理
+			                console.error('複製失敗：', err);
 
-			                // 降级方案：使用传统的复制方法
+			                // 降級方案：使用傳統的複製方法
 			                fallbackCopyTextToClipboard(code$rand);
 			            });
 			        } else {
-			            // Clipboard API 不可用时直接使用降级方案
+			            // Clipboard API 不可用時直接使用降級方案
 			            fallbackCopyTextToClipboard(code$rand);
 			        }
 
-			        // 提取降级方案为独立函数
+			        // 提取降級方案為獨立函數
 			        function fallbackCopyTextToClipboard(text) {
 			            const textArea = document.createElement('textarea');
 			            textArea.value = text;
@@ -737,19 +737,19 @@ class editorBlock {
 			            try {
 			                document.execCommand('copy');
 			                const originalText = copyBtn$rand.innerHTML;
-			                copyBtn$rand.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 已复制';
+			                copyBtn$rand.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 已複製';
 
 			                setTimeout(function() {
 			                    copyBtn$rand.innerHTML = originalText;
 			                }, 2000);
 			            } catch (copyErr) {
-			                console.error('传统复制方法也失败了:', copyErr);
+			                console.error('傳統複製方法也失敗了:', copyErr);
 			            } finally {
 			                document.body.removeChild(textArea);
 			            }
 			        }
 			    } catch (err) {
-			        console.error('复制功能不可用:', err);
+			        console.error('複製功能不可用：', err);
 			    }
 			});
 
@@ -757,7 +757,7 @@ class editorBlock {
 			const Toggle$rand = document.getElementById('codeflask-Toggle-{id}');
 			bottomBtn$rand.addEventListener('click', function() {
 			        if (isCollapsed$rand) {
-			            // 展开代码
+			            // 展開代碼
 			            isCollapsed$rand = false;
 				    const codeElement$rand = editorElem$rand.querySelector('.codeflask__code');
 			            if (codeElement$rand) {
@@ -766,10 +766,10 @@ class editorBlock {
 				            editorElem$rand.parentElement.style.height = actualHeight$rand + 'px';
 				            editorElem$rand.style.height = actualHeight$rand + 'px';
 			            }
-			            bottomBtn$rand.innerHTML = '<button class="editorjs-codeFlask_BottomToggle" title="折叠代码"><span class="toggle-icon">▲</span> 折叠</button>';
+			            bottomBtn$rand.innerHTML = '<button class="editorjs-codeFlask_BottomToggle" title="折疊代碼"><span class="toggle-icon">▲</span> 折疊</button>';
 			            Toggle$rand.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
 				} else {
-			            // 折叠代码
+			            // 折疊代碼
 			            isCollapsed$rand = true;
 				    if (coderow$rand < 20) {
 			                editorElem$rand.parentElement.style.height = '300px';
@@ -778,7 +778,7 @@ class editorBlock {
 			                editorElem$rand.parentElement.style.height = '500px';
 			                editorElem$rand.style.height = '500px';
 			            }
-			            bottomBtn$rand.innerHTML = '<button class="editorjs-codeFlask_BottomToggle expand-mode" title="展开代码" data-empty="false"><span class="toggle-icon">▼</span> 展开</button>';
+			            bottomBtn$rand.innerHTML = '<button class="editorjs-codeFlask_BottomToggle expand-mode" title="展開代碼" data-empty="false"><span class="toggle-icon">▼</span> 展開</button>';
 			            Toggle$rand.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
 				}
 			});
@@ -792,7 +792,7 @@ EOF;
 	}
 
 	/*
-	 * 调用示例：[media id,[url data.file.url,data.file.remote,data.file.directory],300,[url data.coverImage.url,data.coverImage.remote,data.coverImage.directory]]
+	 * 呼叫範例：[media id,[url data.file.url,data.file.remote,data.file.directory],300,[url data.coverImage.url,data.coverImage.remote,data.coverImage.directory]]
 	 */
 	private function _media($m, $value = null) {
 		$id = $this->_value($m[1], $value);

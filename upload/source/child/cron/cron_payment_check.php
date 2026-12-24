@@ -10,7 +10,7 @@ if(!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
 
-// 支付订单对账：向支付渠道主动查单，补偿丢失的异步通知
+// 支付訂單對帳：向支付渠道主動查單，補償丟失的非同步通知
 $setting = table_common_setting::t()->fetch_all_setting(['ec_wechat', 'ec_alipay', 'ec_qpay', 'payment_channels'], true);
 $channels = [];
 foreach(['wechat' => 'ec_wechat', 'alipay' => 'ec_alipay', 'qpay' => 'ec_qpay'] as $channel => $skey) {

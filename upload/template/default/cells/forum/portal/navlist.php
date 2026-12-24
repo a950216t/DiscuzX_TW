@@ -5,20 +5,20 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /*
- * 聚合主题导航的细胞模板
- * 模板调用方法：{cells forum/portal/navlist}
+ * 聚合主題導覽的細胞模板
+ * 模板呼叫方法：{cells forum/portal/navlist}
  */
 
 class forum_portal_navlist {
 
-	public static $name = '聚合首页导航';
+	public static $name = '聚合首頁導覽';
 	public static $useage = '{cells forum/portal/navlist}';
 	public static $cellList = array(
-		'forum/portal/navlist/loop_start' => '循环体开始 (必须包含)',
-		'forum/portal/navlist/loop_end' => '循环体结束 (必须包含)',
-		'forum/portal/navlist/name' => '导航文字',
-		'forum/portal/navlist/url' => '导航链接',
-		'forum/portal/navlist/current_class' => '当前导航样式',
+		'forum/portal/navlist/loop_start' => '循環體開始（必須包含）',
+		'forum/portal/navlist/loop_end' => '循環體結束（必須包含）',
+		'forum/portal/navlist/name' => '導覽文字',
+		'forum/portal/navlist/url' => '導覽連結',
+		'forum/portal/navlist/current_class' => '目前導覽樣式',
 	);
 	public static $requireList = array(
 		'forum/portal/navlist/loop_start',

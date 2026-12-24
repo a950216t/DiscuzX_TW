@@ -1,5 +1,5 @@
 /*
-[name]蓝[/name]
+[name]藍[/name]
 [iconbgcolor]#0053B9[/iconbgcolor]
 Powered by Discuz! X
 */
@@ -10,15 +10,15 @@ body { background: #FFF url(bgimg.jpg) no-repeat 50% 0; }
 .ct2_a, .ct3_a { background-color: #FFF; }
 
 /* ============================================================
-   新增 UI 组件配色（胶囊导航 / 快捷导航气泡 / 统计页）
-   主色：#2B7ACD  强调：#369  白底 tab 阴影：#114F90
+   新增 UI 元件配色（膠囊導航 / 快捷導航氣泡 / 統計頁）
+   主色：#2B7ACD  強調：#369  白底 tab 陰影：#114F90
    ============================================================ */
-/* 导航条溢出渐隐：遮罩=导航底色，边缘阴影=白底 tab 的内阴影色 */
+/* 導航條溢位漸隱：遮罩=導航底色，邊缘陰影=白底 tab 的內陰影色 */
 #nv > ul { background-image: linear-gradient(to right, #2B7ACD 40%, transparent), linear-gradient(to left, #2B7ACD 40%, transparent), linear-gradient(to right, #114F90, transparent), linear-gradient(to left, #114F90, transparent); }
-/* 白底 tab 已有内阴影，去掉主样式里的白色高光，避免叠加发灰 */
+/* 白底 tab 已有內陰影，去掉主樣式裡的白色高光，避免疊加發灰 */
 #nv li.a { box-shadow: none; }
 
-/* 快捷导航气泡 */
+/* 快捷導航氣泡 */
 #qmenu_menu { border-color: #C2D5E3; }
 	#qmenu_menu.blk:before { background: #E5EDF2; color: #369; }
 	#qmenu_menu ul.nav a:hover { background-color: #E5EDF2; color: #369; }
@@ -29,7 +29,7 @@ body { background: #FFF url(bgimg.jpg) no-repeat 50% 0; }
 		#qmenu_menu #fjump_menu .jump_bdl p.a a { background-color: #E5EDF2; color: #369; }
 		#qmenu_menu #fjump_menu .jump_bdl li::-webkit-scrollbar-thumb { background: #C2D5E3; }
 
-/* 统计页：图表配色由 static/js/stat.js 读取这些自定义属性 */
+/* 統計頁：圖表配色由 static/js/stat.js 讀取這些自訂屬性 */
 .stat-page { --stat-c1: #2B7ACD; --stat-c2: #114F90; --stat-c3: #369; --stat-c6: #C2D5E3; --stat-grid: #E5EDF2; --stat-axis: #C2D5E3; --stat-pointer: #E5EDF2; }
 	.stat-kpi-num, .stat-metric b, .stat-mx .stat-mx-total { color: #2B7ACD; }
 	.stat-chip.on { border-color: #2B7ACD; background: #2B7ACD; }

@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '音頻',
-	'description' => '音頻區塊',
+	'name' => '音訊',
+	'description' => '音訊區塊',
 ];

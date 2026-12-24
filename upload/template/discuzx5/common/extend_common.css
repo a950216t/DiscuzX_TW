@@ -336,7 +336,7 @@ input[name="searchkey"] {width: 120px;}
 .bm_c {padding:15px 20px 20px}
 
 
-/* 头部开始 */
+/* 頭部開始 */
 input:focus{border-color:var(--dz-nvbg);outline:0}
 .rotateInFiniteOne{-webkit-transform-origin:50% 50%;transform-origin:50% 50%;-webkit-animation:rotateInFiniteOne 3s linear infinite;animation:rotateInFiniteOne 3s linear infinite;}
 @-webkit-keyframes rotateInFiniteOne{0%{-webkit-transform:rotateZ(0deg);opacity:1;}
@@ -376,7 +376,7 @@ img{border:none;}
 .dz_user_qmenu .qmenu_ico li a:hover {font-size:12px;zoom:1}
 .dz_user_qmenu .qmenu_ico li a:hover span {display:block;width:36px;height:36px;line-height:36px;overflow:hidden;text-align:center;background:rgba(0,0,0,.6);color:var(--dz-ff)}
 .
-/*搜索*/
+/* 搜尋 */
 
 #scbar{width:180px;border-top:0;border-bottom:0;border-radius:26px;border:0;background:var(--dz-bgf);height:33px!important;line-height:33px!important;}
 #scbar_txt_short{float:left;width:120px!important;padding-left:15px;height:36px;line-height:36px;border:0;background:var(--dz-bgf);outline:none;}
@@ -406,7 +406,7 @@ img{border:none;}
     100%{-webkit-transform: scale(1);-moz-transform: scale(1);-ms-transform: scale(1);-o-transform: scale(1);transform: scale(1);}
 }
 
-/*二级导航*/
+/* 二級導覽 */
 .dz_layer_search .p_pop{background:var(--dz-bgf);padding:0;min-width:57px;border:0;box-shadow:0 0.2rem 0.8rem rgba(51,51,51,.15);overflow:hidden;}
 #hds .p_pop{-webkit-animation:winAlertIn .4s;-o-animation:winAlertIn .4s;animation:winAlertIn .4s;background:var(--dz-bgf);padding:0;min-width:150px;border:0;box-shadow:0 0.2rem 0.8rem rgba(51,51,51,.15);border-radius:4px;overflow:hidden;}
 #hds .p_pop a{display:block;padding:0 20px;text-align:center;color:var(--dz-alink);font-size:14px;border-bottom:1px solid #f3f3f3;border-top:0;height:40px;line-height:40px;}
@@ -590,7 +590,7 @@ img{border:none;}
 .poptip-popper .poptip-arrow:after{content:" ";top:1px;margin-left:-7px;border-width: 7px;border-top-width:0;border-bottom-color:var(--dz-bgf)}
 .poptip-popper .poptip-content{box-shadow:0 8px 20px 0 rgba(28,54,108,.05),0 4px 12px 0 rgba(28,54,108,.08)}
 
-/* 头像元素 */
+/* 頭像元素 */
 .e-avatar{overflow:hidden;border-radius:50%;display:inline-block;background-color:var(--dz-borderb);border:2px solid var(--dz-borderb);}
 .e-avatar img{width:100%;height:100%}
 .e-avatar.large-x{width:120px;height:120px}
@@ -606,7 +606,7 @@ img{border:none;}
 .guestbox_p{font-size: 14px;margin-bottom: 10px;}
 .guestbox_btn {background:var(--dz-nvbg);margin-right:24px;padding:5.5px 14px;font-size:14px;color:var(--dz-ff);border-radius:4px;max-width: 80px;margin: 0 auto;}
 .guestbox_btn a {color:var(--dz-ff);margin:0 1px;}
-/* 头部结束 */
+/* 頭部結束 */
 
 /* foot */
 #ft {background:none;padding:5px 0;line-height:24px;color:var(--dz-fc)}
@@ -704,7 +704,7 @@ div[id*='fwin_a_friend_li'] .m_c .c {min-width:300px;padding-bottom:15px;font-si
 .poke li {height:24px;font-size:14px}
 #itemcp_bump {border-top:none !important}
 .fwinmask .dopt p .px, .fwinmask .hasd .px {width:125px !important}
-/* 快速回复 */
+/* 快速回覆 */
 .tedt {width:99%;border-color:var(--dz-borderc);border-radius:var(--dz-radius-s)}
 .tedt .pt {background:none;font-size:14px}
 .tedt .pt a img {max-height:24px;margin-left:6px}
@@ -764,7 +764,7 @@ body .colorwd {width:36px !important;height:36px !important;line-height:36px !im
 
 
 
-/* 公共帖子列表 */
+/* 公共文章清單 */
 .forumportal_list .tb-c {padding:5px 20px}
 .forumportal_listc {margin-bottom:-18px;overflow:hidden}
 .forumportal_listc li.kmlist {padding:18px 0;min-height:48px;border-top:1px solid var(--dz-borderb);position:relative}
@@ -1052,7 +1052,7 @@ body .colorwd {width:36px !important;height:36px !important;line-height:36px !im
 .card_mn .c span.y, .card_mn .c div, .card_mn .c div a {font-size:12px;color:var(--dz-fc)}
 
 
-/* 快速回复 */
+/* 快速回覆 */
 .tedt {width:99%;border-color:var(--dz-borderc);border-radius:var(--dz-radius-s)}
 .tedt .pt {background:none;font-size:14px}
 .tedt .pt a img {max-height:24px;margin-left:6px}

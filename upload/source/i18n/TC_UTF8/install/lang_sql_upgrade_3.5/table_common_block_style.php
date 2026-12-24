@@ -9,7 +9,7 @@
 $data = [
   [
     'blockclass' => 'html_misctag',
-    'name' => '[內置]標籤模版',
+    'name' => '[內置]標籤模板',
     'template' =>
     [
       'raw' => '<!-- 熱門標籤模組 -->

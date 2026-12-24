@@ -7,28 +7,28 @@
  */
 
 /**
- * 微信 JS-SDK 分享（Discuz! 核心增强）
+ * 微信 JS-SDK 分享（Discuz! 核心增強）
  *
- * 公众号凭据来源（优先级）：
- *   1. 后台「全局 -> 微信分享」中单独填写的 AppID / AppSecret（wxshare 设置）
- *   2. 后台「账号 -> 微信」已配置的公众号凭据（setting[wechat]）
+ * 公眾號憑據來源（優先級）：
+ *   1. 後台「全域 -> 微信分享」中單獨填寫的 AppID / AppSecret（wxshare 設定）
+ *   2. 後台「帳號 -> 微信」已設定的公眾號憑據（setting[wechat]）
  *
  * ────────────────────────────────────────────────────────────────────────
- * ★ 给「其他微信生态功能」复用的统一入口（避免重复刷新 access_token 互相挤掉）
+ * ★ 給「其他微信生態功能」復用的統一入口（避免重複重新整理 access_token 互相擠掉）
  *
- *   微信的 client_credential（cgi-bin/token）是【同一 AppID 全局唯一、刷新即作废旧
- *   token】的凭证。若各功能各自独立去刷新，会互相把对方的 token 打掉，导致间歇性
- *   失效。因此本文件提供【唯一的、带缓存与并发锁】的令牌入口，其他功能请直接调用：
+ *   微信的 client_credential（cgi-bin/token）是【同一 AppID 全域唯一、重新整理即作廢舊
+ *   token】的憑證。若各功能各自獨立去重新整理，會互相把對方的 token 打掉，導致間歇性
+ *   失效。因此本檔案提供【唯一的、帶快取與並行鎖】的權杖入口，其他功能請直接呼叫：
  *
  *     - weixin::get_access_token($appid, $appsecret)
- *           取得分享/模板消息/自定义菜单等后端 API 共用的 access_token，
- *           内部按 appid 隔离缓存、带文件锁防止并发刷新冲突。
+ *           取得分享/模板訊息/自訂選單等後端 API 共用的 access_token，
+ *           內部按 appid 隔離快取、帶檔案鎖防止並行重新整理衝突。
  *     - weixin::get_jsapi_ticket($appid, $appsecret)
- *           取得 JS-SDK 用的 jsapi_ticket（基于上面的 token，自动复用）。
+ *           取得 JS-SDK 用的 jsapi_ticket（基於上面的 token，自動復用）。
  *
- *   注意：本文件缓存的是「公众平台后端 API 凭证（cgi-bin/token）」，与核心
- *   account_wechat 用于「网页授权登录（sns/oauth2/access_token）」的用户级
- *   token 是【两种不同类型】，请勿混用，也无需复用。
+ *   注意：本檔案快取的是「公眾平台後端 API 憑證（cgi-bin/token）」，與核心
+ *   account_wechat 用於「網頁授權登入（sns/oauth2/access_token）」的會員級
+ *   token 是【兩種不同類型】，請勿混用，也無需復用。
  * ────────────────────────────────────────────────────────────────────────
  */
 
@@ -39,7 +39,7 @@ if(!defined('IN_DISCUZ')) {
 class weixin {
 
 	/**
-	 * 当前是否处于微信浏览器环境
+	 * 目前是否處於微信瀏覽器環境
 	 *
 	 * @return bool
 	 */
@@ -50,14 +50,14 @@ class weixin {
 	}
 
 	/**
-	 * 取得「微信公众平台后端 API」access_token（带缓存 + 并发锁 + 同请求复用）
+	 * 取得「微信公眾平台後端 API」access_token（帶快取 + 並行鎖 + 同請求復用）
 	 *
-	 * 这是全站微信后端功能的【唯一】token 入口。其他功能（模板消息、自定义菜单、素材
-	 * 管理等）都应调用本函数，而不是各自去请求 cgi-bin/token，以避免互相刷新冲突。
+	 * 這是全站微信後端功能的【唯一】token 入口。其他功能（模板訊息、自訂選單、素材
+	 * 管理等）都應呼叫本函式，而不是各自去請求 cgi-bin/token，以避免互相重新整理衝突。
 	 *
 	 * @param string $appid
 	 * @param string $appsecret
-	 * @return string|false 成功返回 token，失败返回 false
+	 * @return string|false 成功回傳 token，失敗回傳 false
 	 */
 	public static function get_access_token($appid, $appsecret) {
 		static $runtimeCache = [];
@@ -71,14 +71,14 @@ class weixin {
 		$token = $slot['token'] ?? '';
 		$expire = intval($slot['expire'] ?? 0);
 
-		// 留 300 秒缓冲提前刷新，降低并发窗口
+		// 留 300 秒緩衝提前重新整理，降低並行視窗
 		if($token && $expire > TIMESTAMP + 300) {
 			$runtimeCache[$key] = $token;
 			return $token;
 		}
 
 		if(!self::refresh_lock('token')) {
-			// 锁被占用（其他请求正在刷新），读一次缓存降级返回，避免阻塞与重复刷新
+			// 鎖被佔用（其他請求正在重新整理），讀一次快取降級回傳，避免阻塞與重複重新整理
 			if($token) {
 				$runtimeCache[$key] = $token;
 				return $token;
@@ -87,7 +87,7 @@ class weixin {
 		}
 
 		try {
-			// 双重检查：拿锁后再看一眼，可能刚被别的请求刷新好了
+			// 雙重檢查：拿鎖後再看一眼，可能剛被別的請求重新整理好了
 			$cache = self::load_syscache('weixin_token');
 			$slot = $cache[$key] ?? [];
 			if(!empty($slot['token']) && intval($slot['expire'] ?? 0) > TIMESTAMP + 300) {
@@ -111,7 +111,7 @@ class weixin {
 	}
 
 	/**
-	 * 取得 JS-SDK 用的 jsapi_ticket（复用上面的统一 token）
+	 * 取得 JS-SDK 用的 jsapi_ticket（復用上面的統一 token）
 	 *
 	 * @param string $appid
 	 * @param string $appsecret
@@ -170,11 +170,11 @@ class weixin {
 	}
 
 	/**
-	 * 获取微信 JS-SDK 签名所需参数（appId / timestamp / nonceStr / signature）
-	 * 内部复用统一的 token / ticket 缓存入口。
+	 * 取得微信 JS-SDK 簽名所需參數（appId / timestamp / nonceStr / signature）
+	 * 內部復用統一的 token / ticket 快取入口。
 	 *
-	 * @param string $url 参与签名的页面地址，留空取当前地址
-	 * @return array|false 成功返回签名数组，失败返回 false
+	 * @param string $url 參與簽名的頁面位址，留空取目前位址
+	 * @return array|false 成功回傳簽名陣列，失敗回傳 false
 	 */
 	public static function jssdk_sign($url = '') {
 		global $_G;
@@ -212,14 +212,14 @@ class weixin {
 	}
 
 	/**
-	 * 当前页面完整地址（用于 JS-SDK 签名，需与用户访问地址一致，不含 # 片段）
+	 * 目前頁面完整位址（用於 JS-SDK 簽名，需與會員瀏覽位址一致，不含 # 片段）
 	 *
 	 * @return string
 	 */
 	public static function current_url() {
-		// 代理 / 负载均衡环境下 $_SERVER['HTTPS'] 常常为空，必须兼容常见反向代理头，
-		// 否则服务端拼出的签名地址是 http:// 而微信浏览器里是 https://，导致 wx.config
-		// 签名校验失败、分享回退成纯 URL。
+		// 代理 / 負載平衡環境下 $_SERVER['HTTPS'] 常常為空，必須相容常見反向代理頭，
+		// 否則伺服器端拼出的簽名位址是 http:// 而微信瀏覽器裡是 https://，導致 wx.config
+		// 簽名校驗失敗、分享回退成純 URL。
 		$isHttps = false;
 		if(!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off') {
 			$isHttps = true;
@@ -241,7 +241,7 @@ class weixin {
 	}
 
 	/**
-	 * 生成随机字符串
+	 * 產生隨機字串
 	 *
 	 * @param int $len
 	 * @return string
@@ -257,7 +257,7 @@ class weixin {
 	}
 
 	/**
-	 * 读取自定义系统缓存
+	 * 讀取自訂系統快取
 	 *
 	 * @param string $name
 	 * @return array
@@ -271,7 +271,7 @@ class weixin {
 	}
 
 	/**
-	 * 写入自定义系统缓存（数组结构，序列化存储于 common_syscache）
+	 * 寫入自訂系統快取（陣列結構，序列化存儲於 common_syscache）
 	 *
 	 * @param string $name
 	 * @param mixed $data
@@ -281,19 +281,19 @@ class weixin {
 	}
 
 	/**
-	 * 刷新并发锁：利用文件锁保证同一时刻只有一个进程刷新 token / ticket，
-	 * 避免并发请求同时刷新导致互相挤掉。
+	 * 重新整理並行鎖：利用檔案鎖確保同一時刻只有一個處理程序重新整理 token / ticket，
+	 * 避免並行請求同時重新整理導致互相擠掉。
 	 *
 	 * @param string $type token | ticket
-	 * @return bool 成功取得锁返回 true
+	 * @return bool 成功取得鎖回傳 true
 	 */
 	public static function refresh_lock($type) {
 		$file = DISCUZ_DATA.'./wxlock_'.$type;
 		$fp = @fopen($file, 'c');
 		if($fp === false) {
-			return true; // 无法加锁时放行（不阻塞业务），交由双重检查兜底
+			return true; // 無法加鎖時放行（不阻塞業務），交由雙重檢查兜底
 		}
-		// 非阻塞排他锁：被占用立即返回 false
+		// 非阻塞排他鎖：被佔用立即回傳 false
 		if(!@flock($fp, LOCK_EX | LOCK_NB)) {
 			@fclose($fp);
 			return false;
@@ -303,7 +303,7 @@ class weixin {
 	}
 
 	/**
-	 * 释放刷新锁
+	 * 釋放重新整理鎖
 	 *
 	 * @param string $type
 	 */
@@ -316,10 +316,10 @@ class weixin {
 	}
 
 	/**
-	 * 输出微信分享所需的 JavaScript（仅在微信环境且后台已启用时返回内容）
+	 * 輸出微信分享所需的 JavaScript（僅在微信環境且後台已啟用時回傳內容）
 	 *
-	 * @param array $wxsharedata 可覆盖 title / desc / link / imgUrl
-	 * @return string HTML 片段；不满足条件时返回空字符串
+	 * @param array $wxsharedata 可覆蓋 title / desc / link / imgUrl
+	 * @return string HTML 片段；不滿足條件時回傳空字串
 	 */
 	public static function js_share() {
 		global $_G, $navtitle;
@@ -367,7 +367,7 @@ class weixin {
 		$configJson = json_encode($config, JSON_UNESCAPED_UNICODE);
 		$shareJson = json_encode($share, JSON_UNESCAPED_UNICODE);
 
-		// 双通道方案（同时兼容新版与旧版微信）：
+		// 雙通道方案（同時相容新版與舊版微信）：
 		$html = '<script>'."\n".
 			'window.__wxshareData='.$shareJson.';'."\n".
 			'window.__wxshareApply=function(){'."\n".

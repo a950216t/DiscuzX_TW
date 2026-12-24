@@ -415,7 +415,7 @@ function parseattachurl($aid, $ext, $ignoretid = 0) {
 	$_G['forum_skipaidlist'][] = $aid;
 	if(!empty($ext)) {
 		$attach = table_forum_attachment_n::t()->fetch('aid:'.$aid, $aid);
-		// 如果不是音视频类附件则不允许生成无条件限制的地址, 此处不支持附件收费以及阅读权限判定
+		// 如果不是音影片類附件則不允許產生無條件限制的位址，此處不支援附件收費以及閱讀權限判定
 		if(!in_array(attachtype(fileext($attach['filename'])."\t", 'id'), [9, 10])) {
 			$ext = 0;
 		}
@@ -518,7 +518,7 @@ function parsemedia($params, $url) {
 		$height = ($params[2] > 0 && $params[2] < 4096) ? intval($params[2]) : 600;
 	}
 
-	// 兼容手机版（待测试）
+	// 相容手機版（待測試）
 	$width = defined('IN_MOBILE') ? '100%' : $width;
 	$height = defined('IN_MOBILE') ? 'auto' : $height;
 
@@ -620,7 +620,7 @@ function parseflv($url, $width = 0, $height = 0) {
 			$flv = addslashes(dhtmlspecialchars($flv, ENT_QUOTES));
 			$iframe = addslashes(dhtmlspecialchars($iframe, ENT_QUOTES));
 			$randomid = 'flv_'.random(3);
-			// 允许media扩展只返回其中一种播放方式，如两种都返回，则根据浏览器是否支持HTML5进行自动选择
+			// 允許 media 擴充只回傳其中一種播放方式，如兩種都回傳，則根據瀏覽器是否支援 HTML5 進行自動選擇
 			$player_iframe = $iframe ? "\"<iframe src='$iframe' border='0' scrolling='no' framespacing='0' allowfullscreen='true' style='max-width: 100%' width='$width' height='$height' frameborder='no'></iframe>\"" : '';
 			$player_flv = $flv ? "AC_FL_RunContent('width', '$width', 'height', '$height', 'allowNetworking', 'internal', 'allowScriptAccess', 'never', 'src', '$flv', 'quality', 'high', 'bgcolor', '#ffffff', 'wmode', 'transparent', 'allowfullscreen', 'true')" : '';
 			$player = (!empty($player_iframe) && !empty($player_flv)) ? "detectHtml5Support() ? $player_iframe : $player_flv" : (empty($player_iframe) ? $player_flv : $player_iframe);

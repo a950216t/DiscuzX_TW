@@ -1,5 +1,5 @@
 <?php exit('Access Denied');?>
-<!-- 图表数据预计算：Discuz 模板的 eval 标签正则为非贪婪，块内不可出现花括号，故统一用单语句数组函数 -->
+<!-- 圖表資料預計算：Discuz 模板的 eval 標籤正則為非貪婪，塊內不可出現花括號，故統一用單語句陣列函式 -->
 <!--{eval $sumTop = array_slice((array)$tradesums, 0, 8);}-->
 <!--{eval $sumCats = array_column($sumTop, 'subject');}-->
 <!--{eval $sumVals = array_map('floatval', array_column($sumTop, 'tradesum'));}-->

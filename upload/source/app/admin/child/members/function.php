@@ -543,9 +543,9 @@ function notifymembers($operation, $variable) {
 					runlog('sendmail', "{$member['email']} sendmail failed.");
 				}
 			} elseif($_GET['notifymembers'] == 'sms') {
-				// 用户 UID : $member['uid'], 短信类型: 通知类短信, 服务类型: 系统级短消息通知业务
-				// 国际电话区号: $member['secmobicc'], 手机号: $member['secmobile'], 内容: "[$subject]$message$addmsg", 强制发送: true
-				// 短信发送前先校验安全手机号是否正确, 避免错误安全手机号送往短信网关
+				// 會員 UID : $member['uid'], 簡訊類型：通知類簡訊，服務類型：系統級短訊息通知業務
+				// 國際電話區號：$member['secmobicc'], 手機號碼：$member['secmobile'], 內容："[$subject]$message$addmsg", 強制傳送：true
+				// 簡訊傳送前先校驗安全手機號碼是否正確，避免錯誤安全手機號碼送往簡訊網關
 				if(!empty($member['secmobicc']) && !empty($member['secmobile']) && preg_match('#^(\d){1,3}$#', $member['secmobicc']) && preg_match('#^(\d){1,12}$#', $member['secmobile'])) {
 					sms::send($member['uid'], 1, 2, $member['secmobicc'], $member['secmobile'], "[$subject]$message$addmsg", 1);
 				}

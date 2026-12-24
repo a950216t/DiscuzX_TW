@@ -11,7 +11,7 @@ $data = [[
     'displayorder' => '0',
     'name' => 'Discuz! 官方論壇',
     'url' => 'https://www.discuz.vip/',
-    'description' => '提供最新 Discuz! 產品新聞、軟件下載與技術交流',
+    'description' => '提供最新 Discuz! 產品新聞、軟體下載與技術交流',
     'logo' => 'static/image/common/logo_88_31.gif',
     'type' => '2',
   ],[

@@ -156,21 +156,21 @@
 		'13' : '{lang uploadstatusmsg13}'
 	};
 	$(document).on('change', '#filedata', function() {
-		// 从PHP获取最大文件大小限制(KB)，转换为字节
+		// 從 PHP 取得最大檔案大小限制 (KB)，轉換為位元組
 		var maxFileSizeKB = $swfconfig['max'];
-		var maxFileSizeBytes = maxFileSizeKB * 1024; // 转换为字节
+		var maxFileSizeBytes = maxFileSizeKB * 1024; // 轉換為位元組
 
-		// 存储超出大小的文件名
+		// 儲存超出大小的檔案名稱
 		var oversizedFiles = [];
-		// 计数已完成的上传
+		// 計數已完成的上傳
 		var completedUploads = 0;
-		// 符合要求的文件总数
+		// 符合要求的檔案總數
 		var validFileCount = 0;
 
-		// 显示加载动画
+		// 顯示載入動畫
 		popup.open('<img src="' + IMGDIR + '/imageloading.gif">');
 
-		// 上传成功回调函数
+		// 上傳成功回呼函式
 		uploadsuccess = function(data) {
 			completedUploads++;
 
@@ -184,7 +184,7 @@
 					console.log(2);
 
 					if(dataobj.picid > 0 && dataobj.url) {
-						// 添加图片到列表
+						// 新增圖片到清單
 						$('#imglist').append('<li><div><span class="p_img"><a href="javascript:;"><img style="max-height:54px;max-width:54px;" id="aimg_'+dataobj.picid+'" src="'+dataobj.url+'" /></a></span><input type="hidden" name="title[' + dataobj.picid + ']" value="'+dataobj.title+'" /><div></li>');
 					} else {
 						var sizelimit = '';
@@ -198,15 +198,15 @@
 						popup.open(STATUSMSG[dataarr[2]] + sizelimit, 'alert');
 					}
 				} catch(e) {
-					console.error('解析上传结果失败:', e);
+					console.error('解析上傳結果失敗：', e);
 					popup.open('{lang uploadpicfailed}', 'alert');
 				}
 			}
 
-			// 检查是否所有有效文件都已上传完成
+			// 檢查是否所有有效檔案都已上傳完成
 			if(completedUploads >= validFileCount) {
 				popup.close();
-				// 提示超出大小的文件
+				// 提示超出大小的檔案
 				if(oversizedFiles.length > 0) {
 					var message = STATUSMSG[0] + "：\n";
 					message += STATUSMSG[3] + "(" + maxFileSizeKB + "KB): \n";
@@ -216,13 +216,13 @@
 			}
 		};
 
-		// 检查浏览器是否支持FileReader API
+		// 檢查瀏覽器是否支援 FileReader API
 		if(typeof FileReader != 'undefined' && this.files && this.files.length > 0) {
-			// 先筛选出所有符合大小要求的文件
+			// 先篩選出所有符合大小要求的檔案
 			var validFiles = [];
 			for (let i = 0; i < this.files.length; i++) {
 				const file = this.files[i];
-				// 检查文件大小（file.size单位是字节）
+				// 檢查檔案大小（file.size 單位是位元組）
 				if(file.size > maxFileSizeBytes) {
 					oversizedFiles.push(file.name);
 				} else {
@@ -232,14 +232,14 @@
 
 			validFileCount = validFiles.length;
 
-			// 如果没有符合要求的文件，直接提示并关闭弹窗
+			// 如果沒有符合要求的檔案，直接提示並關閉彈窗
 			if(validFileCount === 0) {
 				popup.close();
 				popup.open(STATUSMSG[3], 'alert');
 				return;
 			}
 
-			// 上传所有符合要求的文件
+			// 上傳所有符合要求的檔案
 			for (let i = 0; i < validFiles.length; i++) {
 				const file = validFiles[i];
 				$.buildfileupload({
@@ -256,10 +256,10 @@
 						completedUploads++;
 						popup.open('{lang uploadpicfailed}', 'alert');
 
-						// 检查是否所有文件都已处理完毕
+						// 檢查是否所有檔案都已處理完畢
 						if(completedUploads >= validFileCount) {
 							popup.close();
-							// 提示超出大小的文件
+							// 提示超出大小的檔案
 							if(oversizedFiles.length > 0) {
 								var message = '{lang uploadpartsuccess}：\n';
 								message += '{lang uploadfilesizeover} ' + maxFileSizeKB + 'K: \n';
@@ -280,21 +280,21 @@
 	var check = false;
 	no_insert = 1;
 	function a_addOption() {
-		// 原生JS通过id获取元素，替代$(id)
+		// 原生 JS 透過 id 取得元素，替代 $(id)
 		var obj = document.getElementById('uploadalbum');
 		obj.value = 'addoption';
 		addOption(obj);
 	}
 
 	function album_op(id) {
-		// 替换所有jQuery选择器为原生getElementById
+		// 替換所有 jQuery 選擇器為原生 getElementById
 		document.getElementById('selectalbum').style.display = 'none';
 		document.getElementById('creatalbum').style.display = 'none';
 		document.getElementById(id).style.display = '';
 		check = false;
 		if(id == 'creatalbum') {
 			check = true;
-			// 原生JS的select()方法与jQuery行为一致
+			// 原生 JS 的 select() 方法與 jQuery 行為一致
 			document.getElementById('albumname').select();
 		}
 	}

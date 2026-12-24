@@ -21,7 +21,7 @@
 	<!--{/if}-->
 	<!--{if $seccodecheck}-->
 		<script type="text/javascript">
-			//Todo: 抽函数到文件中
+			//Todo: 抽函式到檔案中
 			var seccheck_tpl = new Array();
 			var seccheck_modid = new Array();
 			function updateseccode(idhash, tpl, modid) {

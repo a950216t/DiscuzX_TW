@@ -12,8 +12,8 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'bindqq' => '您需要綁定QQ賬號後才能開啓此應用',
-	'bindqq_link' => '<a href="javascript:;" class="lightlink" onclick="BindQQ()"><b>開始綁定QQ</b></a>',
-	'back' => '點擊這裡返回上一頁',
+	'bindqq' => '您需要綁定 QQ 帳號後才能開啟此應用程式',
+	'bindqq_link' => '<a href="javascript:;" class="lightlink" onclick="BindQQ()"><b>開始綁定 QQ</b></a>',
+	'back' => '點選這裡返回上一頁',
 	];
 

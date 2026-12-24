@@ -14,13 +14,13 @@ if(!defined('IN_DISCUZ')) {
 
 /**
  * showcomponent('setname', 'varname', $value, 'component_perm', 'comment', [
- *      'permtype' => ['group', 'verify', 'account', 'tag', 'org', 'plugin'],    //显示的权限类型，留空为显示全部权限类型
- *      'formula' => true    //按照权限公式表达式方式显示
+ *      'permtype' => ['group', 'verify', 'account', 'tag', 'org', 'plugin'],    //顯示的權限類型，留空為顯示全部權限類型
+ *      'formula' => true    //按照權限公式表達式方式顯示
  * ]);
  */
 class component_perm {
 
-	var $name = '权限选择器';
+	var $name = '權限選擇器';
 
 	var $desc = '
 <pre>
@@ -28,8 +28,8 @@ class component_perm {
       "permtype": ["group", "verify", "account", "medal", "magic", "tag", "org", "plugin"],   
       "formula": true
 }
-permtype: 显示的权限类型，留空为显示全部权限类型
-formula: 按照权限公式表达式方式显示
+permtype: 顯示的權限類型，留空為顯示全部權限類型
+formula: 按照權限公式運算式方式顯示
 </pre>';
 
 	function show(&$var, &$extra) {

@@ -260,7 +260,7 @@
 			hideMenu('', 'win');
 		}
 	}
-	//note 选择图片
+	//note 選擇圖片
 	function picView(albumid, listid) {
 		if(albumid == 'none') {
 			$(listid).innerHTML = '';

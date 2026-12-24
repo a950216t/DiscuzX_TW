@@ -41,15 +41,15 @@
 					<a href="forum.php?mod=post&action=newthread&fid={$_G['setting']['debateforumid']}&special=5&adddynamic_doing=1" class="doing-tool-item" id="moodfm_debate" title="{lang create_new_debate}"><i class="fico-vs"></i></a>
 					<!--{/if}-->
 				</li>
-				<!-- 已选媒体预览区：选中图片/视频后显示 -->
+				<!-- 已選媒體預覽區：選中圖片/影片後顯示 -->
 				<li class="upload-main" id="MultiPicList" style="display:none;">
 					<div class="image-main">
 						<div id="mp_counter"></div>
 						<div id="multipic_img"></div>
 					</div>
 				</li>
-				<!-- 隐藏的文件选择框：由工具行中的图片/视频入口触发。
-				     注意：不能用 display:none，部分手机浏览器（iOS / 内置 WebView）会忽略对不可见 file 控件的程序化点击 -->
+				<!-- 隱藏的檔案選擇框：由工具行中的圖片/影片入口觸發。
+				     注意：不能用 display:none，部分手機瀏覽器（iOS / 內建 WebView）會忽略對不可見 file 控件的程式化點選 -->
 				<li id="mp_hidden_inputs" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;">
 					<input name="photos[]" type="file" class="file" id="multipic_sel" multiple="multiple"
 					       accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,image/jpeg,image/png">
@@ -89,7 +89,7 @@
 	var mpvideomaxsize = {$doing_videomaxsize} * 1048576;
 	var mpvideoexts = '{$doing_videoext}';
 	var MultiPicUploaded = 0;
-	// 已选择但尚未提交的文件：与 file 控件保持同步，保证预览里的图片能随表单一起上传
+	// 已選擇但尚未送出的檔案：與 file 控件保持同步，確保預覽裡的圖片能隨表單一起上傳
 	var mpFileStore = [];
 
 	function mpShowError(msg) {
@@ -100,7 +100,7 @@
 		}
 	}
 
-	// 同一元素的同一事件只绑定一次，避免重复绑定导致一次选择生成多份预览
+	// 同一元素的同一事件只綁定一次，避免重複綁定導致一次選擇產生多份預覽
 	function mpBind(el, evt, fn) {
 		if (!el || el['mpbound_' + evt]) {
 			return;
@@ -109,7 +109,7 @@
 		el.addEventListener(evt, fn);
 	}
 
-	// 把待上传文件回写到 file 控件，提交表单时才能带上这些文件
+	// 把待上傳檔案回寫到 file 控件，送出表單時才能帶上這些檔案
 	function mpSyncFileInput() {
 		var input = document.getElementById('multipic_sel');
 		if (!input || typeof DataTransfer === 'undefined') {
@@ -129,7 +129,7 @@
 	function listenup() {
 		if (typeof FileReader === 'undefined') {
 		} else {
-			// 工具行入口：点击图片/视频按钮触发对应的隐藏文件选择框（对齐电脑端交互）
+			// 工具行入口：點選圖片/影片按鈕觸發對應的隱藏檔案選擇框（對齊電腦端交互）
 			var moodPicBtn = document.getElementById('moodfm_pic');
 			var fileInput = document.getElementById('multipic_sel');
 			if (moodPicBtn && fileInput) {
@@ -163,7 +163,7 @@
 						resetVideoInput();
 						return;
 					}
-					// 视频限一个：重复选择时替换旧预览
+					// 影片限一個：重複選擇時替換舊預覽
 					const oldPreview = document.getElementById('video_preview_item');
 					if (oldPreview) {
 						oldPreview.remove();
@@ -183,7 +183,7 @@
 					vthumb.style.width = '100%';
 					vthumb.style.height = '100%';
 					vthumb.style.objectFit = 'cover';
-					// 截取视频首帧作为封面，提交时随表单传给服务端保存为「附件名.thumb.jpg」
+					// 截取影片首幀作為封面，送出時隨表單傳給伺服器端儲存為「附件名.thumb.jpg」
 					vthumb.addEventListener('loadedmetadata', function() {
 						try {
 							vthumb.currentTime = Math.min(1, (vthumb.duration || 2) * 0.1);
@@ -225,7 +225,7 @@
 					preview.append(vthumb);
 					preview.append(badge);
 					preview.append(removeDiv);
-					// 视频预览与图片缩略图同尺寸，且始终排在图片列表最前面
+					// 影片預覽與圖片縮圖同尺寸，且始終排在圖片清單最前面
 					const imgContainer = document.getElementById('multipic_img');
 					imgContainer.insertBefore(preview, imgContainer.firstChild);
 				});
@@ -236,7 +236,7 @@
 				const input = event.target;
 				const files = input.files;
 
-				// 先整体校验本次选择的文件：数量是否超限、单张是否超尺寸，未通过的立即提示并告知已选数量
+				// 先整體校驗本次選擇的檔案：數量是否超限、單張是否超尺寸，未透過的立即提示並告知已選數量
 				const accepted = [];
 				for (let i = 0; i < files.length; i++) {
 					const file = files[i];
@@ -255,13 +255,13 @@
 					}
 					accepted.push(file);
 				}
-				// 把通过校验的文件并入待上传列表并回写到 file 控件：
-				// 未通过校验的文件不会进入列表，多次选择也可以累加，提交表单时一起上传
+				// 把透過校驗的檔案並入待上傳清單並回寫到 file 控件：
+				// 未透過校驗的檔案不會進入清單，多次選擇也可以累加，送出表單時一起上傳
 				if (typeof DataTransfer !== 'undefined') {
 					mpFileStore = mpFileStore.concat(accepted);
 					mpSyncFileInput();
 				} else {
-					// 不支持 DataTransfer 的旧内核只能保留本次选择，避免预览与实际提交不一致
+					// 不支援 DataTransfer 的舊核心只能保留本次選擇，避免預覽與實際送出不一致
 					mpFileStore = accepted.slice(0);
 				}
 				MultiPicUploaded = mpFileStore.length;
@@ -277,7 +277,7 @@
 							const imgWrapper = document.createElement('div');
 							imgWrapper.className = 'previewbigpic z';
 							imgWrapper.setAttribute('data-file-index', index);
-							// 记录预览对应的文件，删除预览时据此把它从待上传列表移除
+							// 記錄預覽對應的檔案，刪除預覽時據此把它從待上傳清單移除
 							imgWrapper.mpFile = currentFile;
 							const removeDiv = document.createElement('i');
 							removeDiv.className = 'fico-error';
@@ -325,7 +325,7 @@
 		if (posterInput) {
 			posterInput.value = '';
 		}
-		// 视频移除且没有图片时，隐藏整个预览区
+		// 影片移除且沒有圖片時，隱藏整個預覽區
 		if (MultiPicUploaded <= 0) {
 			const multiPicList = document.getElementById('MultiPicList');
 			if (multiPicList) {
@@ -343,7 +343,7 @@
 
 	function MultiPicDel(obj) {
 		var wrapper = obj.parentNode;
-		// 从待上传列表中移除被删除的图片，并同步回 file 控件，避免删除后仍被提交
+		// 從待上傳清單中移除被刪除的圖片，並同步回 file 控件，避免刪除後仍被送出
 		if (wrapper && wrapper.mpFile) {
 			for (var i = 0; i < mpFileStore.length; i++) {
 				if (mpFileStore[i] === wrapper.mpFile) {
@@ -361,7 +361,7 @@
 
 		if (MultiPicUploaded <= 0) {
 			MultiPicUploaded = 0;
-			// 图片删光且无视频预览时，隐藏整个预览区
+			// 圖片刪光且無影片預覽時，隱藏整個預覽區
 			const videoItem = document.getElementById('video_preview_item');
 			const multiPicList = document.getElementById('MultiPicList');
 			if (!videoItem && multiPicList) {

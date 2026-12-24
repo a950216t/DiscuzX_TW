@@ -59,7 +59,7 @@
 					$statsbar_dayposts
 				</table>
 		<!--{elseif $op == 'forumstat' && !$_GET['fid']}-->
-			<!-- 图表数据预计算：eval 块内不可出现花括号，故统一用单语句数组函数 -->
+			<!-- 圖表資料預計算：eval 塊內不可出現花括號，故統一用單語句陣列函式 -->
 			<!--{eval $fposts = array_map('intval', array_column((array)$forums, 'posts'));}-->
 			<!--{eval $fnames = array_column((array)$forums, 'name');}-->
 			<!--{eval $fids = array_column((array)$forums, 'fid');}-->
@@ -71,15 +71,15 @@
 				<h1 class="mt">{lang stats_forums_stat}</h1>
 				<section class="stat-card">
 					<header class="stat-card-hd">
-						<h2>{lang stats_main_posts_count} · 版块排行</h2>
-						<p class="stat-card-sub">发帖量前 {echo min(15, count($fCats))} 的版块，点击版块名查看逐日走势</p>
+						<h2>{lang stats_main_posts_count} · 版區排行</h2>
+						<p class="stat-card-sub">發文量前 {echo min(15, count($fCats))} 的版區，點選版區名檢視逐日走勢</p>
 					</header>
 					<div class="stat-chart stat-chart-h420" id="stat_bar_forums"></div>
 				</section>
 				<section class="stat-card">
 					<header class="stat-card-hd">
 						<h2>{lang stats_forums_stat}</h2>
-						<p class="stat-card-sub">共 {echo count($forums)} 个版块</p>
+						<p class="stat-card-sub">共 {echo count($forums)} 個版區</p>
 					</header>
 					<ul class="stat-rank">
 						<!--{loop $fnames $fkey $fname}-->
@@ -128,7 +128,7 @@
 				<section class="stat-card">
 					<header class="stat-card-hd">
 						<h2>{lang stats_history} - $foruminfo[name]</h2>
-						<p class="stat-card-sub">点击月份查看该月逐日发帖走势</p>
+						<p class="stat-card-sub">點選月份檢視該月逐日發文走勢</p>
 					</header>
 					<ul class="stat-rank">
 						<!--{loop $monthlist $mkey $mname}-->
@@ -179,7 +179,7 @@
 
 				<div class="stat-cols">
 					<section class="stat-card">
-						<header class="stat-card-hd"><h2>操作类型分布</h2><p class="stat-card-sub">按次数统计 · 最多显示 15 项，其余归入"其他"</p></header>
+						<header class="stat-card-hd"><h2>操作類型分佈</h2><p class="stat-card-sub">按次數統計 · 最多顯示 15 項，其餘歸入"其他"</p></header>
 						<!--{if count($mwCats) > 8}--><div class="stat-chart stat-chart-h420" id="stat_bar_modaction"></div><!--{else}--><div class="stat-chart stat-chart-h320" id="stat_bar_modaction"></div><!--{/if}-->
 					</section>
 					<section class="stat-card">
@@ -190,8 +190,8 @@
 
 				<section class="stat-card">
 					<header class="stat-card-hd">
-						<h2>{lang stats_modworks} 明细</h2>
-						<p class="stat-card-sub">横向滚动查看全部操作类型，表头与日期列已固定</p>
+						<h2>{lang stats_modworks} 明細</h2>
+						<p class="stat-card-sub">橫向滾動檢視全部操作類型，表頭與日期列已固定</p>
 					</header>
 					<div class="stat-matrix">
 						<table class="stat-mx">
@@ -237,7 +237,7 @@
 
 		<!--{elseif $op == 'modworks'}-->
 			<!--{eval $cntAll2 = array_combine(array_keys(array_diff_key((array)$total, array('total' => 1))), array_map('intval', array_column((array)$total, 'count')));}-->
-			<!-- 同上：只保留有记录的操作类型；total 汇总项是标量而非数组，需先从键里剔除 -->
+			<!-- 同上：只保留有記錄的操作類型；total 匯總項是標量而非陣列，需先從鍵裡剔除 -->
 			<!--{eval $maPos = array_filter(array_replace(array_fill_keys(array_keys((array)$modactioncode), 0), $cntAll2));}-->
 			<!--{eval arsort($maPos);}-->
 			<!--{eval $maTop = array_slice($maPos, 0, 15, true);}-->
@@ -259,7 +259,7 @@
 				<section class="stat-card">
 					<header class="stat-card-hd">
 						<h2>$starttime ~ $endtime</h2>
-						<p class="stat-card-sub">{echo count($members)} 位管理人员 · <a href="misc.php?mod=stat&op=modworks&exportexcel=1&modworks_starttime=$starttime&modworks_endtime=$endtime">{lang stats_modworks_export}</a></p>
+						<p class="stat-card-sub">{echo count($members)} 位管理人員 · <a href="misc.php?mod=stat&op=modworks&exportexcel=1&modworks_starttime=$starttime&modworks_endtime=$endtime">{lang stats_modworks_export}</a></p>
 					</header>
 					<ul class="stat-range">
 						<!--{loop $monthlinks $link}-->
@@ -278,19 +278,19 @@
 
 				<div class="stat-cols">
 					<section class="stat-card">
-						<header class="stat-card-hd"><h2>操作类型分布</h2><p class="stat-card-sub">全部管理人员合计 · 最多显示 15 项，其余归入"其他"</p></header>
+						<header class="stat-card-hd"><h2>操作類型分佈</h2><p class="stat-card-sub">全部管理人員合計 · 最多顯示 15 項，其餘歸入"其他"</p></header>
 						<!--{if count($maCats) > 8}--><div class="stat-chart stat-chart-h420" id="stat_bar_modaction"></div><!--{else}--><div class="stat-chart stat-chart-h320" id="stat_bar_modaction"></div><!--{/if}-->
 					</section>
 					<section class="stat-card">
-						<header class="stat-card-hd"><h2>管理人员排行</h2><p class="stat-card-sub">操作量 TOP {echo min(10, count($mmCats))}</p></header>
+						<header class="stat-card-hd"><h2>管理人員排行</h2><p class="stat-card-sub">操作量 TOP {echo min(10, count($mmCats))}</p></header>
 						<div class="stat-chart stat-chart-h320" id="stat_bar_modmember"></div>
 					</section>
 				</div>
 
 				<section class="stat-card">
 					<header class="stat-card-hd">
-						<h2>{lang stats_modworks} 明细</h2>
-						<p class="stat-card-sub">横向滚动查看全部操作类型，表头与人员列已固定；点击人员名查看逐日明细</p>
+						<h2>{lang stats_modworks} 明細</h2>
+						<p class="stat-card-sub">橫向滾動檢視全部操作類型，表頭與人員列已固定；點選人員名檢視逐日明細</p>
 					</header>
 					<div class="stat-matrix">
 						<table class="stat-mx">

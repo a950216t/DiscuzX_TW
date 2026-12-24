@@ -7,84 +7,84 @@ Created & Modified by Lushnis, Pony, Alice, Dfox & DragonLee.
 
 ----------------------------------
 
-结构目录：
-	1. 重定义浏览器默认样式
-	2. 全局常用 CSS 样式
-	3. 表单及表单元素
-	4. 页面布局以及通用的区块样式
-	5. 列表样式vwmy
-	6. 其他特定功能块
-		1. 个人中心面板
-		2. 简易编辑器
-		3. 弹出菜单、弹出层及弹出窗口
-		4. 联系人列表、短消息窗口
-		5. 登录和注册
+結構目錄：
+	1. 重定義瀏覽器預設樣式
+	2. 全域常用 CSS 樣式
+	3. 表單及表單元素
+	4. 頁面版面配置以及通用的區塊樣式
+	5. 清單樣式 vwmy
+	6. 其他特定功能塊
+		1. 個人中心面板
+		2. 簡易編輯器
+		3. 彈出選單、彈出層及彈出視窗
+		4. 聯絡人清單、短訊息視窗
+		5. 登入和注冊
 		6. 其他
-	7. 拖拽及页面 DIY
+	7. 拖曳及頁面 DIY
 
-	*  其他页面专用样式参见 module.css
-
-----------------------------------
-
-常用变量说明：
-
-	通用边框颜色：		{COMMONBORDER}		#CDCDCD
-	通用背景填充色：		{COMMONBG}			#F2F2F2
-	特殊边框颜色：		{SPECIALBORDER}		#D1D9DF
-	特殊背景填充色：		{SPECIALBG}			#E9F2F9
+	*  其他頁面專用樣式參見 module.css
 
 ----------------------------------
 
-CSS 样式模块的格式示例：
+常用變數說明：
 
-	Name:			模块名称
-	Level:			级别（Global, Channel, Function）
-	Dependent:		依赖关系，该模块必须依赖于何种模块
-	Sample:			用法示例，或指出改模块所作用的直接页面
-	Explain:		附加说明
-	Author:			创建者 日期(两位数年月日时)
-	Last Modify:	最终修改者 日期(两位数年月日时)
+	通用邊框顏色：{COMMONBORDER}		#CDCDCD
+	通用背景填充色：{COMMONBG}			#F2F2F2
+	特殊邊框顏色：{SPECIALBORDER}		#D1D9DF
+	特殊背景填充色：{SPECIALBG}			#E9F2F9
 
 ----------------------------------
 
-CSS 写作注意事项：
-	1. 属性写在一行内，属性之间、属性名和值之间以及属性与“{}”之间须有空格，例如：.class { width: 400px; height: 300px; }
-	2. 属性的书写顺序：
-		2.1. 按照元素模型由外及内，由整体到细节书写，大致分为五组：
+CSS 樣式模組的格式範例：
+
+	Name:			模組名稱
+	Level:			級別（Global, Channel, Function）
+	Dependent:		依賴關係，該模組必須依賴於何種模組
+	Sample:			用法範例，或指出改模組所作用的直接頁面
+	Explain:		附加說明
+	Author:			建立者 日期（兩位數年月日時）
+	Last Modify:	最終修改者 日期（兩位數年月日時）
+
+----------------------------------
+
+CSS 寫作注意事項：
+	1. 屬性寫在一行內，屬性之間、屬性名和值之間以及屬性與「{}」之間須有空格，例如：.class { width: 400px; height: 300px; }
+	2. 屬性的書寫順序：
+		2.1. 按照元素模型由外及內，由整體到細節書寫，大致分為五組：
 			位置：position,left,right,float
-			盒模型属性：display,margin,padding,width,height
-			边框与背景：border,background
-			段落与文本：line-height,text-indent,font,color,text-decoration,...
-			其他属性：overflow,cursor,visibility,...
-		2.2. 针对特殊浏览器的属性，应写在标准属性之前，例如：-webkit-box-shadow:; -moz-box-shadow:; box-shaow:;
-	3. 谨慎添加新的选择符规则，尤其不可滥用 id，尽可能继承和复用已有样式
-	4. 选择符、属性、值均用小写（格式的颜色值除外），缩写的选择符名称须说明缩写前的全称，例如 .cl -> Clearfix
-	5. 避免使用各种 CSS Hack，如需对 IE 进行特殊定义，请参阅下节“关于 CSS Hack 的说明”
-	6. 勿使用冗余低效的 CSS 写法，例如：
+			盒模型屬性：display,margin,padding,width,height
+			邊框與背景：border,background
+			段落與文字：line-height,text-indent,font,color,text-decoration,...
+			其他屬性：overflow,cursor,visibility,...
+		2.2. 針對特殊瀏覽器的屬性，應寫在標準屬性之前，例如：-webkit-box-shadow:; -moz-box-shadow:; box-shaow:;
+	3. 謹慎新增新的選擇符規則，尤其不可濫用 id，盡可能繼承和復用已有樣式
+	4. 選擇符、屬性、值均用小寫（格式的顏色值除外），縮寫的選擇符名稱須說明縮寫前的全稱，例如 .cl -> Clearfix
+	5. 避免使用各種 CSS Hack，如需對 IE 進行特殊定義，請參閱下節「關於 CSS Hack 的說明」
+	6. 勿使用冗餘低效的 CSS 寫法，例如：
 		ul li a span { ... }
 	7. 慎用 !important
-	8. 建议使用在 class/id 名称中的词语
-		6.1. 表示状态：a->active
-		6.2. 表示结构：h->header,c->content,f->footer
-		6.3. 表示区域：mn->main,sd->side,nv-navigation,mu->menu
-		6.4. 表示样式：l-list,tab,p_pop
-	9. 开发过程中的未定事项，须用 [!] 标出，以便于后续讨论整理
+	8. 建議使用在 class/id 名稱中的詞語
+		6.1. 表示狀態：a->active
+		6.2. 表示結構：h->header,c->content,f->footer
+		6.3. 表示區域：mn->main,sd->side,nv-navigation,mu->menu
+		6.4. 表示樣式：l-list,tab,p_pop
+	9. 開發過程中的未定事項，須用 [!] 標出，以便於後續討論整理
 
 ----------------------------------
 
-关于 CSS Hack 的说明：
+關於 CSS Hack 的說明：
 
-	所有 IE浏览器适用：	.ie_all .foo { ... }
-	IE6 专用：			.ie6 .foo { ... }
-	IE7 专用：			.ie7 .foo { ... }
-	IE8 专用：			.ie8 .foo { ... }
+	所有 IE 瀏覽器適用：.ie_all .foo { ... }
+	IE6 專用：.ie6 .foo { ... }
+	IE7 專用：.ie7 .foo { ... }
+	IE8 專用：.ie8 .foo { ... }
 
 ---------------------------------- */
 
 /*
 	Name:			mod_reset
 	Level:			Global
-	Explain:		重定义浏览器默认样式
+	Explain:		重定義瀏覽器預設樣式
 	Last Modify:	Pony
 */
 	* { word-break: break-all; overflow-wrap: break-word; }
@@ -103,13 +103,13 @@ CSS 写作注意事项：
 	:focus { outline-color: {MENUBGCOLOR}; }
 	label { cursor: pointer; }
 	.iconfont { width: 1.5em; height: 1.5em; vertical-align: middle; fill: currentColor; overflow: hidden; }
-	/* 消除修改DOCTYPE为HTML5以后造成的img基线问题 */
+	/* 消除修改 DOCTYPE 為 HTML5 以後造成的 img 基線問題 */
 	img.boardlogo, img.user_avatar, .slideimage img { vertical-align: middle; }
 /*
 	Name:			mod_float
 	Level:			Global
 	Sample:			class="z/y"
-	Explain:		.z/.y 浮动 left/right
+	Explain:		.z/.y 浮動 left/right
 	Last Modify:	lushnis
 */
 	.z { float: left; } .y { float: right; }
@@ -117,7 +117,7 @@ CSS 写作注意事项：
 /*
 	Name:			mod_iconfont
 	Level:			Global
-	Explain:		提前引入iconfont，便于后续css调用
+	Explain:		提前引入 iconfont，便於後續 css 呼叫
 */
 	@font-face { font-family: "dzicon"; src: url('{IMGDIR}/dzicon.eot'); src: url('{IMGDIR}/dzicon.eot?#iefix') format('eot'), url('{IMGDIR}/dzicon.woff2') format('woff2'), url('{IMGDIR}/dzicon.woff') format('woff'); font-weight: normal; font-style: normal; }
 	[class^="fico-"]:before, [class*=" fico-"]:before { font-family: "dzicon"; font-style: normal; font-weight: normal; speak: none; display: inline-block; text-decoration: inherit; width: 1em; margin-right: .2em; text-align: center; font-variant: normal; text-transform: none; line-height: 1em; font-size: 120%; }
@@ -137,12 +137,12 @@ CSS 写作注意事项：
 	Name:			mod_clearfix
 	Level:			Global
 	Sample:			class="cl"
-	Explain:		Clearfix,避免因子元素浮动而导致的父元素高度缺失能问题
+	Explain:		Clearfix,避免因子元素浮動而導致的父元素高度缺失能問題
 	Last Modify:	lushnis
 */
 	.cl:after { content: "."; display: block; height: 0; clear: both; visibility: hidden; } .cl { zoom: 1; }
 /*
-	元素获取焦点时隐藏外边框
+	元素取得焦點時隱藏外邊框
 */
 	.hidefocus { outline: none; }
 
@@ -150,7 +150,7 @@ CSS 写作注意事项：
 	Name:			mod_hr
 	Level:			Global
 	Sample:			<hr />
-	Explain:		重定义 <hr /> 元素的样式，去除默认边距
+	Explain:		重定義 <hr /> 元素的樣式，去除預設邊距
 	Last Modify:	lushnis
 */
 	hr { display: block; clear: both; }
@@ -161,7 +161,7 @@ CSS 写作注意事项：
 	Level:			Global
 	Dependent:		mod_hr
 	Sample:			<hr class="l" />
-	Explain:		定义 1px 高度实线样式的 <hr /> 元素，具有两个个扩展样式，.l2 和 .l3，分别实现 2px 和 3px 的实线分割线
+	Explain:		定義 1px 高度實線樣式的 <hr /> 元素，具有兩個個擴充樣式，.l2 和 .l3，分別實作 2px 和 3px 的實線分割線
 	Last Modify:	lushnis
 */
 	hr.l { height: 1px; border: none; background: {COMMONBORDER}; color: {COMMONBORDER}; }
@@ -172,7 +172,7 @@ CSS 写作注意事项：
 	Level:			Global
 	Dependent:		mod_hr
 	Sample:			<hr class="da" />
-	Explain:		定义 1px 高度虚线样式的 <hr /> 元素
+	Explain:		定義 1px 高度虛線樣式的 <hr /> 元素
 	Last Modify:	lushnis
 */
 	hr.da { height: 0; border: none; border-top: 1px dashed {COMMONBORDER}; background: transparent; color: transparent; }
@@ -180,29 +180,29 @@ CSS 写作注意事项：
 	/* [!]使用注意 */
 	hr.bk { margin-bottom: 10px !important; height: 0; border: none; border-top: 1px solid {WRAPBG}; background: transparent; color: transparent; }
 		.n .sd hr.bk { border-top-color: #F9F9F9; }
-	/* 清除Margin */
+	/* 清除 Margin */
 	hr.m0 { margin-left: 0; margin-right: 0; }
 
 /*
 	Name:			mod_page_header
 	Level:			Global
 	Sample:			<h1 class="ph">Text</h1>
-	Explain:		页面中标题级别的文字 [!]此处须整合为一个单独 class
+	Explain:		頁面中標題級別的文字 [!]此處須整合為一個單獨 class
 	Last Modify:	lushnis
 */
-	/* .wx --> weight text 粗体字，通常用于大标题 */
-	.wx, .ph { font-family: 'Microsoft YaHei', 'Hiragino Sans GB', 'STHeiti', Tahoma, 'SimHei', sans-serif; font-weight: 100; }
+	/* .wx --> weight text 粗體字，通常用於大標題 */
+	.wx, .ph { font-family: 'Microsoft JhengHei', 'PingFang TC', 'Hiragino Sans TC', Tahoma, 'PMingLiU', sans-serif; font-weight: 100; }
 	/* Page header */ .ph { font-size: 20px; }
 	/* Main title */ .mt { padding: 10px 0; font-size: 16px; }
 
-/* 行内分割竖线 */ .pipe { margin: 0 5px; color: #CCC; }
+/* 行內分割豎線 */ .pipe { margin: 0 5px; color: #CCC; }
 
-/* 文本属性：字号、颜色、粗细 */
+/* 文字屬性：字型大小、顏色、粗細 */
 /*
 	Name:			mod_text_size
 	Level:			Global
 	Sample:			class="xs*"
-	Explain:		文字字号，分为四个级别
+	Explain:		文字字型大小，分為四個級別
 	Last Modify:	lushnis
 */
 	.xs0 { font-family: {SMFONT}; font-size: {SMFONTSIZE}; -webkit-text-size-adjust: none; }
@@ -214,7 +214,7 @@ CSS 写作注意事项：
 	Level:			Global
 	Dependent:		-
 	Sample:			class="xs[*]"
-	Explain:		文字字号，分为四个级别
+	Explain:		文字字型大小，分為四個級別
 	Last Modify:	lushnis
 */
 	.xg1, .xg1 a { color: {LIGHTTEXT} !important; }
@@ -224,7 +224,7 @@ CSS 写作注意事项：
 	Name:			mod_text_importance_level
 	Level:			Global
 	Sample:			class="xs[*]"
-	Explain:		文字提亮级别，分为两级，默认模板中，1为橙色，2为蓝色
+	Explain:		文字提亮級別，分為兩級，預設模板中，1 為橙色，2 為藍色
 	Last Modify:	lushnis
 */
 	.xi1, .onerror { color: {NOTICETEXT}; }
@@ -233,7 +233,7 @@ CSS 写作注意事项：
 	Name:			mod_text_weight_level
 	Level:			Global
 	Sample:			class="xs[*]"
-	Explain:		文字字号，分为四个级别
+	Explain:		文字字型大小，分為四個級別
 	Last Modify:	lushnis
 */
 	.xw0 { font-weight: 400; }
@@ -243,7 +243,7 @@ CSS 写作注意事项：
 	Level:			Global
 	Dependent:		-
 	Sample:			class="bbda/bbs"
-	Explain:		边框样式，该模块仅作用于元素的下边框，分为虚线和实线两种，宽度均为 1px
+	Explain:		邊框樣式，該模組僅作用於元素的下邊框，分為虛線和實線兩種，寬度均為 1px
 	Last Modify:	lushnis
 */
 	.bbda { border-bottom: 1px dashed {COMMONBORDER}; }
@@ -254,7 +254,7 @@ CSS 写作注意事项：
 	Name:			mod_border_reset
 	Level:			Global
 	Sample:			class="bw0/bw0_all"
-	Explain:		去除边框
+	Explain:		去除邊框
 	Last Modify:	lushnis
 */
 	.bw0 { border: none !important; }
@@ -263,7 +263,7 @@ CSS 写作注意事项：
 	Name:			mod_background_reset
 	Level:			Global
 	Sample:			class="bg0_c/bg0_i/bg0_all"
-	Explain:		去除背景，bg0_c、bg0_i 和 bg0_all 分别为去除背景颜色、去除背景图片和去除所有背景元素
+	Explain:		去除背景，bg0_c、bg0_i 和 bg0_all 分別為去除背景顏色、去除背景圖片和去除所有背景元素
 	Last Modify:	Pony
 */
 	.bg0_c { background-color: transparent !important; }
@@ -274,7 +274,7 @@ CSS 写作注意事项：
 	Name:			mod_notice_line
 	Level:			Global
 	Sample:			<div class="ntc_l">
-	Explain:		黄色背景的提示条，一般用在单行醒目提示，不可用于多行块级区域
+	Explain:		黃色背景的提示條，一般用在單行醒目提示，不可用於多行塊級區域
 	Last Modify:	lushnis
 */
 	.ntc_l { padding: 5px 10px; background: #FEFEE9; }
@@ -282,7 +282,7 @@ CSS 写作注意事项：
 			.ntc_l .d:before { content: "\d7"; font-weight: 700; color: #FFF; }
 			.ntc_l .d:hover { background: #F99; }
 
-/* 圆角 [!]此处考虑弃用 */
+/* 圓角 [!]此處考慮棄用 */
 	.brs, .avt img, .oshr { -moz-border-radius: 5px; -webkit-border-radius: 5px; border-radius: 5px; }
 	.brm { -moz-border-radius: 10px; -webkit-border-radius: 10px;  border-radius: 10px; }
 	.brw { -moz-border-radius: 20px; -webkit-border-radius: 20px; border-radius: 20px;  }
@@ -290,7 +290,7 @@ CSS 写作注意事项：
 	Name:			mod_margin
 	Level:			Global
 	Sample:			class="mtn/mtm/mtw/..."
-	Explain:		外边距样式，作用于元素的上下外边距，上下各具有 n, m, w 三个级别
+	Explain:		外邊距樣式，作用於元素的上下外邊距，上下各具有 n, m, w 三個級別
 	Last Modify:	lushnis
 */
 	.mtn { margin-top: 5px !important; }
@@ -303,7 +303,7 @@ CSS 写作注意事项：
 	Name:			mod_padding
 	Level:			Global
 	Sample:			class="ptn/ptm/ptw/..."
-	Explain:		内边距样式，作用于元素的上下内边距，上下各具有 n, m, w 三个级别
+	Explain:		內邊距樣式，作用於元素的上下內邊距，上下各具有 n, m, w 三個級別
 	Last Modify:	lushnis
 */
 	.ptn { padding-top: 5px !important; }
@@ -316,7 +316,7 @@ CSS 写作注意事项：
 	Name:			mod_avatar
 	Level:			Global
 	Sample:			<div class="avt"><img src="avatar source" alt="username" /></div>
-	Explain:		标准尺寸头像样式，默认为 48px*48px，带边框
+	Explain:		標準尺寸頭像樣式，預設為 48px*48px，帶邊框
 	Last Modify:	lushnis
 */
 	.avt img { padding: 2px; width: 48px; height: 48px; background: {WRAPBG}; border: 1px solid; border-color: {COMMONBG} {COMMONBORDER} {COMMONBORDER} {COMMONBG}; }
@@ -324,7 +324,7 @@ CSS 写作注意事项：
 	Name:			mod_avatar_middle, mod_avatar_small
 	Level:			Global
 	Sample:			<div class="avtm/avts"><img src="avatar source" alt="username" /></div>
-	Explain:		中等尺寸和小尺寸头像样式，中等尺寸为宽度 120px，高度按比例；小尺寸为 24px*24px
+	Explain:		中等尺寸和小尺寸頭像樣式，中等尺寸為寬度 120px，高度按比例；小尺寸為 24px*24px
 	Last Modify:	lushnis
 */
 	.avtm img { width: 120px; height: auto; }
@@ -332,8 +332,8 @@ CSS 写作注意事项：
 /*
 	Name:			mod_emp
 	Level:			Global
-	Sample:			<p class="emp">暂无数据</p>
-	Explain:		页面中无数据输出时，用此样式显示相关提示，如无特殊必要，建议使用 <p> 而不是 <div>
+	Sample:			<p class="emp">暫無資料</p>
+	Explain:		頁面中無資料輸出時，用此樣式顯示相關提示，如無特殊必要，建議使用 <p> 而不是 <div>
 	Last Modify:	lushnis
 */
 	.emp { padding: 20px 10px; }
@@ -342,7 +342,7 @@ CSS 写作注意事项：
 	Name:			mod_align
 	Level:			Global
 	Sample:			class="vm/hm"
-	Explain:		纵向及横向对齐方式
+	Explain:		縱向及橫向對齊方式
 	Last Modify:	lushnis
 */
 	.vm { vertical-align: middle; }
@@ -352,7 +352,7 @@ CSS 写作注意事项：
 	Name:			mod_alt
 	Level:			Global
 	Sample:			class="{echo swapclass('alt');}"
-	Explain:		隔行换色时深色背景
+	Explain:		隔行換色時深色背景
 	Last Modify:	lushnis
 */
 	.alt, .alt th, .alt td { background-color: {COMMONBG}; }
@@ -360,7 +360,7 @@ CSS 写作注意事项：
 	Name:			mod_notice
 	Level:			Global
 	Sample:			class="notice"
-	Explain:		类似统计中需注意的文字样式 [!]此处须考虑名称简写为 ntc
+	Explain:		類似統計中需注意的文字樣式 [!]此處須考慮名稱簡寫為 ntc
 	Last Modify:	lushnis
 */
 	.notice { clear: both; margin: 5px 0; padding: 3px 0; }
@@ -369,7 +369,7 @@ CSS 写作注意事项：
 	Name:			mod_ajax_wait_info
 	Level:			Global
 	Sample:			id="ajaxwaitid"
-	Explain:		相应页面中 AJAX 请求时的状态显示
+	Explain:		相應頁面中 AJAX 請求時的狀態顯示
 	Last Modify:	lushnis
 */
 	#ajaxwaitid { display: none; position: absolute; right: 0; top: 0; z-index: 1; padding: 0 5px; background: #D00; color: {LIGHTLINK}; }
@@ -377,7 +377,7 @@ CSS 写作注意事项：
 	Name:			mod_showmenu
 	Level:			Global
 	Sample:			class="showmenu"
-	Explain:		下拉菜单
+	Explain:		下拉選單
 	Last Modify:	lushnis
 */
 	.showmenu { padding-right: 6px; cursor: pointer; white-space: nowrap; }
@@ -388,15 +388,15 @@ CSS 写作注意事项：
 	Name:			mod_cursor
 	Level:			Global
 	Sample:			class="cur1"
-	Explain:		鼠标样式，可以根据需要按序添加
+	Explain:		滑鼠樣式，可以根據需要按序新增
 	Last Modify:	Pony
 */
 	.cur1 { cursor: pointer; }
 
-/* 如果验证码有错乱，可添加此样式.sec（全局，修改时要小心，会涉及分享、快速回复和 feed日志相册中的评论等地方） by Pony */
+/* 如果驗證碼有錯亂，可新增此樣式.sec（全域，修改時要小心，會涉及分享、快速回覆和 feed 日誌相冊中的評論等地方） by Pony */
 
 
-/* ------------------------------------------------------------------------ 表单及表单元素 */
+/* ------------------------------------------------------------------------ 表單及表單元素 */
 		/*
 		.pn				button
 			.pnc		button with light color
@@ -412,13 +412,13 @@ CSS 写作注意事项：
 		.oivt			invite button with oshr
 		*/
 
-/* 必填项 */ .rq { color: red; }
+/* 必填項 */ .rq { color: red; }
 
 /*
 	Name:			mod_input[text]_textarea_select
 	Level:			Global
 	Sample:			class="px/pt/ps"
-	Explain:		单行输入框（px）、多行文本框（pt）和选择框(ps/select)
+	Explain:		單行輸入框（px）、多行文字框（pt）和選擇框(ps/select)
 	Last Modify:	Pony
 */
 	.px, .pt, .ps, select { border: 1px solid; border-color: {INPUTBORDERDARKCOLOR} {INPUTBORDER} {INPUTBORDER} {INPUTBORDERDARKCOLOR}; background: {INPUTBG}; }
@@ -434,7 +434,7 @@ CSS 写作注意事项：
 		.pt { overflow-y: auto; }
 			div.pt { height: 100px; line-height: 100px; }
 		.ps, select { padding: 2px 2px 2px 1px; }
-		/* 自动调整高度的 textarea by Pony */
+		/* 自動調整高度的 textarea by Pony */
 		.pts { vertical-align: top; overflow: hidden; }
 		.cmt .pts { width: 60%; }
 
@@ -442,7 +442,7 @@ CSS 写作注意事项：
 	Name:			mod_button
 	Level:			Global
 	Sample:			<button class="pn">Submit</button>
-	Explain:		按钮样式
+	Explain:		按鈕樣式
 	Last Modify:	Pony
 */
 	button::-moz-focus-inner { border: 0; padding: 0; }
@@ -466,7 +466,7 @@ CSS 写作注意事项：
 	Name:			mod_input[radio]_input[checkbox]_label
 	Level:			Global
 	Sample:			class="pr/pc/lb"
-	Explain:		单选按钮(pr)、多选框(pc)和<label>(lb)
+	Explain:		單選按鈕(pr)、多選框(pc)和<label>(lb)
 	Last Modify:	Pony
 */
 	.pr, .pc { vertical-align: middle; margin: 0 5px 1px 0; padding: 0; }
@@ -477,7 +477,7 @@ CSS 写作注意事项：
 	Name:			mod_narrow_input
 	Level:			Global
 	Sample:			<div class="pns"></div>
-	Explain:		小尺寸的输入框和按钮样式。该样式在模板中保留，目前样式为空。
+	Explain:		小尺寸的輸入框和按鈕樣式。該樣式在模板中保留，目前樣式為空。
 	Last Modify:	Pony
 */
 	.pns .px {}
@@ -491,7 +491,7 @@ CSS 写作注意事项：
 							<option>Option</option>
 						</select>
 					</div>
-	Explain:		模拟下拉菜单样式
+	Explain:		模擬下拉選單樣式
 	Last Modify:	Pony
 */
 .ftid { float: left; margin-right: 6px; }
@@ -508,11 +508,11 @@ CSS 写作注意事项：
 		.sltm li:hover { color: {HIGHLIGHTLINK}; }
 		.sltm li.current { color: {NOTICETEXT}; }
 
-/* 分享按钮 */ .oshr { float: right; margin-left: 5px; padding: 0 5px; border: 1px solid; border-color: #CCC #A9A9A9 #A9A9A9 #CCC; }
+/* 分享按鈕 */ .oshr { float: right; margin-left: 5px; padding: 0 5px; border: 1px solid; border-color: #CCC #A9A9A9 #A9A9A9 #CCC; }
 				.oshr:hover { text-decoration: none; }
 				.oshr:before { font-family: dzicon; content: "\f114"; line-height: 14px; font-size: 16px; color: #FF9C00; margin-right: 2px; }
-/* 收藏按钮 with oshr */ .ofav:before { content: "\f12d"; }
-/* 邀请按钮 with oshr */ .oivt:before { content: "\f099"; }
+/* 收藏按鈕 with oshr */ .ofav:before { content: "\f12d"; }
+/* 邀請按鈕 with oshr */ .oivt:before { content: "\f099"; }
 
 
 /*
@@ -526,7 +526,7 @@ CSS 写作注意事项：
 							</tr>
 						</table>
 					</form>
-	Explain:		表单样式
+	Explain:		表單樣式
 	Last Modify:	Pony
 */
 	.tfm { width: 100%; }
@@ -550,13 +550,13 @@ CSS 写作注意事项：
 /*
 	Name:			mod_postboxtitle
 	Level:			Function
-	Explain:		发帖页面、弹窗等的标题栏
+	Explain:		發文頁面、彈窗等的標題欄
 	Last Modify:	Pony
 */
 .pbt { margin-bottom: 10px; }
 	#custominfo.mtn { margin-bottom: -5px; }
 
-/* 提示信息 alert_win － altw*/
+/* 提示資訊 alert_win － altw*/
 .altw { width: 350px; }
 	.altw .fltc { margin-bottom: 0; padding: 8px; }
 		.alert_right, .alert_error, .alert_info { padding: 6px 0 6px 58px; min-height: 40px; height: auto !important; height: 40px; line-height: 160%; font-size: 14px; position: relative; }
@@ -569,7 +569,7 @@ CSS 写作注意事项：
 		.alert_btn { margin-top: 20px; text-align: center; }
 		.alert_act { margin-top: 20px; padding-left: 58px; }
 
-/* 发帖导航 by lushnis */
+/* 發文導航 by lushnis */
 .pbnv { float: left; white-space: nowrap; overflow: hidden; width: 400px; padding: 7px 0; }
 .pbl { overflow: hidden; margin: 9px 0; width: 621px; border-width: 1px 0 1px 1px; border-style: solid; border-color: #CCC; background: {WRAPBG}; }
 	.pbl li { float: left; overflow-x: hidden; overflow-y: auto; padding: 5px; width: 196px; height: 300px; border-right: 1px solid #CCC; }
@@ -580,7 +580,7 @@ CSS 写作注意事项：
 	.pbls a, .pbls a:hover { background-color: #EEE; color: {MIDTEXT}; font-weight: 700; }
 		.pbsb::after { margin: 8px 0; vertical-align: 0.255em; content: ""; border-top: 0.3em solid transparent; border-right: 0; border-bottom: 0.3em solid transparent; border-left: 0.3em solid; float: right; }
 
-/* ------------------------------------------------------------------------ 页面布局 */
+/* ------------------------------------------------------------------------ 頁面版面配置 */
 		/*
 		#hd				Header
 			#nv			Navigation
@@ -600,9 +600,9 @@ CSS 写作注意事项：
 		.pmfl			PM friend list (Window)
 		*/
 
-/* 通用容器，定义页面宽度 */ .wp { margin: 0 auto; width: 1200px; } #wp .wp { width: auto; }
+/* 通用容器，定義頁面寬度 */ .wp { margin: 0 auto; width: 1200px; } #wp .wp { width: auto; }
 
-/* 页头 */
+/* 頁頭 */
 	#toptb { min-width: 1200px; border-bottom: 1px solid {COMMONBORDER}; background: {COMMONBG}; line-height: 28px; }
 		#toptb a { float: left; padding: 0 4px; height: 28px; }
 		#toptb a.showmenu { padding-right: 15px; }
@@ -631,10 +631,10 @@ CSS 写作注意事项：
 					#scbar_hot strong, #scbar_hot a { float: left; margin-right: 8px; white-space: nowrap; }
 
 			#nv { display: flex; align-items: center; overflow: hidden; height: 40px; {MENUBGCODE}; }
-				/* 导航项过多时：不换行、不压缩文字、不显示滚动条。横向滚动能力与交互（滚轮横移 / 拖拽 / 边缘悬停自动滚动 /
-				   当前页导航项自动滚入可见区）由 static/js/common_extra.js 的 _navscroll() 提供，第三方模板未同步本段样式时
-				   脚本会自动补齐最小必需样式；左右边缘用 background-attachment:local 遮罩 + scroll 阴影实现
-				   "仅在真正溢出时"才出现的渐隐提示，遮罩色取 {MENUBGCOLOR}，跟随主题配色。 */
+				/* 導航項過多時：不換行、不壓縮文字、不顯示捲動條。橫向捲動能力與交互（滾輪橫移 / 拖曳 / 邊缘懸停自動捲動 /
+				   目前頁導航項自動滾入可見區）由 static/js/common_extra.js 的 _navscroll() 提供，第三方模板未同步本段樣式時
+				   腳本會自動補齊最小必需樣式；左右邊缘用 background-attachment:local 遮罩 + scroll 陰影實作
+				   「僅在真正溢位時」才出現的漸隱提示，遮罩色取 {MENUBGCOLOR}，跟隨主題配色。 */
 				#nv > ul { display: flex; flex: 1 1 auto; flex-wrap: nowrap; align-items: center; min-width: 0; height: 100%; margin: 0; padding: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; background-image: linear-gradient(to right, {MENUBGCOLOR} 40%, transparent), linear-gradient(to left, {MENUBGCOLOR} 40%, transparent), linear-gradient(to right, {MENUCURBGCOLOR}, transparent), linear-gradient(to left, {MENUCURBGCOLOR}, transparent); background-position: left center, right center, left center, right center; background-size: 32px 100%, 32px 100%, 14px 100%, 14px 100%; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
 					#nv > ul::-webkit-scrollbar { display: none; }
 					#nv > ul.navscroll { scrollbar-width: none; }
@@ -665,7 +665,7 @@ CSS 写作注意事项：
 				/* .vwmy */
 					.vwmy:before { font-family: dzicon; content: "\f100"; display: inline-block; height: 14px; line-height: 14px; font-size: 16px; color: #7DA0CC; margin-right: 2px; }
 					.vwmy.qq:before { content: "\f118"; }
-				/* .topnav .new, .sch .new 分别为为个人中心和搜索页面头部新消息样式 */
+				/* .topnav .new, .sch .new 分別為為個人中心和搜索頁面頭部新訊息樣式 */
 				#um .new, .topnav .new, .sch .new, #toptb .new { color: {HIGHLIGHTLINK}; font-weight: 700; }
 				#um .new:before, .topnav .new:before, .sch .new:before, #toptb .new:before { display: inline-block; width: 16px; height: 14px; line-height: 14px; font-size: 16px; font-family: dzicon; margin-right: 2px; color: {NOTICETEXT}; }
 					#myprompt.new:before { content: "\f145"; }
@@ -673,13 +673,13 @@ CSS 写作注意事项：
 					#task_ntc:before { content: "\f11a"; }
 				#um .pipe { margin: 0 5px 0 0; }
 
-				/* 常态也带透明边框，保证展开/收起时盒尺寸一致，不会出现 2px 跳动 */
+				/* 常態也帶透明邊框，確保展開/收起時盒尺寸一致，不會出現 2px 跳動 */
 				#extcreditmenu, #g_upmine { margin-right: 2px !important; padding-top: 3px; padding-bottom: 3px; padding-left: 10px; border: 1px solid transparent; }
 					#g_upmine { margin-right: 1px !important; }
-					/* 无缝衔接：展开态触发器「去下边框 + 上方圆角」，弹出层「上方两角不倒角、下方两角圆角」，
-					   两者拼成一个整体。上方两角都去圆角是因为 showMenu 的 pos 43 会按视口余量在
-					   左对齐/右对齐之间自动翻转，只去单侧会有时错位。触发器 z-index 302 高于弹出层，
-					   其白底盖住弹出层顶边，接缝不可见。 */
+					/* 無縫銜接：展開態觸發器「去下邊框 + 上方圓角」，彈出層「上方兩角不倒角、下方兩角圓角」，
+					   兩者拼成一個整體。上方兩角都去圓角是因為 showMenu 的 pos 43 會按視口餘量在
+					   左對齊/右對齊之間自動翻轉，只去單側會有時錯位。觸發器 z-index 302 高於彈出層，
+					   其白底蓋住彈出層頂邊，接縫不可見。 */
 					#extcreditmenu.a, #g_upmine.a { position: relative; z-index: 302; margin-right: 1px !important; border: 1px solid; border-color: {DROPMENUBORDER}; border-bottom: none; border-radius: 6px 6px 0 0; background-color: {WRAPBG}; }
 					#extcreditmenu_menu, #g_upmine_menu { margin-top: -1px; width: auto; border-radius: 0 0 10px 10px; }
 						#extcreditmenu_menu li { float: none; display: block; padding-left: 5px !important; padding-right: 1em !important; }
@@ -699,10 +699,10 @@ CSS 写作注意事项：
 						#qmenu_menu ul.nav a { display: block; margin: 0; padding: 44px 0 8px; width: 68px; border: none; border-radius: 12px; background: none no-repeat 50% 8px / 34px 34px; color: {LINK}; font-size: 12px; line-height: 16px; letter-spacing: .3px; text-align: center; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 0 0 rgba(16,24,40,0); transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
 							#qmenu_menu ul.nav a:hover { background-color: {SPECIALBG}; color: {HIGHLIGHTLINK}; text-shadow: none; text-decoration: none; box-shadow: 0 6px 14px -4px rgba(16,24,40,.16); transform: translateY(-1px); }
 							#qmenu_menu ul.nav a:active { transform: none; box-shadow: 0 0 0 rgba(16,24,40,0); }
-					/* 未登录：同宽面板 + 圆形图标 + 居中文案 */
+					/* 未登入：同寬面板 + 圓形圖示 + 置中文案 */
 					#qmenu_menu.blk:before { content: "\f100"; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; width: 44px; height: 44px; border-radius: 50%; background: {SPECIALBG}; font-family: dzicon; font-size: 24px; color: {HIGHLIGHTLINK}; }
 						#qmenu_menu.blk .ptm, #qmenu_menu.blk .pbw { padding: 0 !important; }
-					/* 版块快速跳转（#fjump_menu）：只调整配色/圆角/交互，列宽与列数一律不动，避免三级结构错位 */
+					/* 版區快速跳轉（#fjump_menu）：只調整配色/圓角/交互，列寬與列數一律不動，避免三級結構錯位 */
 					#qmenu_menu #fjump_menu { padding: 12px 0 0; border-top: 1px solid {COMMONBORDER}; }
 						#qmenu_menu #fjump_menu .jump_bdl li { border-color: {COMMONBORDER}; border-radius: 10px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
 						#qmenu_menu #fjump_menu .jump_bdl p.bbda { border-bottom-style: solid; border-bottom-color: {COMMONBG}; border-radius: 8px 8px 0 0; }
@@ -717,7 +717,7 @@ CSS 写作注意事项：
 					#shortcuttip { padding: 2px 8px; background: #fff; border-radius: 3px; color: #3A83F1; font-weight: 700; }
 					#shortcutcloseid { position: absolute; right: 8px; top: 8px; display: block; width: 12px; height: 12px; background: #09c; line-height: 12px; overflow: hidden; }
 						#shortcutcloseid:before { content: "\d7"; color: #fff; font-weight: 700; }
-/* 页面主区域 */
+/* 頁面主區域 */
 	#ct { min-height: 300px; }
 		.mn { overflow: hidden; }
 		.ct1 { border: 1px solid {WRAPBORDERCOLOR}; border-top: none; }
@@ -741,7 +741,7 @@ CSS 写作注意事项：
 		.mnw { clear: both; border-top: 1px solid #CCC; }
 		.mnh { width: 643px; background: {COMMONBG}; margin-bottom: 0; }
 
-/* 页尾 */
+/* 頁尾 */
 	#ft { padding: 10px 0 50px; line-height: 1.8; color: {FOOTERTEXT}; }
 		#flk { text-align: right; }
 			#flk img { vertical-align: middle; }
@@ -759,13 +759,13 @@ CSS 写作注意事项：
 
 		#nv_home #ft, .pg_announcement #ft, .pg_modcp #ft, .pg_portalcp #ft, .pg_ranklist #ft { border-top: none; }
 
-/* 通用的区域块 */
+/* 通用的區域塊 */
 	/*
-	.bm 是最常用的区块元素，默认带有 1px 的边框和 10px 的下边距。一般情况下，.bm 内应包括两个子容器：.bm_h 和 .bm_c，前者代表区块头部，带有灰色背景和下边框；后者是容器主体，默认带有 10px 的内边距。
-	.bm 另有三种子样式
-		.bmw	Weight		头部为彩色背景
-		.bml	Lite		头部无背景填充
-		.bmn	Notice		整体带有彩色背景，常用于提示信息
+	.bm 是最常用的區塊元素，預設帶有 1px 的邊框和 10px 的下邊距。一般情況下，.bm 內應包括兩個子容器：.bm_h 和 .bm_c，前者代表區塊頭部，帶有灰色背景和下邊框；後者是容器主體，預設帶有 10px 的內邊距。
+	.bm 另有三種子樣式
+		.bmw	Weight		頭部為彩色背景
+		.bml	Lite		頭部無背景填充
+		.bmn	Notice		整體帶有彩色背景，常用於提示資訊
 	*/
 	.bm, .bn { margin-bottom: 10px; }
 		.bm { border: 1px solid {COMMONBORDER}; background: {WRAPBG}; }
@@ -793,13 +793,13 @@ CSS 写作注意事项：
 		.bm2 .bm2_b_y { float: right; }
 	.bw0 { background: transparent; }
 
-	/* 宽布局下的通用块 */.bw { padding: 0 15px; }
+	/* 寬版面配置下的通用塊 */.bw { padding: 0 15px; }
 
 /*
 	Name:			mod_path
 	Level:			Global
 	Sample:			<div id="pt"><div class="z">Path here</div></div>
-	Explain:		面包屑导航
+	Explain:		面包屑導航
 	Last Modify:	lushnis
 */
 	#pt { margin: 2px 0; height: 29px; border:none; background: transparent; line-height: 29px; }
@@ -813,7 +813,7 @@ CSS 写作注意事项：
 	Name:			mod_userheader
 	Level:			Global
 	Sample:			div id="uhd"
-	Explain:		论坛皮肤下用户页面头部
+	Explain:		論壇皮膚下會員頁面頭部
 	Last Modify:	lushnis
 */
 #uhd { padding-top: 10px;border: 1px solid #CCC; border-bottom: none; background: {SPECIALBG}; }
@@ -832,7 +832,7 @@ CSS 写作注意事项：
 	#uhd .flw_hd { float: right; width: 260px; margin-right: 10px; margin-bottom: -30px; }
 		#uhd .tns th, #uhd .tns td { padding-left: 20px; text-align: left; }
 		#uhd .flw_hd .o { padding-left: 20px; }
-/* 统计数据 */
+/* 統計資料 */
 .tns { padding: 10px 0; }
 	.tns table { width: 100%; }
 		.tns th, .tns td { text-align: center; font-size: 12px; }
@@ -842,7 +842,7 @@ CSS 写作注意事项：
 	.pls .tns { padding: 0 10px 10px; }
 		.pls .tns th p, .pls .tns td p { font-size: 12px; margin: 0; }
 
-/* 带图标页面头部 ih. --> icon header */
+/* 帶圖示頁面頭部 ih. --> icon header */
 	.ih .icn { float: left; width: 60px; }
 	.ih dl { margin-left: 60px; }
 		.ih dt { font-size: 14px; font-weight: 700; }
@@ -857,7 +857,7 @@ CSS 写作注意事项：
 						<li class="a"><a href="#">Active Tab Item</a></li>
 						<li><a href="#">Tab Item</a></li>
 					</ul>
-	Explain:		标签样式
+	Explain:		標籤樣式
 	Last Modify:	lushnis
 */
 .tb { margin-top: 10px; padding-left: 5px; line-height: 30px; border-bottom: 1px solid {COMMONBORDER}; }
@@ -877,44 +877,44 @@ CSS 写作注意事项：
 		.tb_h .o { margin-top: 2px; }
 	.tb_s { margin-top: 0; line-height: 26px; }
 
-	/* 类似menu的Tab */
+	/* 類似 menu 的 Tab */
 .tbmu { padding: 8px 10px 8px 0; border-bottom: 1px dashed {COMMONBORDER}; }
 	.tbmu a { color: {HIGHLIGHTLINK}; }
 	.tbmu .a { color: {LINK}; font-weight: 700; }
-	/* tab的强调信息提示 */
+	/* tab 的強調資訊提示 */
 .tbms { padding: 10px; border: 1px dashed #FF9A9A; }
 .tbms:before { font-family: dzicon; line-height: 14px; content: "\f145"; font-size: 16px; color: #F26C4F; }
 .tbms_r:before { content: "\f128"; color: #7CBE00; }
-	/* 极简 Tab */
+	/* 極簡 Tab */
 .tbx { margin: 10px 0; }
 	.tbx span { margin-right: 10px; cursor: pointer; }
 	.tbx .a { padding: 3px 5px; border: solid #999; border-width: 0 1px 1px 0; background: #f8f8f8; }
 	.tbx strong { color: {NOTICETEXT}; }
-/* 类似相册侧边切换页面用的 */
+/* 類似相冊側邊切換頁面用的 */
 .obn { border-bottom: 1px solid {COMMONBORDER}; }
 	.obn select { width: 100%; margin-bottom: 5px; }
 
-/* 广告 */
-	/* 页头广告 */ .a_h { padding-top: 5px; }
-	/* 二级导航广告 */ .a_mu { border: solid {COMMONBORDER}; border-width: 0 1px 1px; background: {COMMONBG}; }
-	/* 页尾广告 */ .a_f { margin: 5px auto; }
-	/* 日志内容广告 */ .a_b { float: right; margin: 0 0 5px 5px; }
-	/* 格子广告 */ .a_t { margin-bottom: 10px; }
+/* 廣告 */
+	/* 頁頭廣告 */ .a_h { padding-top: 5px; }
+	/* 二級導航廣告 */ .a_mu { border: solid {COMMONBORDER}; border-width: 0 1px 1px; background: {COMMONBG}; }
+	/* 頁尾廣告 */ .a_f { margin: 5px auto; }
+	/* 日誌內容廣告 */ .a_b { float: right; margin: 0 0 5px 5px; }
+	/* 格子廣告 */ .a_t { margin-bottom: 10px; }
 		.a_t table { width: 100%; }
 		.a_t td { padding: 4px 15px; border: 1px solid {COMMONBORDER}; }
-	/* 帖内广告 */ .a_pr { float: right; overflow: hidden; }
+	/* 帖內廣告 */ .a_pr { float: right; overflow: hidden; }
 		.a_pt, .a_pb { background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='11'%3e%3cpath fill='%239a11ff' d='M0 0v11h16V0zM6 3l2 2v3H7V7H5v1H4V5zM6 4.4L5 5.4v0.6h2V5.4zM9 3h3l1 1v3l-1 1H9zM10 4v3h2V4z'/%3e%3c/svg%3e") no-repeat 0 50%; margin-bottom: 6px; padding-left: 20px; zoom: 1; }
-	/* 漂浮广告 */ .a_fl, .a_fr { float: right; position: fixed; top: 350px; z-index: 100; }
+	/* 漂浮廣告 */ .a_fl, .a_fr { float: right; position: fixed; top: 350px; z-index: 100; }
 		.a_fl { left: 0; }
 		.a_fr { right: 0; text-align: right; }
-	/* 对联广告 */ .a_cb { top: 20px }
-	/* 文章漂浮广告 */ .a_af { float:left; margin-right: 10px; margin-bottom: 10px; }
-	/* 右下角广告 */ .a_cn { position: fixed; right: 10px; bottom: 10px; z-index: 300; }
+	/* 對聯廣告 */ .a_cb { top: 20px }
+	/* 文章漂浮廣告 */ .a_af { float:left; margin-right: 10px; margin-bottom: 10px; }
+	/* 右下角廣告 */ .a_cn { position: fixed; right: 10px; bottom: 10px; z-index: 300; }
 		.a_cn .close { text-align: right; }
 
 	.a_h, .a_mu, .a_c, .a_p, .a_f, .a_t { text-align: center; }
 
-/* ------------------------------------------------------------------------ 列表样式 */
+/* ------------------------------------------------------------------------ 清單樣式 */
 		/*
 		.xl				Text list
 			.xl1		1 line list ( wrap text will be hidden );
@@ -927,7 +927,7 @@ CSS 写作注意事项：
 		.al				Application list
 		*/
 
-/* 文本列表 */
+/* 文字清單 */
 .xl li { margin: 2px 0; }
 	.xl em { float: right; padding-left: 5px; }
 		.xl em, .xl em a { color: {LIGHTTEXT}; }
@@ -960,7 +960,7 @@ CSS 写作注意事项：
 		.xlda dd a { color: {HIGHLIGHTLINK}; }
 		.xlda dd .hot { color: {NOTICETEXT}; }
 
-/* 图片列表 */
+/* 圖片清單 */
 .ml {}
 	.ml li { float: left; padding: 0 5px 5px; text-align: center; overflow: hidden; }
 		.ml img { display: block; margin: 0 auto; }
@@ -984,7 +984,7 @@ CSS 写作注意事项：
 	.mlp .d { padding: 0 0 5px; width: 150px; height: 180px; }
 		.mlp img { padding: 2px; max-width: 120px; max-height: 120px; border: 1px solid #CCC; background: {WRAPBG}; }
 
-/* 用户头像列表时，各种状态图标。.gm -> 管理员; .gs -> 明星会员 ; .gol -> 在线会员; .god -> 删除标记 */
+/* 會員頭像清單時，各種狀態圖示。.gm -> 管理員; .gs -> 明星會員 ; .gol -> 線上會員; .god -> 刪除標記 */
 .gm, .gs, .gol, .god { position: absolute; overflow: hidden; margin: -3px 0 0 -3px; width: 60px; height: 18px; display: block;/* ie6 */ }
 .gm:before,.gs:before { font-family: dzicon; display: block; width: 16px; height: 16px; line-height: 16px; border: 1px solid #FFF; border-radius: 3px; text-align: center; color: #FFF; }
 .gm:before {content: "\f100";background: #DFAC00;}
@@ -994,7 +994,7 @@ CSS 写作注意事项：
 .god:before { content: "\f109"; font-family: dzicon; font-size: 16px; line-height: 16px; float: left; color: #F26C4F; }
 .olicon { display: inline-block; width: 8px; height: 8px; background: #00BDF0; border-radius: 3px; margin: 2px; }
 
-/* 应用列表*/
+/* 應用清單*/
 	.appl ul { margin: 3px 0; }
 	.appl li { display: block; height: 28px; line-height: 28px; white-space: nowrap; word-wrap: normal; font-size: 14px; text-overflow: ellipsis; overflow: hidden; }
 	.appl li a { text-decoration: none !important; }
@@ -1003,11 +1003,11 @@ CSS 写作注意事项：
 	.appl span { float: right; font-size: 12px; }
 		.appl span a { color: {LIGHTTEXT}; }
 			.appl span a:hover { color: {HIGHLIGHTLINK}; }
-	/* 应用侧边 by Pony */
+	/* 應用側邊 by Pony */
 	.myo li { height: auto; line-height: 1.5; }
 	.myo img { margin-bottom: -1px; }
 	.myo a { color: {HIGHLIGHTLINK}; }
-	/* 侧边管理列表 */
+	/* 側邊管理清單 */
 	.tbn { margin: -6px -10px 0; }
 		.tbn ul { margin: 0; }
 			.tbn li { margin: 0 10px; height: 33px; border-bottom: 1px dashed #CCC; }
@@ -1035,7 +1035,7 @@ CSS 写作注意事项：
 						<li class="a"><a href="#">Active Tab Item</a></li>
 						<li><a href="#">Tab Item</a></li>
 					</ul>
-	Explain:		友情链接
+	Explain:		友情連結
 	Last Modify:	lushnis
 */
 	.lk img { float: left; margin-right: 5px; margin-bottom: 5px; width: 88px; height: 31px; }
@@ -1045,8 +1045,8 @@ CSS 写作注意事项：
 	.lk .x li { float: left; margin-right: 5px; width: 93px; height: 1.5em; overflow: hidden; }
 	.lk_logo .lk_content { float: left; }
 
-/* ------------------------------------------------------------------------ 其他特定功能块 */
-/* 简易编辑器 Tiny Editor */
+/* ------------------------------------------------------------------------ 其他特定功能塊 */
+/* 簡易編輯器 Tiny Editor */
 	.tedt { width: 98%; border: 1px solid; border-color: #999 #CCC #CCC #999; }
 		.tedt .bar { padding: 0 10px 0 0; height: 25px; line-height: 25px; border-bottom: 1px solid {COMMONBORDER}; background: {COMMONBG}; }
 		.tedt .bar .webuploader-container{background-color:transparent}
@@ -1076,28 +1076,28 @@ CSS 写作注意事项：
 /*
 	Name:			mod_diy_button
 	Level:			Fuction
-	Explain:		页面头部的 DIY 按钮
+	Explain:		頁面頭部的 DIY 按鈕
 	Last Modify:	Pony 1207021442
 */
 
-	/* 保留 DIY 的橙/奶油配色身份，改为圆角胶囊 + 橙色系柔和投影；
-	   尺寸（48×16 + 5px 外边距 = 28px，正好等于 #toptb 行高）保持不变，不影响顶部工具条高度。
-	   下半部两角必须为直角：下拉以 margin-top:-2px 上移压住按钮底部 2px，
-	   若按钮带圆角，其橙色右边框会先向内弯再接上下拉的直边框，错位缺口等于圆角半径
-	   （原实现 radius 仅 2px 所以看不出来，改 6px 后就明显了）。
-	   该按钮没有 open 态 class（showMenu 未传 ctrlclass），故下缘常驻直角，收起时呈"挂着下拉的标签"形态。 */
+	/* 保留 DIY 的橙/奶油配色身份，改為圓角膠囊 + 橙色系柔和投影；
+	   尺寸（48×16 + 5px 外邊距 = 28px，正好等於 #toptb 行高）保持不變，不影響頂部工具條高度。
+	   下半部兩角必須為直角：下拉以 margin-top:-2px 上移壓住按鈕底部 2px，
+	   若按鈕帶圓角，其橙色右邊框會先向內彎再接上下拉的直邊框，錯位缺口等於圓角半徑
+	   （原實作 radius 僅 2px 所以看不出來，改 6px 後就明顯了）。
+	   該按鈕沒有 open 態 class（showMenu 未傳 ctrlclass），故下缘常駐直角，收起時呈「掛着下拉的標籤」形態。 */
 	#diy-tg { float: right; margin: 5px 1px 5px 5px; padding: 0 !important; width: 48px; height: 16px !important; border: 1px solid #EE831F; border-radius: 6px 6px 0 0; background: #FBF5E4; overflow: hidden; font-weight: normal; line-height: 16px; text-align: center; transition: background-color .18s ease, box-shadow .18s ease; }
 	#diy-tg:hover { text-decoration: none; background: #F7EDD6; box-shadow: 0 1px 4px rgba(238,131,31,.28); }
-		/* 与按钮无缝拼接：下拉比按钮宽且右对齐，顶边只描「露在按钮左侧」的那一段。
-		   48px = 按钮内容宽度（总宽 50px 含左右边框），算得露出段 24px，比理论值多 1px，
-		   正好压住按钮左边框，避免出现 1px 断口；右上角是接缝角，不倒角。 */
+		/* 與按鈕無縫串接：下拉比按鈕寬且右對齊，頂邊只描「露在按鈕左側」的那一段。
+		   48px = 按鈕內容寬度（總寬 50px 含左右邊框），算得露出段 24px，比理論值多 1px，
+		   正好壓住按鈕左邊框，避免出現 1px 斷口；右上角是接縫角，不倒角。 */
 		#diy-tg_menu { position: absolute; margin: -2px 0 0 0; padding: 6px 0; width: 72px; line-height: 26px; border: 1px solid #EE831F; border-top: 0; border-radius: 10px 0 10px 10px; background: #FBF5E4 no-repeat; box-shadow: 0 8px 20px -8px rgba(238,131,31,.4); text-align: center; background-image: linear-gradient(90deg, #EE831F 0, #EE831F calc(100% - 48px), rgba(238,131,31,0) calc(100% - 48px)); background-size: 100% 1px; }
 			#diy-tg_menu a { float: none !important; display: block; height: auto; padding: 0 8px; border-radius: 6px; white-space: nowrap; transition: background-color .18s ease; }
 				#diy-tg_menu a:hover { background: rgba(238,131,31,.12); text-decoration: none; }
 
-	/* 语言切换按钮：与 diy-tg 同一套组件，保持视觉一致。
-	   差异：按钮（80px）比下拉（74px）更宽，下拉整条顶边都在按钮下方，
-	   因此不需要顶部描边，且上方两角都要去圆角（否则圆角会在按钮底边内切出一个缺口）。 */
+	/* 語言切換按鈕：與 diy-tg 同一套元件，保持視覺一致。
+	   差異：按鈕（80px）比下拉（74px）更寬，下拉整條頂邊都在按鈕下方，
+	   因此不需要頂部描邊，且上方兩角都要去圓角（否則圓角會在按鈕底邊內切出一個缺口）。 */
     #i18n-switch { float: right; margin: 5px 1px 5px 5px; padding: 0 20px 0 10px !important; width: 48px; height: 16px !important; border: 1px solid #EE831F; border-radius: 6px 6px 0 0; background: #FBF5E4; overflow: hidden; font-weight: normal; line-height: 16px; text-align: center; transition: background-color .18s ease, box-shadow .18s ease; }
     #i18n-switch:hover { text-decoration: none; background: #F7EDD6; box-shadow: 0 1px 4px rgba(238,131,31,.28); }
         #i18n-switch_menu { position: absolute; margin: -2px 0 0 0; padding: 6px 0; width: 72px; line-height: 26px; border: 1px solid #EE831F; border-top: 0; border-radius: 0 0 10px 10px; background: #FBF5E4; box-shadow: 0 8px 20px -8px rgba(238,131,31,.4); text-align: center; }
@@ -1108,7 +1108,7 @@ CSS 写作注意事项：
 	Name:			mod_switch_button
 	Level:			Fuction
 	Dependent:		sslct_menu 需要 class mod_popupmenu
-	Explain:		风格/宽窄切换菜单
+	Explain:		風格/寬窄切換選單
 	Last Modify:	Pony 1207021458
 */
 	#toptb a#sslct, .switchwidth, #toptb a.switchblind { margin-top: 5px; margin-left: 5px; padding: 0 !important; width: 18px; height: 18px !important; line-height: 18px; font-family: dzicon; font-size: 18px; text-align: center; text-decoration: none; color: #aaa; overflow: hidden; }
@@ -1119,7 +1119,7 @@ CSS 写作注意事项：
 		 .sslct_btn { float: left; margin: 4px 4px 0 0; width: 12px; height: 12px; border: 1px solid {COMMONBORDER}; cursor: pointer; }
 			.sslct_btn i { float: left; display: inline; margin: 1px; width: 10px; height: 10px; background: #2E80D1; overflow: hidden; font-style: normal; }
 	#toptb a.switchblind{ width: 10px; background-image: none; text-indent: -9999px; }
-/* 弹出菜单、弹出层及弹出窗口 */
+/* 彈出選單、彈出層及彈出視窗 */
 	.p_pop, .p_pof, .sllt { padding: 6px; border: 1px solid; min-width: 60px; border-color: {DROPMENUBORDER}; border-radius: 10px; {DROPMENUBGCODE}; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 28px -8px rgba(16,24,40,.18); animation: dzmenu_fadein .16s ease-out; }
 		.p_pof .p_pop { padding: 0; border: none; border-radius: 0; box-shadow: none; animation: none; }
 		.p_pof { width: 500px; }
@@ -1139,24 +1139,24 @@ CSS 写作注意事项：
 			.p_pop .ignore_noticeli a,.p_pop .ignore_noticeli a:hover,.p_pop .ignore_noticeli a.a { background:none; border-bottom:0; }
 			.p_pop .notice_interactive, .p_pop .notice_system, .p_pop .notice_manage, .p_pop .notice_app, .p_pop .notice_mypost { margin: 3px 2px 3px 0;}
 
-		/* .blk -> block 内容较为复杂的弹出层使用 .blk 的 class，内部的 a 标签重新定义 */
+		/* .blk -> block 內容較為複雜的彈出層使用 .blk 的 class，內部的 a 標籤重新定義 */
 		.blk a, .inlinelist a { display: inline; padding: 0; border: none; }
 			.blk a:hover { background: none; color: {LINK}; text-shadow: none; text-decoration: underline; }
 		.inlinelist { padding: 5px; }
 			.inlinelist a { float: left; width: 5em; height: 2em; overflow: hidden; text-align: center; line-height: 2em; }
 	.h_pop { min-width: 120px; border-top: none; }
-/* .txt 和 .textarea 属于旧的命名规范，待整理 by lushnis */.p_opt .txt, .p_opt .txtarea { margin: 5px 0; }
+/* .txt 和 .textarea 屬於舊的命名規範，待整理 by lushnis */.p_opt .txt, .p_opt .txtarea { margin: 5px 0; }
 
 	.p_pop .flbc, .p_pof .flbc { margin-right: 8px; margin-top: 4px; }
 
-/* 弹出层 以下 class 都可以分开写，单独定义，以便个性化 */
-	/* 四条边、四个角的公用样式 */
+/* 彈出層 以下 class 都可以分開寫，單獨定義，以便個性化 */
+	/* 四條邊、四個角的公用樣式 */
 	.t_l, .t_c, .t_r, .m_l, .m_r, .b_l, .b_c, .b_r { overflow: hidden; {FLOATMASKBGCODE}; opacity: 0.2; }
-	/* 四个角 */
+	/* 四個角 */
 	.t_l, .t_r, .b_l, .b_r { width: 8px; height: 8px; }
-	/* 上下两条边 */
+	/* 上下兩條邊 */
 	.t_c, .b_c { height: 8px; }
-	/* 左右两条边 */
+	/* 左右兩條邊 */
 	.m_l, .m_r { width: 8px; }
 
 	.t_l { -moz-border-radius: 8px 0 0 0; -webkit-border-radius: 8px 0 0 0; border-radius: 8px 0 0 0; }
@@ -1165,15 +1165,15 @@ CSS 写作注意事项：
 	.b_r { -moz-border-radius: 0 0 8px 0; -webkit-border-radius: 0 0 8px 0; border-radius: 0 0 8px 0; }
 	.m_c { {FLOATBGCODE}; }
 
-/* 弹出层内容区 by Pony */
+/* 彈出層內容區 by Pony */
 	.m_c .tb { margin: 0 0 10px; padding: 0 10px; }
 	.m_c .c { padding: 0 10px 10px; }
 	.m_c .o { padding: 8px 10px; height: 26px; text-align: right; border-top: 1px solid #CCC; background: {COMMONBG}; }
-		/* 分享时会用到 */
+		/* 分享時會用到 */
 	.m_c .el { width: 420px; }
 		.m_c .el li { padding: 0; border: none; }
 
-/* .flb 弹出层header */
+/* .flb 彈出層 header */
 	.flb { padding: 10px 10px 8px; height: 20px; line-height: 20px; }
 		.flb em { float: left; font-size: 14px; font-weight: 700; color: {HIGHLIGHTLINK}; }
 			.flb em a { text-decoration: none; }
@@ -1201,13 +1201,13 @@ CSS 写作注意事项：
 				.f_c .th th, .f_c .th td { padding: 10px 0; }
 				.f_c .list th { background: none; }
 
-/* 弹窗未开启时 nofloat */
+/* 彈窗未開啟時 nofloat */
 .nfl { height: auto !important; height: 320px; min-height: 320px; }
 	.nfl .f_c { margin: 60px auto; padding: 20px; width: 580px; border: 3px solid {COMMONBG}; background: {WRAPBG}; }
 	.nfl .loginform { height: auto; }
 	.nfl .clause { width: auto; height: auto; }
 
-/* dropdownbtn 下拉菜单 */
+/* dropdownbtn 下拉選單 */
 .hasd {}
 	.hasd input { float: left; width: 121px; }
 		.hasd input.crl { padding: 0; width: 20px; height: 20px; background: none; border-style: solid; border-color: {INPUTBORDERDARKCOLOR} {INPUTBORDER} {INPUTBORDER} {INPUTBORDERDARKCOLOR}; border-width: 1px 0 1px 1px; }
@@ -1218,24 +1218,24 @@ CSS 写作注意事项：
 		.tpclg h4 a.dpbtn { float: right; border-width: 1px; }
 		.tpclg h4 { font-weight: 400; }
 		.tpclg .pt { margin: 5px 0; width: 212px; overflow: hidden; }
-		/* 下面两行为评分时用到的 */
+		/* 下面兩行為評分時用到的 */
 		.mark .dt, .mark .tpclg h4 { width: 270px; }
 		.mark .tpclg .pt { width: 260px; }
 	#postbox dd.hasd input { width: 99px; margin-right: 0; }
 
-/*弹窗 编辑器 颜色框 colorbox*/
+/*彈窗 編輯器 顏色框 colorbox*/
 .colorbox{ width: 130px !important; }
 .colorbox input { float: left; margin: 2px; padding: 0; width: 12px; height: 12px; border: 0; cursor: pointer; }
 
-/*弹窗 编辑器 分割线选择 hrbox*/
+/*彈窗 編輯器 分割線選擇 hrbox*/
 .hrbox{ width: 500px !important; }
 .hrbox input { float: left; margin: 2px; padding: 0; width: 495px; height: 25px; border: 0; cursor: pointer;background: #FFFFFF; }
 
-/*弹窗 编辑器 背景选择 postbgbox*/
+/*彈窗 編輯器 背景選擇 postbgbox*/
 .postbgbox{ width: 325px !important; }
 .postbgbox input { float: left; margin: 2px; padding: 0; width: 50px; height: 50px; border: 1px solid; border-color: #F7F7F7 #EFEFEF #EFEFEF #F7F7F7; cursor: pointer;background: #FFFFFF; }
 
-/* 短消息对话框 .pm -> personal_message (window) by Pony */
+/* 短訊息對話框 .pm -> personal_message (window) by Pony */
 	.pm { overflow: hidden; width: 400px; }
 		.pm .flb { margin-bottom: 0; padding: 1px 5px 4px; background: #CCC; }
 			.pm .flb em { text-shadow: 1px 1px 1px {WRAPBG}; color: {LINK}; font-size: 12px; }
@@ -1250,7 +1250,7 @@ CSS 写作注意事项：
 				.pmt { overflow: hidden; position: absolute; bottom: 1px; left: -5px; text-indent: -999px; width: 0; height: 0; zoom: 1; border-bottom: 6px solid #F0F0F0; border-left: 6px solid transparent; box-shadow: 0px 1px 0 0px #999; }
 				.pmd { float: left; padding: 5px 8px; background: #F0F0F0 repeat-x; border: 1px solid; border-color: #E7E7E7 #BBB #999 #E7E7E7; word-wrap: break-word; -moz-box-shadow: 2px 2px 4px #DDD; -webkit-box-shadow: 2px 2px 4px #DDD; box-shadow: 2px 2px 4px #DDD; -moz-border-radius: 10px 10px 10px 0; -webkit-border-radius: 10px 10px 10px 0; border-radius: 10px 10px 10px 0; }
 					.pmd, .pmd img { max-width: 292px; }
-					/* 短消息下的引用和代码样式 */
+					/* 短訊息下的參照和程式碼樣式 */
 					.pmd .quote { overflow: hidden; margin: 0; padding-left: 16px; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3e%3cpath fill='%23ddd' d='M4 2l2 1-2 3h2v4H1V6zM11 2l2 1-2 3h2v4h-5V6z'/%3e%3c/svg%3e") no-repeat 0 0; color: {MIDTEXT}; }
 						.pmd .quote blockquote { display: inline; margin: 0; padding-right: 16px; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3e%3cpath fill='%23ddd' d='M1 7l2 1 3-4V0H1v4h2zM8 7l2 1 3-4V0H8v4h2z'/%3e%3c/svg%3e") no-repeat 100% 100%; }
 					.pmd .blockcode { overflow: hidden; margin: 0; padding: 0; background: transparent; color: {MIDTEXT}; }
@@ -1264,7 +1264,7 @@ CSS 写作注意事项：
 			.pmfm .pn { float: right; }
 			.pma a { margin-right: 5px; }
 
-/* 短消息联系人列表 by Pony */
+/* 短訊息聯絡人清單 by Pony */
 	.pmo { position: absolute; top: 8px; right: 10px; overflow: hidden; padding-left: 10px; width: 130px; height: 31px; line-height: 24px; background: url({IMGDIR}/pn.png) repeat-x 0 -320px; text-shadow: 1px 1px 1px {WRAPBG}; }
 		.pmo em { display: block; padding: 3px 5px 4px 0; background: url({IMGDIR}/pn.png) no-repeat 100% -360px; }
 		.pmo a { overflow: hidden; white-space: nowrap; display: block; padding-right: 10px; background: url({IMGDIR}/pm.png) no-repeat 100% -222px; outline: none; }
@@ -1280,16 +1280,16 @@ CSS 写作注意事项：
 			.pmfl li { padding: 5px; height: 24px; }
 			.pmfl .avt { float: left; width: 29px; height: 29px; }
 				.pmfl .avt img { padding: 0; width: 24px; height: 24px; border: none; }
-				/* 跳动的头像样式 by Pony */
+				/* 跳動的頭像樣式 by Pony */
 				.pmfl .newpm img { margin: 1px 0 0 1px; }
 			.pmfl p { overflow: hidden; white-space: nowrap; width: 78px; }
-				/* 当前交谈的用户 */
+				/* 目前交談的會員 */
 				.pmfl p .a { color: red; }
-				/* 在线的用户 */
+				/* 線上的會員 */
 				.pmfl p .ol { color: {LINK}; }
 				.pmfl strong { color: #000; }
 
-/* 登录和注册 */
+/* 登入和注冊 */
 
 .rfm { margin: 0 auto; width: 760px; border-bottom: 1px dotted {COMMONBORDER}; }
 		.rfm a { color: {HIGHLIGHTLINK}; }
@@ -1317,7 +1317,7 @@ CSS 写作注意事项：
 /*
 	Name:			mod_passlevel
 	Level:			Function
-	Explain:		密码强度检测
+	Explain:		密碼強度檢測
 	Last Modify:	lushnis
 */
 	.passlevel { padding-left: 70px; background: no-repeat 0 5px; background-image: linear-gradient(90deg, #f0efef, #f0efef); background-size: 60px 6px; }
@@ -1330,7 +1330,7 @@ CSS 写作注意事项：
 .lgfm { font: {FONTSIZE} {FONT}; float: left; margin-bottom: 10px; padding: 20px 0; width: 280px; border-right: 1px solid #CCC; }
 	.rgs { margin-bottom: 10px; }
 	.lgfm label, .lgfm p, .reginfo { clear: both; display: block; margin-bottom: 10px; line-height: 22px; }
-		/* 自定义的注册信息 */
+		/* 自訂的注冊資訊 */
 		.reginfo label { display: inline; }
 		.reg_c { float: left; width: 200px; }
 		.lgfm .txt, .lgfm .px, .lgfm .pt { width: 170px; }
@@ -1360,7 +1360,7 @@ CSS 写作注意事项：
 /*
 	Name:			mod_messagelogin
 	Level:			Global
-	Explain:		showmessage 处的登录框
+	Explain:		showmessage 處的登入框
 	Last Modify:	lushnis
 */
 #messagelogin { margin-top: 5px; border-top: 1px solid {COMMONBORDER}; }
@@ -1373,7 +1373,7 @@ CSS 写作注意事项：
 /*
 	Name:			mod_fast_login
 	Level:			Global
-	Explain:		页面头部的快速登录
+	Explain:		頁面頭部的快速登入
 	Last Modify:	Pony 11061011
 */
 .fastlg { line-height: 24px; }
@@ -1389,17 +1389,17 @@ CSS 写作注意事项：
 		.poke li { float: left; margin: 0 1% 5px 0; width: 32%; height: 22px; }
 		.poke img { vertical-align: middle; }
 
-/* 普通数据列表 datatable by michael */
+/* 一般資料清單 datatable by michael */
 .dt { border-top: 1px solid {COMMONBORDER}; width: 100%; }
 	.dt th { background: {COMMONBG}; }
 	.dt td, .dt th { padding: 7px 4px; border-bottom: 1px solid {COMMONBORDER}; }
 	.dt .c { width: 50px; }
 
-	/* 用来展示数据的表格 */
+	/* 用來展示資料的表格 */
 .tdat { width: 100%; border: 1px solid {COMMONBORDER}; }
 	.tdat th, .tdat td { padding: 4px 5px; border: 1px solid {COMMONBORDER}; }
 
-/* ==  um 公告 帮助 message 通用列表  lum -- um list == */
+/* ==  um 公告 幫助 message 通用清單  lum -- um list == */
 .um { margin-bottom: 1em; padding-bottom: 1em; border-bottom: 1px dashed {COMMONBORDER}; clear: left; }
 	.umh { margin-bottom: 5px; padding-bottom: 5px; overflow: hidden; }
 		.umh h2, .umh h3 { clear: left; font-size:  14px; float: left; cursor: pointer; }
@@ -1422,7 +1422,7 @@ CSS 写作注意事项：
 	.lum ul { padding: 1em 0 1em 2em; margin-bottom: 1em; border-bottom: 1px dashed {COMMONBORDER}; }
 		.lum ul li { padding: 0.2em 0; }
 
-/* pgs --> pages & postbutton 分页、发帖按钮, pgb -->返回首页, nxt -->下一页 */
+/* pgs --> pages & postbutton 分頁、發文按鈕，pgb -->回傳首頁，nxt -->下一頁 */
 .pgs {}
 	.pgs #newspecial, .pgs #newspecialtmp, .pgs #post_reply, .pgs #post_replytmp { float: left; margin-right: 5px; }
 	.pgsbtn { color: #FFF; padding: 10px 16px; font-size: 14px; line-height: 14px; border-radius: 4px; background: {MENUBGCOLOR}; letter-spacing: 2px; transition: .2s background ease; border: 0 }
@@ -1444,13 +1444,13 @@ CSS 写作注意事项：
 		.pg label { cursor: text; }
 			.pg label .px { padding: 0; width: 25px; height: 16px; line-height: 16px; }
 	#pgt .pg, #pgt .pgb { margin-top: 5px; }
-/* 用于行动的按钮 button action */
+/* 用於行動的按鈕 button action */
 .bac {margin: 0; padding: 0; width: 70px; height: 30px;line-height: 30px; color: {LINK}; overflow: hidden; text-decoration: none; background: url({IMGDIR}/pg_arw.png) no-repeat 0 0; text-align: center; text-indent: -7px; display: block;}
 
 #psd .bn .mbn input, #postbox input { margin-right: 4px; }
 #postbox .mbn, #psd .mbn { height: 1.6em; line-height: 1.6em; }
 
-/* 用于积分奖励提示等弹出层提示 */
+/* 用於積分獎勵提示等彈出層提示 */
 .popupcredit {}
 	.pc_inner { background: #F60; background-image: linear-gradient(90deg, #F60,#FF9800,#F60); border-radius: 5px; border: 1px solid #FECB02; min-width: 240px; height: 38px; padding-left: 15px; padding-right: 15px; box-shadow: 3px 4px 2px rgba(0, 0, 0, 0.2); line-height: 37px; box-sizing: border-box; text-align: center; white-space: nowrap; }
 		.pc_inner i { font-size: 12px; font-style: normal; color: {LIGHTLINK}; font-weight: 400; }
@@ -1460,10 +1460,10 @@ CSS 写作注意事项：
 			.pc_inner span u { font-size: 10px; text-decoration: none; }
 			.pc_inner span em.desc { color: #930; }
 	
-/* 用于文字提示等弹出层提示 */
+/* 用於文字提示等彈出層提示 */
 	.popuptext .pc_inner { background: #3A81C4; background-image: linear-gradient(90deg, #3A81C4,#3A65C4,#3A81C4); border: 1px solid #0264CA; color: #BADBFF; }
 
-/* 快速跳转菜单 */
+/* 快速跳轉選單 */
 #fjump_menu { padding: 7px 0 10px 10px; }
 	#fjump_menu .sch { position: absolute; top: 6px; right: 10px; }
 .jump_bdl { overflow: hidden; }
@@ -1476,7 +1476,7 @@ CSS 写作注意事项：
 	.jump_bdl a { display: block; position: static !important; padding: 0 4px; text-decoration: none; color: {TABLETEXT}; }
 	.jump_bdl .a a, .jump_bdl .a a:hover { background-color: {SPECIALBG}; }
 
-/* 可用道具列表 by lushnis */
+/* 可用道具清單 by lushnis */
 	.mgcmn { width: 100px; }
 		.mgcmn a { padding-left: 25px; line-height: 16px !important; }
 			.mgcmn img { position: absolute; margin-left: -20px; }
@@ -1486,7 +1486,7 @@ CSS 写作注意事项：
 	.cmen a { overflow: hidden; float:left; width: 20px; height: 20px; }
 
 
-/* 热点：站长推荐内容，在页面右下角弹出 */
+/* 熱點：站長推薦內容，在頁面右下角彈出 */
 .focus { position: fixed; right: 10px; bottom: 0; z-index: 300; overflow: hidden; width: 270px; background: {WRAPBG}; }
 	.fctrl { margin-left: 10px; font-weight: 400; }
 		.fctrl img { margin-bottom: -4px; }
@@ -1494,13 +1494,13 @@ CSS 写作注意事项：
 	.focus .m img { width: 60px; height: 60px; }
 	.focus dt { padding-top: 0; }
 
-/* 分享的验证码（全局） by Pony */
+/* 分享的驗證碼（全域） by Pony */
 .m_c .sec .secq { display: block; margin: 5px 0 10px; }
 
 /*
 	Name:			mod_reason_select
 	Level:			Global
-	Explain:		类似评分窗口中的评分原因选择的样式
+	Explain:		類似評分視窗中的評分原因選擇的樣式
 	Last Modify:	Alice
 */
 .reason_slct {}
@@ -1517,20 +1517,20 @@ CSS 写作注意事项：
 						<input type="file" class="pf cur1" size="1" />
 						<button type="button" class="pn pnc"><strong>{lang}</strong></button>
 					</div>
-	Explain:		模拟 <input type="file" />，注意不要让 button 太宽
+	Explain:		模擬 <input type="file" />，注意不要讓 button 太寬
 	Last Modify:	Pony
 */
 .filebtn { position: relative; margin: 0 auto; width: 60px; overflow: hidden; }
 	.filebtn .pf { position: absolute; right: 0; height: 23px; opacity: 0; }
 
-/* 上传弹出层 */
+/* 上傳彈出層 */
 .upfile { width: 220px; }
 	.uploadform { padding: 0 10px; border: 1px dashed {COMMONBORDER}; background: {COMMONBG}; }
 
 /*
 	Name:			mod_flashupload
 	Level:			Global
-	Explain:		Flash 上传时的处理界面，结构参见 /static/js/fileprogress.js
+	Explain:		Flash 上傳時的處理介面，結構參見 /static/js/fileprogress.js
 	Last Modify:	Pony 2012022813
 */
 .progressWrapper { overflow: hidden; width: 100%; }
@@ -1549,12 +1549,12 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 	a.progressCancel:hover { background: #E54557; }
 .swfupload { vertical-align: top; }
 
-/* ------------------------------------------------------------------------ 拖拽及页面 DIY */
+/* ------------------------------------------------------------------------ 拖曳及頁面 DIY */
 .frame, .frame-tab { margin-bottom: 10px; border: 1px solid {WRAPBORDERCOLOR}; background: {WRAPBG}; }
 	.title { padding: 0 10px; height: 32px; font-size: 14px; font-weight: 700; line-height: 32px; overflow: hidden; }
 		.frame-title, .frametitle, .tab-title { background: {COMMONBG} url({IMGDIR}/title.png) repeat-x 0 100%; }
 
-	/* 新的框架结构 */
+	/* 新的框架結構 */
 	.frame-1-1-l, .frame-1-1-1-l, .frame-1-1-1-c, .frame-2-1-l, .frame-1-2-l, .frame-3-1-l, .frame-1-3-l { float: left; }
 	.frame-1-1-r, .frame-1-1-1-r, .frame-2-1-r, .frame-1-2-r, .frame-3-1-r, .frame-1-3-r { float: right; }
 	.frame-1-1-l, .frame-1-1-r { width: 49.9% }
@@ -1564,7 +1564,7 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 	.frame-3-1-r, .frame-1-3-l { width: 24.9%; }
 	/* End */
 
-	/* X1 之前的框架结构 */
+	/* X1 之前的框架結構 */
 	.frame .mn { margin-bottom: 0; }
 	.frame .sd { min-height: 0; }
 
@@ -1605,16 +1605,16 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 	.frame-1-2 .mn .block, .col-r .block, .frame-2-1 .sd .block, .frame-1-1-1 .col-c .block, .frame-1-3 .mn .block, .frame-3-1 .sd .block { margin-left: 10px; }
 	body#space .block { margin: 0 5px 10px; }
 .temp {margin:1px;}
-/* 重定义 frame */
+/* 重定義 frame */
 	#ct .frame { margin: 0; border: none; }
 	.bx { border: none; }
 		.bx .frame-1-1-1 { background: transparent url({IMGDIR}/vline2.png) repeat-y 320px 0; }
 		.bx .frame-2-1 { background: transparent url({IMGDIR}/vline.png) repeat-y 645px 0; }
 
-/* 拖动生成的页面元素 by lushnis */
+/* 拖曳產生的頁面元素 by lushnis */
 .drag .block .title { margin-bottom: 0; padding-left: 0; font-size: 14px; font-weight: 700; }
 
-/* 重定义 block */
+/* 重定義 block */
 #ct .sd .block { margin: 0; }
 
 .block .xl1 ul li:before { display: inline-block; content: ""; width: 6px; height: 6px; background: #BBB; border-radius: 3px; margin: 0 4px 2px 0; }
@@ -1693,7 +1693,7 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 	.fcs dt { font-size: 18px; font-weight: 100; }
 	.fcs dd, .fcs dd a { color: {MIDTEXT}; }
 
-/* 幻灯片 */
+/* 幻燈片 */
 .slideblock { position: relative; }
 	.slideshow { clear: both; }
 		.slideshow li { position: relative; overflow: hidden; }
@@ -1702,28 +1702,28 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 			.slidebar li { float: left; margin-right: 1px; width: 20px; height: 20px; line-height: 20px; text-align: center; font-size: 10px; cursor: pointer; }
 				.slidebar li.on { background: rgba(255, 255, 255, 0.5); color: #000; font-weight: 700; }
 
-/* 热门标签云样式 */
+/* 熱門標籤雲樣式 */
 .tag-cloud-container {display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0;}
-.tag-cloud-item {display: inline-flex; /* 修改为flex布局 */ align-items: center; /* 垂直居中 */ justify-content: center; /* 水平居中 */ padding: 6px 14px; border-radius: 20px; text-decoration: none; transition: all 0.3s ease; transform-origin: center; font-weight: 500; line-height: 1; /* 确保行高一致 */ text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.tag-cloud-item {display: inline-flex; /* 修改為 flex 版面配置 */ align-items: center; /* 垂直置中 */ justify-content: center; /* 水平置中 */ padding: 6px 14px; border-radius: 20px; text-decoration: none; transition: all 0.3s ease; transform-origin: center; font-weight: 500; line-height: 1; /* 確保行高一致 */ text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
 
-/* 标签大小分级 (根据热度) */
+/* 標籤大小分級 （根據熱度） */
 .tag-size-1 { font-size: 12px; padding: 4px 10px; }
 .tag-size-2 { font-size: 14px; padding: 5px 12px; }
 .tag-size-3 { font-size: 16px; padding: 6px 14px; }
 .tag-size-4 { font-size: 18px; padding: 7px 16px; }
 .tag-size-5 { font-size: 20px; padding: 8px 18px; }
 
-/* 标签颜色分级 (根据热度) */
+/* 標籤顏色分級 （根據熱度） */
 .tag-color-1 { background-color: #f5f7fa; color: #606266; }
 .tag-color-2 { background-color: #e4f1ff; color: #409eff; }
 .tag-color-3 { background-color: #f0f9eb; color: #67c23a; }
 .tag-color-4 { background-color: #fff7e6; color: #e6a23c; }
 .tag-color-5 { background-color: #fef0f0; color: #f56c6c; }
 
-/* 标签悬停效果 */
+/* 標籤懸停效果 */
 .tag-cloud-item:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08); text-decoration: none;z-index: 10;}
 
-/* 动画效果 */
+/* 動畫效果 */
 @keyframes tagAppear {
     from {
         opacity: 0;
@@ -1737,12 +1737,12 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 
 .tag-cloud-item { animation: tagAppear 0.5s ease forwards; animation-delay: calc(var(--animation-order) * 0.05s); opacity: 0;}
 
-/* 清除DIY产生的多余样式使用的公共样式 */
+/* 清除 DIY 產生的多餘樣式使用的公共樣式 */
 .cl_frame_bm { margin: 0 !important; border: 0 !important;}
 .cl_block_bm { margin: 0 !important; border: 0 !important;}
 .cl_block_bm .dxb_bc { margin: 0 !important;}
 
-/* 侧边调用 */
+/* 側邊呼叫 */
 	/* 投票 */
 	.b_poll dt { padding-left: 20px; background: url({IMGDIR}/pollsmall.gif) no-repeat 0 9px; }
 	.b_poll dd li { padding: 0 0 4px 20px; }
@@ -1761,7 +1761,7 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 /*
 	Name:			mod_tip
 	Level:			Global
-	Explain:		弹出的气泡信息，1、2、3、4 分别指气泡尖角从左上到左小顺时针方向的位置
+	Explain:		彈出的氣泡資訊，1、2、3、4 分別指氣泡尖角從左上到左小順時針方向的位置
 	Last Modify:	lushnis
 */
 .tip { position: absolute; padding: 10px; width: 260px; border: 1px solid #B1B1B1; background: #FEFEE9; }
@@ -1777,10 +1777,10 @@ a.progressCancel { display: block; float: right; width: 14px; height: 14px; line
 		.tip_3 .tip_horn, .tip_4 .tip_horn, .tip_js .tip_horn { background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6'%3e%3cpath fill='%23fefee9' stroke='%23b1b1b1' d='M0 0l5.5 5.3L11 0'/%3e%3c/svg%3e"); }
 	.aimg_tip { margin-top: 0; }
 
-/* 推荐商品 by dfox */
+/* 推薦商品 by dfox */
 em.hot { position: absolute; left: -2px; top: -2px; text-indent: -9999px; overflow: hidden; background: url({IMGDIR}/hot.png) no-repeat 0 0; }
 
-/* 板块、圈子、空间主区域/侧边搜索 by dfox */
+/* 板塊、群組、空間主區域/側邊搜索 by dfox */
 .gsh { text-align: center; }
 	.gsh h1 { margin: 1em 0 0.5em -60px; font-size: 16px; font-weight: 100; }
 	.gsh .px { width: 272px; }
@@ -1807,7 +1807,7 @@ em.hot { position: absolute; left: -2px; top: -2px; text-indent: -9999px; overfl
 /*
 	Name:			mod_BIUC
 	Level:			Global
-	Explain:		模块中编辑单条数据BIU、颜色选择器其中 colorwd 要配合 pn 使用（不要合并 colorwd 的 background，因为其他配色会受影响）
+	Explain:		模組中編輯單條資料 BIU、顏色選擇器其中 colorwd 要配合 pn 使用（不要合併 colorwd 的 background，因為其他配色會受影響）
 	Last Modify:	Pony
 */
 .ss em { display: block; float: left; margin-right: 2px; padding-left: 7px; width: 16px; line-height: 23px; background: #EEE; cursor: pointer; }
@@ -1820,7 +1820,7 @@ em.hot { position: absolute; left: -2px; top: -2px; text-indent: -9999px; overfl
 .colorpx { margin: 0 -3px 0 3px; border-right: none; }
 
 /*
-DIY图片幻灯片未加载时隐藏,模块标识隐藏
+DIY 圖片幻燈片未載入時隱藏，模組標識隱藏
 */
 .slidebox, .block-name {display: none; }
 
@@ -1842,7 +1842,7 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
 .plugin { width: 270px; }
 	.plugin .bm_h { border-color: {COMMONBORDER}; color: {TABLETEXT}; background: {COMMONBG}; }
 
-/* 瀑布流布局 by Alice 1303191756 */
+/* 瀑布流版面配置 by Alice 1303191756 */
 .waterfall { position: relative; margin-top: 15px; }
 	.waterfall li { margin: 0 10px 10px 0; padding: 0; text-align: left; border-width: 1px 0 0; border-top: 1px solid #EAEAEA; }
 	.waterfall .c, .waterfall h3 { padding: 10px; border: solid #EAEAEA; border-width: 0 1px; background-color: #F8F8F8; }
@@ -1853,13 +1853,13 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
 		.waterfall .auth img { display: inline-block; margin: 0 1px; }
 		.nophoto:before { display: block; content: "\f143"; font-family: dzicon; font-size: 28px; color: #999; text-align: center; }
 		
-/* 大分页按钮 by theo */
+/* 大分頁按鈕 by theo */
 .pgbtn { margin: 5px 0 10px; }
 	.pgbtn a { display: block; height: 40px; line-height: 40px; letter-spacing: 5px; text-align: center; border: 1px solid #DCDCDC; font-size: 14px; outline: none; border-radius: 5px; box-shadow: 0 1px 0 #F5F5F5; }
 		.pgbtn a:hover { border-color: #BABABA; text-decoration: none; }
 		.pgbtn a:active { background: #EEE; border-color: #D0D0D0; box-shadow: none; }
 
-/* 媒体样式 */
+/* 媒體樣式 */
 .media { display: block; margin-bottom: 20px; }
 	.media_container { display: block; width: 100%; height: 100%; min-height: 20px; background: url("{IMGDIR}/img_loader.gif") no-repeat center; }
 		.media_container a { text-decoration: none !important; }
@@ -1869,7 +1869,7 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
 
 .sppoll .webuploader-container{background-color:transparent}
 .sppoll .webuploader-pick{text-indent: -2000px;}
-/* font icon图标列表，供用户调用 */
+/* font icon 圖示清單，供會員呼叫 */
 .fico-emoji:before{content:"\f14c"}
 .fico-emojifill:before{content:"\f14b"}
 .fico-collection:before{content:"\f112"}
@@ -1956,8 +1956,8 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
 .fico-search:before{content:"\f101"}
 .fico-reward:before{content:"\f13c"}
 
-/** 记录全局样式 **/
-/* 记录表单样式 */
+/** 記錄全域樣式 **/
+/* 記錄表單樣式 */
 #moodfm {
     max-width: 100%;
     background: #fff;
@@ -1991,7 +1991,7 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
     justify-content: space-between;
 }
 
-/* 文本输入区域 */
+/* 文字輸入區域 */
 .moodfm_container #mood_statusinput {
     width: 100%;
     position: relative;
@@ -2016,7 +2016,7 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
     box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
 }
 
-/* 字符限制和签名选项 */
+/* 字元限制和簽名選項 */
 .moodfm_container .moodfm_f {
     display: flex;
     justify-content: space-between;
@@ -2048,7 +2048,7 @@ DIY图片幻灯片未加载时隐藏,模块标识隐藏
     margin-right: 5px;
 }
 
-/* 发布按钮 */
+/* 發布按鈕 */
 .moodfm_container .moodfm_btn {
     display: flex;
     justify-content: flex-end;

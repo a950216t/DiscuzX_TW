@@ -1,5 +1,5 @@
 <?PHP exit('Access Denied');?>
-<!--[name]帖子详情页[/name]-->
+<!--[name]文章詳情頁[/name]-->
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <root>
 	<item id="spacecss"><![CDATA[]]></item>
@@ -47,7 +47,7 @@
 				<item id="bid"><![CDATA[275]]></item>
 				<item id="blockclass"><![CDATA[forum_thread]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·热门文章]]></item>
+				<item id="name"><![CDATA[拾光·熱門文章]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -70,10 +70,10 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-hot">
-<div class="sg-diy-card__title"><h2>热门文章</h2></div>
+<div class="sg-diy-card__title"><h2>熱門文章</h2></div>
 <ol class="sg-diy-hot-list">
 [loop]
-<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 阅读</em></li>
+<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 閱讀</em></li>
 [/loop]
 </ol>
 </section>]]></item>
@@ -89,7 +89,7 @@
 						</item>
 						<item id="loopplus">
 						</item>
-						<item id="loop"><![CDATA[<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 阅读</em></li>]]></item>
+						<item id="loop"><![CDATA[<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 閱讀</em></li>]]></item>
 					</item>
 					<item id="hash"><![CDATA[2a30dded]]></item>
 				</item>
@@ -132,7 +132,7 @@
 				<item id="bid"><![CDATA[279]]></item>
 				<item id="blockclass"><![CDATA[forum_thread]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·默认版块推荐]]></item>
+				<item id="name"><![CDATA[拾光·預設版區推薦]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -154,7 +154,7 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-related">
-<div class="sg-diy-card__title"><h2>同版块推荐</h2></div>
+<div class="sg-diy-card__title"><h2>同版區推薦</h2></div>
 <ul class="sg-diy-thread-list">
 [loop]
 <li><a href="{url}" title="{title}"{target}>{title}</a><em>{dateline}</em></li>

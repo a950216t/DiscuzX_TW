@@ -174,7 +174,7 @@
 						resetVideoInput();
 						return;
 					}
-					// 视频限一个：重复选择时替换旧预览；与图片缩略图同尺寸，始终排在图片列表最前面
+					// 影片限一個：重複選擇時替換舊預覽；與圖片縮圖同尺寸，始終排在圖片清單最前面
 					const oldPreview = document.getElementById('video_preview_item');
 					if (oldPreview) {
 						oldPreview.remove();
@@ -194,7 +194,7 @@
 					vthumb.style.width = '100%';
 					vthumb.style.height = '100%';
 					vthumb.style.objectFit = 'cover';
-					// 截取视频首帧作为封面，提交时随表单传给服务端保存为「附件名.thumb.jpg」
+					// 截取影片首幀作為封面，送出時隨表單傳給伺服器端儲存為「附件名.thumb.jpg」
 					vthumb.addEventListener('loadedmetadata', function() {
 						try {
 							vthumb.currentTime = Math.min(1, (vthumb.duration || 2) * 0.1);
@@ -247,7 +247,7 @@
 				if (files.length > 0 && multiPicList.style.display === 'none') {
 					multiPicList.style.display = '';
 				}
-				// 先整体校验本次选择的文件：数量是否超限、单张是否超尺寸，未通过的立即提示并告知已选数量
+				// 先整體校驗本次選擇的檔案：數量是否超限、單張是否超尺寸，未透過的立即提示並告知已選數量
 				const accepted = [];
 				let rejected = false;
 				for (let i = 0; i < files.length; i++) {
@@ -270,7 +270,7 @@
 					accepted.push(file);
 				}
 				if (rejected && typeof DataTransfer !== 'undefined') {
-					// 把未通过校验的文件从本次选择中剔除，避免随表单提交后由服务端拦截
+					// 把未透過校驗的檔案從本次選擇中剔除，避免隨表單送出後由伺服器端攔截
 					const dt = new DataTransfer();
 					for (let j = 0; j < accepted.length; j++) {
 						dt.items.add(accepted[j]);
@@ -328,7 +328,7 @@
 		if (posterInput) {
 			posterInput.value = '';
 		}
-		// 视频移除且没有图片时，隐藏整个预览区
+		// 影片移除且沒有圖片時，隱藏整個預覽區
 		if (MultiPicUploaded <= 0) {
 			const multiPicList = document.getElementById('MultiPicList');
 			if (multiPicList) {
@@ -384,7 +384,7 @@
 		}
 		if (MultiPicUploaded <= 0) {
 			MultiPicUploaded = 0;
-			// 图片删光且无视频预览时，隐藏整个预览区
+			// 圖片刪光且無影片預覽時，隱藏整個預覽區
 			if (!document.getElementById('video_preview_item')) {
 				document.getElementById('MultiPicList').style.display = 'none';
 			}

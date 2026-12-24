@@ -330,7 +330,7 @@
 						}
 
 						function livecontentfacemove() {
-							//note 从队列中取出数据
+							//note 從佇列中取出資料
 							var reply = '';
 							for(i in addreplylist) {
 								reply = replycontentlist[i] = addreplylist[i];

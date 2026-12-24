@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 /**
  * 微信
- * 工具类
+ * 工具類別
  */
 class wechat_tools {
 
@@ -23,10 +23,10 @@ class wechat_tools {
 	}
 
 	/**
-	 * 发起http请求
-	 * @param $url 请求的URL
-	 * @param $parameters 请求的参数
-	 * @param $method 请求的方法，只能是get或post
+	 * 發起 http 請求
+	 * @param $url 請求的 URL
+	 * @param $parameters 請求的參數
+	 * @param $method 請求的方法，只能是 get 或 post
 	 */
 	public function httpRequest($url, $parameters = [], $method = 'get', $postData = []) {
 		$method = strtolower($method);
@@ -38,15 +38,15 @@ class wechat_tools {
 	}
 
 	/**
-	 * 发起httpGET请求
-	 * @param $url 请求的URL
-	 * @param $parameters 请求的参数，以数组形式传递
+	 * 發起 httpGET 請求
+	 * @param $url 請求的 URL
+	 * @param $parameters 請求的參數，以陣列形式傳遞
 	 */
 	private function httpGetRequest($url, $parameters = NULL) {
 		if(empty($url)) {
 			return FALSE;
 		}
-		// 将请求参数追加在url后面
+		// 將請求參數追加在 url 後面
 		if(!empty($parameters) && is_array($parameters) && count($parameters)) {
 			$is_first = TRUE;
 			foreach($parameters as $key => $value) {
@@ -59,18 +59,18 @@ class wechat_tools {
 			}
 		}
 
-		//初始化CURL
+		//初始化 CURL
 		$ch = curl_init();
-		// 设置要请求的URL
+		// 設定要請求的 URL
 		curl_setopt($ch, CURLOPT_URL, $url);
-		// 设置不显示头部信息
+		// 設定不顯示頭部資訊
 		curl_setopt($ch, CURLOPT_HEADER, FALSE);
-		// 将curl_exec()获取的信息以文件流的形式返回，而不是直接输出。
+		// 將 curl_exec() 取得的資訊以檔案流的形式回傳，而不是直接輸出。
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
-		// 设置本地不检测SSL证书
+		// 設定本機不檢測 SSL 憑證
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, FALSE);
-		// 执行请求动作，并获取结果
+		// 執行請求動作，並取得結果
 		$result = curl_exec($ch);
 		if($error = curl_error($ch)) {
 			die($error);
@@ -80,15 +80,15 @@ class wechat_tools {
 	}
 
 	/**
-	 * 发起httpPOST请求
-	 * @param $url 请求的URL
-	 * @param $parameters 请求的参数，以数组形式传递
+	 * 發起 httpPOST 請求
+	 * @param $url 請求的 URL
+	 * @param $parameters 請求的參數，以陣列形式傳遞
 	 */
 	private function httpPostRequest($url, $parameters = [], $postData = []) {
 		if(empty($url)) {
 			return FALSE;
 		}
-		// 将请求参数追加在url后面
+		// 將請求參數追加在 url 後面
 		if(!empty($parameters) && is_array($parameters) && count($parameters)) {
 			$is_first = TRUE;
 			foreach($parameters as $key => $value) {
@@ -101,24 +101,24 @@ class wechat_tools {
 			}
 		}
 
-		// 初始化CURL
+		// 初始化 CURL
 		$ch = curl_init();
-		// 设置要请求的URL
+		// 設定要請求的 URL
 		curl_setopt($ch, CURLOPT_URL, $url);
-		// 设置不显示头部信息
+		// 設定不顯示頭部資訊
 		curl_setopt($ch, CURLOPT_HEADER, FALSE);
-		// 设置不将请求结果直接输出在标准输出里，而是返回
+		// 設定不將請求結果直接輸出在標準輸出裡，而是回傳
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
-		// 设置本地不检测SSL证书
+		// 設定本機不檢測 SSL 憑證
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, FALSE);
-		//设置post方式提交
+		//設定 post 方式送出
 		curl_setopt($ch, CURLOPT_POST, TRUE);
-		// 设置请求参数
+		// 設定請求參數
 		if(!empty($postData)) {
 			curl_setopt($ch, CURLOPT_POSTFIELDS, $this->json_encode_ex($postData));
 		}
-		// 执行请求动作，并获取结果
+		// 執行請求動作，並取得結果
 		$result = curl_exec($ch);
 		if($error = curl_error($ch)) {
 			die($error);
@@ -128,7 +128,7 @@ class wechat_tools {
 	}
 
 	/**
-	 * 使用POST请求上传文件
+	 * 使用 POST 請求上傳檔案
 	 */
 	public function uploadFileByPost($url, $data) {
 		$ch = curl_init();
@@ -147,11 +147,11 @@ class wechat_tools {
 	}
 
 	/**
-	 * 用CURL发起一个HTTP请求
-	 * @param $url 访问的URL
-	 * @param $post post数据(不填则为GET)
-	 * @param $cookie 提交的$cookies
-	 * @param $returnCookie 是否返回$cookies
+	 * 用 CURL 發起一個 HTTP 請求
+	 * @param $url 瀏覽的 URL
+	 * @param $post post 資料（不填則為 GET）
+	 * @param $cookie 送出的$cookies
+	 * @param $returnCookie 是否回傳$cookies
 	 */
 	public function curlRequest($url, $post = '', $cookie = '', $returnCookie = 0) {
 		$curl = curl_init();
@@ -187,10 +187,10 @@ class wechat_tools {
 	}
 
 	/**
-	 * 保存从网络上获取到的AccessToken
+	 * 儲存從網路上取得到的 AccessToken
 	 * @param $appid appid
-	 * @param $appsecret 管理组的凭证密钥
-	 * @param $token 从网络上获取到的AccessToken
+	 * @param $appsecret 管理組的憑證金鑰
+	 * @param $token 從網路上取得到的 AccessToken
 	 */
 	public function saveAccessToken($appid, $appsecret, $token) {
 		if(empty($appid) || empty($appsecret) || empty($token)) {
@@ -210,10 +210,10 @@ class wechat_tools {
 	}
 
 	/**
-	 * 保存从网络上获取到的AccessToken
+	 * 儲存從網路上取得到的 AccessToken
 	 * @param $appid appid
-	 * @param $appsecret 管理组的凭证密钥
-	 * @return 当前appID和管理组的凭证密钥对应的AccessToken，没有则返回false
+	 * @param $appsecret 管理組的憑證金鑰
+	 * @return 目前 appID 和管理組的憑證金鑰對應的 AccessToken，沒有則回傳 false
 	 */
 	public function getAccessToken($appid, $appsecret) {
 		if(empty($appid) || empty($appsecret)) {
@@ -229,10 +229,10 @@ class wechat_tools {
 		$key = $appid.$appsecret;
 		if(isset($result[$key])) {
 			if(time() - 7200 > $result[$key][1]) {
-				// token已超时
+				// token 已逾時
 				return FALSE;
 			} else {
-				// token未超时
+				// token 未逾時
 				return $result[$key][0];
 			}
 		} else {
@@ -241,9 +241,9 @@ class wechat_tools {
 	}
 
 	/**
-	 * 对内容进行json编码，并且保持汉字不会被编码
-	 * @param $value 被编码的对象
-	 * @return 编码结果字符串
+	 * 對內容進行 json 編碼，並且保持漢字不會被編碼
+	 * @param $value 被編碼的物件
+	 * @return 編碼結果字串
 	 */
 	public function json_encode_ex($value) {
 		return json_encode($value, JSON_UNESCAPED_UNICODE);

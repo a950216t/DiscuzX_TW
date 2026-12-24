@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 /**
  * 微信
- * 成员管理
+ * 成員管理
  */
 class wechat_user {
 	private $token = [];
@@ -24,14 +24,14 @@ class wechat_user {
 	}
 
 	/**
-	 * 设置token
+	 * 設定 token
 	 */
 	public function setToken($token = NULL) {
 		$this->token = $token;
 	}
 
 	/**
-	 * 获取token
+	 * 取得 token
 	 */
 	public function getToken() {
 		return $this->token;
@@ -49,7 +49,7 @@ class wechat_user {
 
 
 	/**
-	 * 获取访问用户身份
+	 * 取得瀏覽會員身份
 	 * @return array|mixed
 	 */
 	public function getAuthUser() {

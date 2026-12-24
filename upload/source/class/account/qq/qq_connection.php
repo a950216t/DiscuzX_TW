@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 /**
  * qq
- * 创建连接
+ * 建立連接
  */
 class qq_connection {
 
@@ -23,7 +23,7 @@ class qq_connection {
 	}
 
 	/**
-	 * 获取AccessToken
+	 * 取得 AccessToken
 	 * @param $clientid clientid
 	 * @param $clientsecret clientsecret
 	 */
@@ -41,9 +41,9 @@ class qq_connection {
 	}
 
 	/**
-	 * 获取存储在本地的AccessToken
-	 * @param $clientid 企业ID
-	 * @param $clientsecret 管理组的凭证密钥
+	 * 取得存儲在本機的 AccessToken
+	 * @param $clientid 企業 ID
+	 * @param $clientsecret 管理組的憑證金鑰
 	 */
 	private function getLocalAccessToken($clientid = FALSE, $clientsecret = FALSE, $code = FALSE, $callbackUrl = FALSE) {
 		if(empty($clientid) || empty($clientsecret) || empty($code) || empty($callbackUrl)) {
@@ -54,9 +54,9 @@ class qq_connection {
 	}
 
 	/**
-	 * 从服务器上获取AccessToken
+	 * 從伺服器上取得 AccessToken
 	 * @param $clientid clientid
-	 * @param $clientsecret 管理组的凭证密钥
+	 * @param $clientsecret 管理組的憑證金鑰
 	 */
 	private function getRemoteAccessToken($clientid = FALSE, $clientsecret = FALSE, $code = FALSE, $callbackUrl = FALSE) {
 		global $_G;

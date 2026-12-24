@@ -1,18 +1,18 @@
 /**
- * Image Tool for the Editor.js —— 明文纯 JS 版（System 内置区块）
+ * Image Tool for the Editor.js —— 明文純 JS 版（System 內建區塊）
  * ============================================================================
- * 文件：static/js/editorjs/tools/image/image.js
- * 上传：直接使用原生 XHR 整文件上传，不使用 window.editorSendUpload 分片。
+ * 檔案：static/js/editorjs/tools/image/image.js
+ * 上傳：直接使用原生 XHR 整檔案上傳，不使用 window.editorSendUpload 分片。
  *
- * 数据结构（与 editorblock_image.php 的 getParameter/getConfig 保持一致）：
+ * 資料結構（與 editorblock_image.php 的 getParameter/getConfig 保持一致）：
  *   { caption, withBorder, withBackground, stretched,
  *     file: { aid, remote, directory, url, thumb } }
  *
- * 与「图集（images）」的关系：
- *   本区块是 System 内置区块，没有 getStaticResource()，前台脚本不是由
- *   viewthread_postbottom 挂钩注入，而是[在 getParser() 里用 [jsfile xxx.js]
- *   就地输出]。评分后放大不了的问题，跟图集一致，同样由 imageview.js 用
- *   事件委托接管点击解决。
+ * 與「圖集（images）」的關係：
+ *   本區塊是 System 內建區塊，沒有 getStaticResource()，前台腳本不是由
+ *   viewthread_postbottom 掛鉤注入，而是[在 getParser() 裡用 [jsfile xxx.js]
+ *   就地輸出]。評分後放大不了的問題，跟圖集一致，同樣由 imageview.js 用
+ *   事件委托接管點選解決。
  * ============================================================================
  */
 (function (root, factory) {
@@ -29,7 +29,7 @@
 	var VERSION = '1.0.0';
 
 	/* ------------------------------------------------------------------ *
-	 * 图标（来源 @codexteam/icons，MIT）
+	 * 圖示（來源 @codexteam/icons，MIT）
 	 * ------------------------------------------------------------------ */
 	var IconAddBackground = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19V19C9.13623 19 8.20435 19 7.46927 18.6955C6.48915 18.2895 5.71046 17.5108 5.30448 16.5307C5 15.7956 5 14.8638 5 13V12C5 9.19108 5 7.78661 5.67412 6.77772C5.96596 6.34096 6.34096 5.96596 6.77772 5.67412C7.78661 5 9.19108 5 12 5H13.5C14.8956 5 15.5933 5 16.1611 5.17224C17.4395 5.56004 18.44 6.56046 18.8278 7.83886C19 8.40666 19 9.10444 19 10.5V10.5"/><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M16 13V16M16 19V16M19 16M13"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.5 17.5L17.5 6.5"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.9919 10.5H19.0015"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.9919 19H11.0015"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13L13 5"/></svg>';
 	var IconAddBorder = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.9919 9.5H19.0015"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.5 5H14.5096"/><path stroke="currentColor" stroke-width="2" d="M14.625 5H15C17.2091 5 19 6.79086 19 9V9.375"/><path stroke="currentColor" stroke-width="2" d="M9.375 5L9 5C6.79086 5 5 6.79086 5 9V9.375"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.3725 5H9.38207"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 9.5H5.00957"/><path stroke="currentColor" stroke-width="2" d="M9.375 19H9C6.79086 19 5 17.2091 5 15V14.625"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.3725 19H9.38207"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 14.55H5.00957"/><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M16 13V16M16 19V16M19 16H16M16 13H13"/></svg>';
@@ -38,7 +38,7 @@
 	var IconText = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8 9V7.2C8 7.08954 8.08954 7 8.2 7L12 7M16 9V7.2C16 7.08954 15.9105 7 15.8 7L12 7M12 7L12 17M12 17H10M12 17H14"/></svg>';
 
 	/* ------------------------------------------------------------------ *
-	 * 样式（与编译版一致，只注入一次，id 标记防重复）
+	 * 樣式（與編譯版一致，只注入一次，id 標記防重複）
 	 * ------------------------------------------------------------------ */
 	var STYLE_ID = 'image-tool-inline-style';
 	var TOOL_CSS = [
@@ -85,10 +85,10 @@
 	 * ------------------------------------------------------------------ */
 
 	/**
-	 * 创建元素。className 允许 'a b'（含空格）或数组。
+	 * 建立元素。className 允許 'a b'（含空格）或陣列。
 	 * @param {string} tagName
 	 * @param {string|string[]|null} className
-	 * @param {Object} [properties] 直接挂到元素上的属性/字段
+	 * @param {Object} [properties] 直接掛到元素上的屬性/欄位
 	 */
 	function make(tagName, className, properties) {
 		var el = document.createElement(tagName);
@@ -120,7 +120,7 @@
 		return value !== undefined && typeof value.then === 'function';
 	}
 
-	/** 解析响应头 */
+	/** 解析響應頭 */
 	function parseHeaders(rawHeaders) {
 		var result = {};
 		if (!rawHeaders) {
@@ -138,7 +138,7 @@
 	}
 
 	/* ------------------------------------------------------------------ *
-	 * 请求层：直接 XHR 整文件上传（不用分片）
+	 * 請求層：直接 XHR 整檔案上傳（不用分片）
 	 * ------------------------------------------------------------------ */
 
 	function createProgressReporter(progress) {
@@ -154,7 +154,7 @@
 	}
 
 	/**
-	 * 原生 XHR POST。整文件上传：FormData 直接发出，不做分片。
+	 * 原生 XHR POST。整檔案上傳：FormData 直接發出，不做分片。
 	 * @param {Object} options { url, data, headers, progress, beforeSend }
 	 * @returns {Promise<{body:*, code:number, headers:Object}>}
 	 */
@@ -210,13 +210,13 @@
 				beforeSend();
 			} catch (e) {}
 
-			/* 整文件直发，不使用 window.editorSendUpload 分片 */
+			/* 整檔案直發，不使用 window.editorSendUpload 分片 */
 			xhr.send(data);
 		});
 	}
 
 	/* ------------------------------------------------------------------ *
-	 * Ui 状态
+	 * Ui 狀態
 	 * ------------------------------------------------------------------ */
 	var UiState = { Empty: 'empty', Uploading: 'uploading', Filled: 'filled' };
 
@@ -263,7 +263,7 @@
 		this.toggleStatus(UiState.Empty);
 	};
 
-	/** 填充图片（上传成功后）。mp4 用 video 自动播放看作动图。 */
+	/** 填充圖片（上傳成功後）。mp4 用 video 自動播放看作動圖。 */
 	Ui.prototype.fillImage = function (url, remote, directory) {
 		var isVideo = /\.mp4$/.test(url);
 		var attributes = {
@@ -335,7 +335,7 @@
 	};
 
 	/* ------------------------------------------------------------------ *
-	 * 上传层
+	 * 上傳層
 	 * ------------------------------------------------------------------ */
 
 	function Uploader(params) {
@@ -344,7 +344,7 @@
 		this.onError = params.onError;
 	}
 
-	/** 弹出文件选择框 */
+	/** 彈出檔案選擇框 */
 	Uploader.prototype.selectFiles = function (accept) {
 		return new Promise(function (resolve) {
 			var input = document.createElement('input');
@@ -363,7 +363,7 @@
 		});
 	};
 
-	/** 追加 additionalRequestData（uid / hash 等）到表单 */
+	/** 追加 additionalRequestData（uid / hash 等）到表單 */
 	Uploader.prototype.appendExtraData = function (formData) {
 		var extra = this.config.additionalRequestData;
 		if (!extra || !Object.keys(extra).length) {
@@ -374,7 +374,7 @@
 		});
 	};
 
-	/** 本地 preview */
+	/** 本機 preview */
 	function preparePreview(file, onPreview) {
 		var reader = new FileReader();
 		reader.readAsDataURL(file);
@@ -383,7 +383,7 @@
 		};
 	}
 
-	/** 点按钮选择图片后上传 */
+	/** 點按鈕選擇圖片後上傳 */
 	Uploader.prototype.uploadSelectedFile = function (options) {
 		var self = this;
 		var onPreview = options.onPreview;
@@ -426,7 +426,7 @@
 		});
 	};
 
-	/** 拖拽 / 粘贴得到的 Blob 直接上传 */
+	/** 拖曳 / 貼上得到的 Blob 直接上傳 */
 	Uploader.prototype.uploadByFile = function (file, options) {
 		var self = this;
 		var onPreview = options.onPreview;
@@ -461,7 +461,7 @@
 		});
 	};
 
-	/** 粘贴图片地址上传 */
+	/** 貼上圖片位址上傳 */
 	Uploader.prototype.uploadByUrl = function (url) {
 		var self = this;
 		var upload;
@@ -492,7 +492,7 @@
 	};
 
 	/* ------------------------------------------------------------------ *
-	 * 工具主体
+	 * 工具主體
 	 * ------------------------------------------------------------------ */
 
 	function ImageTool(params) {
@@ -562,7 +562,7 @@
 		title: 'Image'
 	};
 
-	/** 内置 tune：带边框 / 拉伸 / 带背景色 */
+	/** 內建 tune：帶邊框 / 拉伸 / 帶背景色 */
 	ImageTool.tunes = [
 		{ name: 'withBorder', icon: IconAddBorder, title: 'With border', toggle: true },
 		{ name: 'stretched', icon: IconStretch, title: 'Stretch image', toggle: true },
@@ -608,7 +608,7 @@
 		return this.ui.render();
 	};
 
-	/** 没 url 视为无效块（未上传成功） */
+	/** 沒 url 視為無效塊（未上傳成功） */
 	ImageTool.prototype.validate = function (savedData) {
 		return !!savedData.file && !!savedData.file.url;
 	};
@@ -618,7 +618,7 @@
 		return this.data;
 	};
 
-	/** 区块设置菜单（tunes） */
+	/** 區塊設定選單（tunes） */
 	ImageTool.prototype.renderSettings = function () {
 		var tunes = ImageTool.tunes.concat(this.config.actions || []);
 		var featureTuneMap = {
@@ -675,7 +675,7 @@
 		});
 	};
 
-	/** 从工具栏点「图片」时直接弹出文件选择 */
+	/** 從工具欄點「圖片」時直接彈出檔案選擇 */
 	ImageTool.prototype.appendCallback = function () {
 		this.ui.nodes.fileButton.click();
 	};
@@ -741,7 +741,7 @@
 		}
 	});
 
-	/** 上传成功回调：拿到服务端返回的 file 对象 */
+	/** 上傳成功回呼：拿到伺服器端回傳的 file 物件 */
 	ImageTool.prototype.onUpload = function (response) {
 		if (response && response.success && response.file) {
 			this.image = response.file;
@@ -750,7 +750,7 @@
 		}
 	};
 
-	/** 上传失败：按 statusid 给提示 */
+	/** 上傳失敗：按 statusid 給提示 */
 	ImageTool.prototype.uploadingFailed = function (errorText, response) {
 		console.log('Image Tool: uploading failed because of', errorText);
 		var statusid = response ? response.statusid : undefined;

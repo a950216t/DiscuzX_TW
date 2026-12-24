@@ -34,7 +34,7 @@ $uchidden = getgpc('uchidden');
 if(in_array($method, ['app_reg', 'ext_info'])) {
 	$isHTTPS = is_https();
 	$PHP_SELF = $_SERVER['PHP_SELF'] ? $_SERVER['PHP_SELF'] : $_SERVER['SCRIPT_NAME'];
-	// $bbserver使用的端口，不能来自于SERVER_PORT，因为dz的服务器端口不一定是用户访问的端口(比如在负载均衡后面)
+	// $bbserver使用的連接埠，不能來自於 SERVER_PORT，因為 dz 的伺服器連接埠不一定是會員瀏覽的連接埠（比如在負載平衡後面）
 	$bbserver = 'http'.($isHTTPS ? 's' : '').'://'.$_SERVER['HTTP_HOST'];
 	$default_ucapi = $bbserver.'/ucenter';
 	$default_appurl = $bbserver.substr($PHP_SELF, 0, strrpos($PHP_SELF, '/') - 8);
@@ -450,7 +450,7 @@ if($method == 'show_license') {
 
 	$db->query("REPLACE INTO {$tablepre}common_member (uid, loginname, username, password, adminid, groupid, email, regdate, timeoffset) VALUES ('$uid', '$username', '$username', '$password', '1', '1', '$email', '".time()."', '9999');");
 
-	// UID 是变量, 不做适配会导致积分操作等异常
+	// UID 是變數，不做適配會導致積分操作等異常
 	if($uid) {
 		$db->query("REPLACE INTO {$tablepre}common_member_count SET uid='$uid';");
 		$db->query("REPLACE INTO {$tablepre}common_member_status SET uid='$uid';");

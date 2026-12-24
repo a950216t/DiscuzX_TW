@@ -402,7 +402,7 @@
 	<!--{/if}-->
 
 	function showFloatImage(element, imgSrc) {
-		// ¼ì²éÊÇ·ñÒÑ´æÔÚ¸¡¶¯Í¼Æ¬ÈİÆ÷£¬Èç¹û²»´æÔÚÔò´´½¨
+		// æª¢æŸ¥æ˜¯å¦å·²å­˜åœ¨æµ®å‹•åœ–ç‰‡å®¹å™¨ï¼Œå¦‚æœä¸å­˜åœ¨å‰‡å»ºç«‹
 		var floatImg = document.getElementById('floatImagePreview');
 		if (!floatImg) {
 			floatImg = document.createElement('div');
@@ -414,54 +414,54 @@
 			floatImg.style.border = '1px solid #ddd';
 			floatImg.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
 			floatImg.style.zIndex = '9999';
-			floatImg.style.maxWidth = '400px';  // ÈİÆ÷×î´ó¿í¶È
-			floatImg.style.minWidth = '100px';  // ÈİÆ÷×îĞ¡¿í¶È
-			floatImg.style.maxHeight = '300px'; // ÈİÆ÷×î´ó¸ß¶È
-			floatImg.style.minHeight = '80px';  // ÈİÆ÷×îĞ¡¸ß¶È
-			floatImg.style.overflow = 'hidden'; // ·ÀÖ¹ÄÚÈİÒç³ö
+			floatImg.style.maxWidth = '400px';  // å®¹å™¨æœ€å¤§å¯¬åº¦
+			floatImg.style.minWidth = '100px';  // å®¹å™¨æœ€å°å¯¬åº¦
+			floatImg.style.maxHeight = '300px'; // å®¹å™¨æœ€å¤§é«˜åº¦
+			floatImg.style.minHeight = '80px';  // å®¹å™¨æœ€å°é«˜åº¦
+			floatImg.style.overflow = 'hidden'; // é˜²æ­¢å…§å®¹æº¢ä½
 			document.body.appendChild(floatImg);
 		}
 
-		// ´´½¨Í¼Æ¬ÔªËØ²¢ÉèÖÃÊôĞÔ
+		// å»ºç«‹åœ–ç‰‡å…ƒç´ ä¸¦è¨­å®šå±¬æ€§
 		var img = new Image();
 		img.onload = function() {
-			// ¼ÆËãÍ¼Æ¬Ó¦¸ÃÏÔÊ¾µÄ³ß´ç£¬±£³ÖÔ­Ê¼±ÈÀı
-			var maxWidth = 380;  // Í¼Æ¬×î´ó¿í¶È£¨¼õÈ¥ÈİÆ÷ÄÚ±ß¾à£©
-			var maxHeight = 280; // Í¼Æ¬×î´ó¸ß¶È£¨¼õÈ¥ÈİÆ÷ÄÚ±ß¾à£©
-			var minWidth = 90;   // Í¼Æ¬×îĞ¡¿í¶È
-			var minHeight = 70;  // Í¼Æ¬×îĞ¡¸ß¶È
+			// è¨ˆç®—åœ–ç‰‡æ‡‰è©²é¡¯ç¤ºçš„å°ºå¯¸ï¼Œä¿æŒåŸå§‹æ¯”ä¾‹
+			var maxWidth = 380;  // åœ–ç‰‡æœ€å¤§å¯¬åº¦ï¼ˆæ¸›å»å®¹å™¨å…§é‚Šè·ï¼‰
+			var maxHeight = 280; // åœ–ç‰‡æœ€å¤§é«˜åº¦ï¼ˆæ¸›å»å®¹å™¨å…§é‚Šè·ï¼‰
+			var minWidth = 90;   // åœ–ç‰‡æœ€å°å¯¬åº¦
+			var minHeight = 70;  // åœ–ç‰‡æœ€å°é«˜åº¦
 
 			var width = img.width;
 			var height = img.height;
 
-			// µ÷ÕûÍ¼Æ¬³ß´çÒÔÊÊÓ¦×î´óÏŞÖÆ
+			// èª¿æ•´åœ–ç‰‡å°ºå¯¸ä»¥é©æ‡‰æœ€å¤§é™è£½
 			if (width > maxWidth || height > maxHeight) {
 				var ratio = Math.min(maxWidth / width, maxHeight / height);
 				width = width * ratio;
 				height = height * ratio;
 			}
 
-			// È·±£Í¼Æ¬²»Ğ¡ÓÚ×îĞ¡³ß´ç
+			// ç¢ºä¿åœ–ç‰‡ä¸å°æ–¼æœ€å°å°ºå¯¸
 			if (width < minWidth || height < minHeight) {
 				var ratio = Math.max(minWidth / width, minHeight / height);
 				width = Math.min(width * ratio, maxWidth);
 				height = Math.min(height * ratio, maxHeight);
 			}
 
-			// ÉèÖÃÍ¼Æ¬ÑùÊ½
+			// è¨­å®šåœ–ç‰‡æ¨£å¼
 			img.style.width = width + 'px';
 			img.style.height = height + 'px';
 			img.style.display = 'block';
-			img.style.margin = '0 auto'; // Ë®Æ½¾ÓÖĞ
+			img.style.margin = '0 auto'; // æ°´å¹³ç½®ä¸­
 
-			// Çå¿ÕÈİÆ÷²¢Ìí¼ÓÍ¼Æ¬
+			// æ¸…ç©ºå®¹å™¨ä¸¦æ–°å¢åœ–ç‰‡
 			floatImg.innerHTML = '';
 			floatImg.appendChild(img);
 		};
 
 		img.src = imgSrc;
 
-		// »ñÈ¡Êó±êÎ»ÖÃ²¢ÏÔÊ¾¸¡¶¯Í¼Æ¬
+		// å–å¾—æ»‘é¼ ä½ç½®ä¸¦é¡¯ç¤ºæµ®å‹•åœ–ç‰‡
 		var rect = element.getBoundingClientRect();
 		floatImg.style.left = (rect.left + window.pageXOffset) + 'px';
 		floatImg.style.top = (rect.bottom + window.pageYOffset + 5) + 'px';

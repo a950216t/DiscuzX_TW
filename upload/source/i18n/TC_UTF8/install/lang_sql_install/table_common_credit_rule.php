@@ -127,7 +127,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '8',
-    'rulename' => '訪問推廣',
+    'rulename' => '瀏覽推廣',
     'action' => 'promotion_visit',
     'cycletype' => '1',
     'cycletime' => '0',
@@ -178,7 +178,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '11',
-    'rulename' => '郵箱認證',
+    'rulename' => '信箱認證',
     'action' => 'realemail',
     'cycletype' => '0',
     'cycletime' => '0',
@@ -246,7 +246,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '16',
-    'rulename' => '訪問別人空間',
+    'rulename' => '瀏覽別人空間',
     'action' => 'visit',
     'cycletype' => '1',
     'cycletime' => '0',
@@ -331,7 +331,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '21',
-    'rulename' => '發表日誌',
+    'rulename' => '發表網誌',
     'action' => 'publishblog',
     'cycletype' => '1',
     'cycletime' => '0',
@@ -433,7 +433,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '29',
-    'rulename' => '修改域名',
+    'rulename' => '修改網域名稱',
     'action' => 'modifydomain',
     'cycletype' => '0',
     'cycletime' => '0',

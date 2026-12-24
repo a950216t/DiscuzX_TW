@@ -16,11 +16,11 @@ if(submitcheck('settingsubmit')) {
 
 	$settingnew = [];
 
-	// 兼容 GET / POST 两种表单提交方式（getgpc 会依次尝试）
+	// 相容 GET / POST 兩種表單送出方式（getgpc 會依次嘗試）
 	$raw = (array)getgpc('settingnew');
 	$wx = (array)($raw['wxshare'] ?? []);
 
-	// AppSecret 掩码处理：若提交内容包含掩码，说明未修改，保留原值
+	// AppSecret 掩碼處理：若送出內容包含掩碼，說明未修改，保留原值
 	if(!empty($wx['appsecret']) && str_contains($wx['appsecret'], $mask)) {
 		$wx['appsecret'] = $_G['setting']['wxshare']['appsecret'] ?? '';
 	}

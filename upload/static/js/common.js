@@ -2494,7 +2494,7 @@ if (typeof IN_ADMINCP == 'undefined') {
 
 document.addEventListener('DOMContentLoaded', loadAvatar);
 document.addEventListener('DOMContentLoaded', initZoom);
-// 主导航横向滚动增强：存在 #nv 时按需加载 common_extra.js 并初始化（静态资源为所有模板共用，第三方模板无需改动模板文件）
+// 主導航橫向捲動增強：存在 #nv 時按需載入 common_extra.js 並初始化（靜態資源為所有模板共用，第三方模板無需改動模板檔案）
 document.addEventListener('DOMContentLoaded', function() {
 	if ($('nv')) {
 		$F('_navscroll', []);

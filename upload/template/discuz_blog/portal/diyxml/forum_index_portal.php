@@ -1,5 +1,5 @@
 <?PHP exit('Access Denied');?>
-<!--[name]聚合首页[/name]-->
+<!--[name]聚合首頁[/name]-->
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <root>
 	<item id="spacecss"><![CDATA[#portal_block_320 { background-color:transparent !important;background-image:none !important;}]]></item>
@@ -73,7 +73,7 @@
 				<item id="bid"><![CDATA[320]]></item>
 				<item id="blockclass"><![CDATA[forum_thread]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·首页精选幻灯片]]></item>
+				<item id="name"><![CDATA[拾光·首頁精選幻燈片]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-feature-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -102,21 +102,21 @@
 						<item id="10"><![CDATA[views]]></item>
 					</item>
 					<item id="template">
-						<item id="raw"><![CDATA[<section class="sg-diy-feature-grid" aria-label="精选内容" data-sg-feature-slider>
+						<item id="raw"><![CDATA[<section class="sg-diy-feature-grid" aria-label="精選內容" data-sg-feature-slider>
 [loop]
 <article class="sg-diy-feature-card sg-diy-feature-item--{currentorder}" data-sg-feature-order="{currentorder}">
 <a class="sg-diy-feature-card__media" href="{url}" title="{title}"{target}><img src="{pic}" alt="{title}" /></a>
 <span class="sg-diy-feature-card__shade" aria-hidden="true"></span>
 <div class="sg-diy-feature-card__content">
-<span class="sg-diy-feature-tag sg-diy-feature-tag--lead">精选</span>
+<span class="sg-diy-feature-tag sg-diy-feature-tag--lead">精選</span>
 <a class="sg-diy-feature-tag sg-diy-feature-tag--green sg-diy-feature-tag--category" href="{typeurl}">{typename}</a>
 <h2><a href="{url}"{target}>{title}</a></h2>
 <div class="sg-diy-feature-summary">{summary}</div>
-<div class="sg-diy-feature-meta"><a class="sg-diy-feature-author" href="home.php?mod=space&amp;uid={authorid}"><img class="_avt" data-uid="{authorid}" data-size="small" alt="{author}" /><span>{author}</span></a><span class="sg-diy-feature-date">{dateline}</span><span>{views} 阅读</span></div>
+<div class="sg-diy-feature-meta"><a class="sg-diy-feature-author" href="home.php?mod=space&amp;uid={authorid}"><img class="_avt" data-uid="{authorid}" data-size="small" alt="{author}" /><span>{author}</span></a><span class="sg-diy-feature-date">{dateline}</span><span>{views} 閱讀</span></div>
 </div>
 </article>
 [/loop]
-<div class="sg-diy-feature-dots" aria-label="幻灯片切换"></div>
+<div class="sg-diy-feature-dots" aria-label="幻燈片切換"></div>
 </section>]]></item>
 						<item id="footer"><![CDATA[]]></item>
 						<item id="header"><![CDATA[]]></item>
@@ -134,11 +134,11 @@
 <a class="sg-diy-feature-card__media" href="{url}" title="{title}"{target}><img src="{pic}" alt="{title}" /></a>
 <span class="sg-diy-feature-card__shade" aria-hidden="true"></span>
 <div class="sg-diy-feature-card__content">
-<span class="sg-diy-feature-tag sg-diy-feature-tag--lead">精选</span>
+<span class="sg-diy-feature-tag sg-diy-feature-tag--lead">精選</span>
 <a class="sg-diy-feature-tag sg-diy-feature-tag--green sg-diy-feature-tag--category" href="{typeurl}">{typename}</a>
 <h2><a href="{url}"{target}>{title}</a></h2>
 <div class="sg-diy-feature-summary">{summary}</div>
-<div class="sg-diy-feature-meta"><a class="sg-diy-feature-author" href="home.php?mod=space&amp;uid={authorid}"><img class="_avt" data-uid="{authorid}" data-size="small" alt="{author}" /><span>{author}</span></a><span class="sg-diy-feature-date">{dateline}</span><span>{views} 阅读</span></div>
+<div class="sg-diy-feature-meta"><a class="sg-diy-feature-author" href="home.php?mod=space&amp;uid={authorid}"><img class="_avt" data-uid="{authorid}" data-size="small" alt="{author}" /><span>{author}</span></a><span class="sg-diy-feature-date">{dateline}</span><span>{views} 閱讀</span></div>
 </div>
 </article>]]></item>
 					</item>
@@ -183,7 +183,7 @@
 				<item id="bid"><![CDATA[321]]></item>
 				<item id="blockclass"><![CDATA[member_member]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·关于我]]></item>
+				<item id="name"><![CDATA[拾光·關於我]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -208,12 +208,12 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-about">
-<div class="sg-diy-card__title"><h2>关于我</h2></div>
+<div class="sg-diy-card__title"><h2>關於我</h2></div>
 [loop]
 <a class="sg-diy-about__avatar" href="{url}"{target}><img src="{avatar_middle}" alt="{title}" /></a>
 <h3><a href="{url}"{target}>{title}</a></h3>
-<p class="sg-diy-about__bio">在时光里写下生活与思考，收藏每一段值得记住的日常。</p>
-<div class="sg-diy-about__stats"><span><b>{threads}</b>主题</span><span><b>{posts}</b>帖子</span><span><b>{credits}</b>积分</span></div>
+<p class="sg-diy-about__bio">在時光裡寫下生活與思考，收藏每一段值得記住的日常。</p>
+<div class="sg-diy-about__stats"><span><b>{threads}</b>主題</span><span><b>{posts}</b>文章</span><span><b>{credits}</b>積分</span></div>
 [/loop]
 </section>]]></item>
 						<item id="footer"><![CDATA[]]></item>
@@ -230,8 +230,8 @@
 						</item>
 						<item id="loop"><![CDATA[<a class="sg-diy-about__avatar" href="{url}"{target}><img src="{avatar_middle}" alt="{title}" /></a>
 <h3><a href="{url}"{target}>{title}</a></h3>
-<p class="sg-diy-about__bio">在时光里写下生活与思考，收藏每一段值得记住的日常。</p>
-<div class="sg-diy-about__stats"><span><b>{threads}</b>主题</span><span><b>{posts}</b>帖子</span><span><b>{credits}</b>积分</span></div>]]></item>
+<p class="sg-diy-about__bio">在時光裡寫下生活與思考，收藏每一段值得記住的日常。</p>
+<div class="sg-diy-about__stats"><span><b>{threads}</b>主題</span><span><b>{posts}</b>文章</span><span><b>{credits}</b>積分</span></div>]]></item>
 					</item>
 					<item id="hash"><![CDATA[59fa82da]]></item>
 				</item>
@@ -259,7 +259,7 @@
 				<item id="bid"><![CDATA[322]]></item>
 				<item id="blockclass"><![CDATA[forum_thread]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·热门文章]]></item>
+				<item id="name"><![CDATA[拾光·熱門文章]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -282,10 +282,10 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-hot">
-<div class="sg-diy-card__title"><h2>热门文章</h2></div>
+<div class="sg-diy-card__title"><h2>熱門文章</h2></div>
 <ol class="sg-diy-hot-list">
 [loop]
-<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 阅读</em></li>
+<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 閱讀</em></li>
 [/loop]
 </ol>
 </section>]]></item>
@@ -301,7 +301,7 @@
 						</item>
 						<item id="loopplus">
 						</item>
-						<item id="loop"><![CDATA[<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 阅读</em></li>]]></item>
+						<item id="loop"><![CDATA[<li><span class="sg-diy-hot-list__rank">{currentorder}</span><a href="{url}" title="{title}"{target}>{title}</a><em>{views} 閱讀</em></li>]]></item>
 					</item>
 					<item id="hash"><![CDATA[5b337e6a]]></item>
 				</item>
@@ -344,7 +344,7 @@
 				<item id="bid"><![CDATA[323]]></item>
 				<item id="blockclass"><![CDATA[forum_forum]]></item>
 				<item id="blocktype"><![CDATA[0]]></item>
-				<item id="name"><![CDATA[拾光·文章分类]]></item>
+				<item id="name"><![CDATA[拾光·文章分類]]></item>
 				<item id="title"><![CDATA[]]></item>
 				<item id="classname"><![CDATA[sg-diy-block]]></item>
 				<item id="summary"><![CDATA[]]></item>
@@ -366,7 +366,7 @@
 					</item>
 					<item id="template">
 						<item id="raw"><![CDATA[<section class="sg-diy-card sg-diy-category">
-<div class="sg-diy-card__title"><h2>文章分类</h2></div>
+<div class="sg-diy-card__title"><h2>文章分類</h2></div>
 <div class="sg-diy-category-grid">
 [loop]
 <a href="{url}"{target}><span>{title}</span><em>{threads}</em></a>

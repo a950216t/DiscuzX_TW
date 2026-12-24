@@ -112,7 +112,7 @@ class account_wechat extends account_base {
 		$param = $paramBase;
 		$account = new account($param);
 		$account->userBind($uid);
-		// 注册时同步头像
+		// 註冊時同步頭像
 		$avatarRegisterAuto = $account->getSwitch('avatarRegisterAuto');
 		if(in_array('wechat', $avatarRegisterAuto)) {
 			if($uid && $_G['cookie']['accountHeadImg']) {
@@ -146,7 +146,7 @@ class account_wechat extends account_base {
 	public function getLoginUser() {
 		global $_G;
 		$account = new account();
-		// 是否关联了微信开放平台
+		// 是否關聯了微信開放平台
 		$_type = ($this->conf['openweixin'] && $_G['setting']['weixin']['allow'] && $this->inEnv()) ? 'weixin' : 'wechat';
 		$_atype = ($this->conf['openweixin'] && $_G['setting']['weixin']['allow'] && $this->inEnv()) ? account::aType_weixin : account::aType_wechatOpenid;
 
@@ -173,7 +173,7 @@ class account_wechat extends account_base {
 		}
 		$user = new wechat_user($this->token);
 
-		//获取访问用户身份
+		//取得瀏覽會員身份
 		$userInfo = $user->getAuthUser();
 		if(!$userInfo) {
 			account_base::error_logger('wechat login failed: empty userinfo');
@@ -184,7 +184,7 @@ class account_wechat extends account_base {
 			showmessage($userInfo['errmsg']);
 		}
 
-		// 是否关联了微信开放平台
+		// 是否關聯了微信開放平台
 		$_account = ($this->conf['openweixin'] && $_G['setting']['weixin']['allow'] && $this->inEnv()) ? $userInfo['unionid'] : $userInfo['openid'];
 
 		$paramBase = ['type' => $_type, 'atype' => $_atype, 'account' => $_account, 'bindname' => $userInfo['nickname'], 'authcode' => $_GET['authcode']];
@@ -196,7 +196,7 @@ class account_wechat extends account_base {
 				}
 				$account->userBind($_G['uid'], $paramBase);
 
-				// 绑定时同步头像
+				// 綁定時同步頭像
 				$avatarBindAuto = $account->getSwitch('avatarBindAuto');
 				if(in_array('wechat', $avatarBindAuto)) {
 					if($_G['uid'] && $userInfo['headimgurl']) {
@@ -252,7 +252,7 @@ class account_wechat extends account_base {
 				}
 				showmessage($msg);
 			}
-			// 注册时同步头像
+			// 註冊時同步頭像
 			$avatarRegisterAuto = $account->getSwitch('avatarRegisterAuto');
 			if(in_array('wechat', $avatarRegisterAuto)) {
 				if($_G['uid'] && $userInfo['headimgurl']) {
@@ -281,7 +281,7 @@ class account_wechat extends account_base {
 				showmessage('account_bind_other_exists', 'home.php?mod=spacecp&ac=account');
 			} else {
 				$account->userLogin();
-				// 登录时同步头像
+				// 登入時同步頭像
 				$avatarLoginAuto = $account->getSwitch('avatarLoginAuto');
 				if(in_array('wechat', $avatarLoginAuto)) {
 					if($_G['uid'] && $userInfo['headimgurl']) {
@@ -310,7 +310,7 @@ class account_wechat extends account_base {
 			dheader('Location: '.$_G['siteurl'].'misc.php?mod=wechat&ac=confirm&authcode='.$confirm_authcode);
 		}
 
-		// 如果关联了微信开放平台，补充绑定 openid
+		// 如果關聯了微信開放平台，補充綁定 openid
 		if($this->conf['openweixin'] && $_G['setting']['weixin']['allow'] && $this->inEnv()) {
 			$_account_tmp = table_common_member_account::t()->fetch_by_account($this->token['openid'], account::aType_wechatOpenid);
 			if(!$_account_tmp) {
@@ -321,7 +321,7 @@ class account_wechat extends account_base {
 			}
 		}
 
-		// 如果关联了微信开放平台，并且未启用开放平台登录，补充绑定 Unionid
+		// 如果關聯了微信開放平台，並且未啟用開放平台登入，補充綁定 Unionid
 		if($this->conf['openweixin'] && !$_G['setting']['weixin']['allow'] && !empty($this->token['unionid'])) {
 			$_account_tmp = table_common_member_account::t()->fetch_by_account($this->token['unionid'], account::aType_weixin);
 			if(!$_account_tmp) {

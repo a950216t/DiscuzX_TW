@@ -100,29 +100,29 @@
 </div>
 <script>
 	(function() {
-		// 初始显示所有.sub-forum元素
+		// 初始顯示所有.sub-forum 元素
 		const subForums = document.querySelectorAll('.sub-box');
 		subForums.forEach(el => {
 			el.style.display = 'none';
 		});
 
-		// 为所有.subshow元素绑定点击事件
+		// 為所有.subshow 元素綁定點選事件
 		const subShows = document.querySelectorAll('.subshow');
 		subShows.forEach(btn => {
 			btn.addEventListener('click', function() {
 				const obj = this;
-				// 获取href属性值作为选择器
+				// 取得 href 屬性值作為選擇器
 				const subobjSelector = obj.getAttribute('href');
 				const subobj = document.querySelector(subobjSelector);
 
-				if (!subobj) return; // 防止选择器无效
+				if (!subobj) return; // 防止選擇器無效
 
-				// 获取计算后的样式来判断显示状态
+				// 取得計算後的樣式來判斷顯示狀態
 				const isHidden = getComputedStyle(subobj).display === 'none';
 
 				if (isHidden) {
 					subobj.style.display = 'block';
-					// 切换i元素的类
+					// 切換 i 元素的類
 					const icon = obj.querySelector('i');
 					if (icon) {
 						icon.classList.remove('dm-plus-c');
@@ -130,7 +130,7 @@
 					}
 				} else {
 					subobj.style.display = 'none';
-					// 切换i元素的类
+					// 切換 i 元素的類
 					const icon = obj.querySelector('i');
 					if (icon) {
 						icon.classList.remove('dm-minus-c');

@@ -41,15 +41,15 @@
 	<body>
 		<div id="output"></div>
 		<div class="wp">
-			<h2 class="bm ptw bw0 xs2">单列布局</h2>
+			<h2 class="bm ptw bw0 xs2">單欄版面配置</h2>
 			<div class="ct cl">
 				<div class="mn">
 					<div class="bm">
 						<div class="bm_h cl">
-							<strong>标题</strong> class="bm_h cl"
+							<strong>標題</strong> class="bm_h cl"
 						</div>
 						<div class="bm_c">
-							<strong>内容</strong> class="bm_c"
+							<strong>內容</strong> class="bm_c"
 						</div>
 					</div>
 					<div class="bm bmw">
@@ -57,29 +57,29 @@
 							<span class="o">
 								<img src="../../../static/image/common/collapsed_no.gif" alt="" />
 							</span>
-							<strong>标题</strong> class="bm_h cl"
+							<strong>標題</strong> class="bm_h cl"
 						</div>
 						<div class="bm_c">
-							<strong>内容</strong> class="bm_c"
+							<strong>內容</strong> class="bm_c"
 						</div>
 					</div>
 				</div>
 			</div>
-			<h2 class="bm ptw bw0 xs2">双列布局 class="ct2 cl"</h2>
+			<h2 class="bm ptw bw0 xs2">雙列佈局 class="ct2 cl"</h2>
 			<div class="ct2 cl">
 				<div class="mn">
 					<div class="bm bmw tl cl">
 						<div class="bm_h cl">
-							<strong>帖子列表:</strong>
+							<strong>文章列表：</strong>
 						</div>
 						<table cellspacing="0" cellpadding="0" class="th">
 							<tr>
 								<td class="icn"></td>
 								<td class="o"></td>
-								<th>主题</th>
+								<th>主題</th>
 								<td class="by">作者</td>
-								<td class="num">回复</td>
-								<td class="by">最后发表</td>
+								<td class="num">回覆</td>
+								<td class="by">最後發表</td>
 							</tr>
 						</table>
 						<div class="bm_c">
@@ -103,7 +103,7 @@
 								<tr class="ts">
 									<td class="icn"></td>
 									<td class="o"></td>
-									<th>分隔条</th>
+									<th>分隔條</th>
 									<td class="by"></td>
 									<td class="num"></td>
 									<td class="by"></td>
@@ -128,7 +128,7 @@
 						</div>
 					</div>
 					<div class="bm bw0">
-						<h2>文字列表</h2>
+						<h2>文字清單</h2>
 						<ul class="xl">
 							<li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li>
 							<li>sed diam nonummy nibh euismod tincidunt ut</li>
@@ -143,7 +143,7 @@
 						</ul>
 					</div>
 					<div class="bm bw0">
-						<h2>双列文字列表</h2>
+						<h2>雙列文字清單</h2>
 						<ul class="xl xl2 cl">
 							<li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li>
 							<li>sed diam nonummy nibh euismod tincidunt ut</li>
@@ -161,10 +161,10 @@
 				<div class="sd">
 					<div class="bm">
 						<div class="bm_h cl">
-							<strong>标题</strong> class="bm_h cl"
+							<strong>標題</strong> class="bm_h cl"
 						</div>
 						<div class="bm_c">
-							<h2>单行文字列表(超出自动隐藏)</h2>
+							<h2>單行文字清單（超出自動隱藏）</h2>
 							<ul class="xl xl1">
 								<li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li>
 								<li>sed diam nonummy nibh euismod tincidunt ut</li>
@@ -181,51 +181,51 @@
 					</div>
 				</div>
 			</div>
-			<h2 class="bm ptw bw0 xs2">带应用栏的双列布局 class="ct2_a cl"</h2>
+			<h2 class="bm ptw bw0 xs2">帶應用欄的雙列佈局 class="ct2_a cl"</h2>
 			<div class="ct2_a cl">
 				<div class="mn">
 					<div class="tb cl">
 						<ul>
-							<li class="a"><a href="#">标签一</a></li>
-							<li><a href="#">标签二</a></li>
-							<li><a href="#">标签三</a></li>
+							<li class="a"><a href="#">標籤一</a></li>
+							<li><a href="#">標籤二</a></li>
+							<li><a href="#">標籤三</a></li>
 						</ul>
 					</div>
 					<div class="bm bw0">
-						<h2 class="ptm pbm">图片列表:48px</h2>
+						<h2 class="ptm pbm">圖片清單：48px</h2>
 						<ul class="ml mls cl">
 							<li>
 								<img src="https://discuz.dismall.com/data/attachment/album/cover/1d/9719.jpg" alt="" />
-								<p>标题</p>
-								<span>附加信息</span>
+								<p>標題</p>
+								<span>附加資訊</span>
 							</li>
 							<li>
 								<img src="https://discuz.dismall.com/data/attachment/album/cover/4d/9575.jpg" alt="" />
-								<p>标题</p>
-								<span>附加信息</span>
+								<p>標題</p>
+								<span>附加資訊</span>
 							</li>
 							<li>
 								<img src="https://discuz.dismall.com/data/attachment/album/cover/a0/2250.jpg" alt="" />
-								<p>标题</p>
-								<span>附加信息</span>
+								<p>標題</p>
+								<span>附加資訊</span>
 							</li>
 						</ul>
-						<h2 class="ptm pbm">图片列表:120px</h2>
+						<h2 class="ptm pbm">圖片清單：120px</h2>
 						<ul class="ml mlm cl">
 							<li>
 								<img src="https://discuz.dismall.com/data/attachment/album/cover/1d/9719.jpg" alt="" />
-								<p>标题</p>
-								<span>附加信息</span>
+								<p>標題</p>
+								<span>附加資訊</span>
 							</li>
 							<li>
 								<img src="https://discuz.dismall.com/data/attachment/album/cover/4d/9575.jpg" alt="" />
-								<p>标题</p>
-								<span>附加信息</span>
+								<p>標題</p>
+								<span>附加資訊</span>
 							</li>
 							<li>
 								<img src="https://discuz.dismall.com/data/attachment/album/cover/a0/2250.jpg" alt="" />
-								<p>标题</p>
-								<span>附加信息</span>
+								<p>標題</p>
+								<span>附加資訊</span>
 							</li>
 						</ul>
 					</div>
@@ -250,35 +250,35 @@
 					</ul>
 				</div>
 			</div>
-			<h2 class="bm ptw bw0 xs2">带应用栏的三列布局 class="ct3_a cl"</h2>
+			<h2 class="bm ptw bw0 xs2">帶應用欄的三列佈局 class="ct3_a cl"</h2>
 			<div class="ct3_a cl">
 				<div class="sd">
 					<div class="bm">
 						<div class="bm_h cl">
-							<strong>标题</strong> class="bm_h cl"
+							<strong>標題</strong> class="bm_h cl"
 						</div>
 						<div class="bm_c">
-							<strong>内容</strong> class="bm_c"
+							<strong>內容</strong> class="bm_c"
 						</div>
 					</div>
 				</div>
 				<div class="mn">
-					<h2 class="pbm">常规表单</h2>
+					<h2 class="pbm">常規表單</h2>
 					<table cellspacing="0" cellpadding="0" class="tfm">
 						<tr>
-							<th>输入框</th>
+							<th>輸入框</th>
 							<td><input type="text" name="" id="" class="px" /></td>
 						</tr>
 						<tr>
-							<th>输入框</th>
+							<th>輸入框</th>
 							<td><input type="text" name="" id="" class="px" /></td>
 						</tr>
 						<tr>
-							<th>多选按钮</th>
+							<th>多選按鈕</th>
 							<td><input type="checkbox" name="" id="" class="pc" /> Label</td>
 						</tr>
 						<tr>
-							<th>单选按钮</th>
+							<th>選項按鈕</th>
 							<td><input type="radio" name="" id="" class="pr" /> Label</td>
 						</tr>
 						<tr>
@@ -290,16 +290,16 @@
 							<td><input type="text" name="" id="" class="px" /></td>
 						</tr>
 						<tr>
-							<th>文本框</th>
+							<th>文字方塊</th>
 							<td><textarea class="pt"></textarea></td>
 						</tr>
 						<tr>
-							<th>按钮</th>
+							<th>按鈕</th>
 							<td>
-								<button class="pn"><span>按钮</span></button>
-								<button class="pn pnc"><strong>按钮</strong></button>
-								<button class="pn"><span>按钮</span></button>
-								<button class="pn"><span>按钮</span></button>
+								<button class="pn"><span>按鈕</span></button>
+								<button class="pn pnc"><strong>按鈕</strong></button>
+								<button class="pn"><span>按鈕</span></button>
+								<button class="pn"><span>按鈕</span></button>
 							</td>
 						</tr>
 					</table>

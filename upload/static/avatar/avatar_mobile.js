@@ -204,10 +204,10 @@ function refreshAvatarCanvasForDisplay() {
 
     // ctx.fillStyle = "black";
     // ctx.font = "bold 16px Arial";
-    // ctx.fillText('上传成功!', dwidth - 160,315);
+    // ctx.fillText('上傳成功！', dwidth - 160,315);
     // ctx.fillStyle = "grey";
     // ctx.font = "bold 12px Arial";
-    // ctx.fillText('以上是您头像的三种尺寸', dwidth - 200, 340);
+    // ctx.fillText('以上是您頭像的三種尺寸', dwidth - 200, 340);
 }
 
 function rectAvatarDone(res) {
@@ -218,7 +218,7 @@ function rectAvatarDone(res) {
 		jQuery('#avataradjuster2').hide();
         jQuery('#avatarfileselector').hide();
     } else if (res == 'failure') {
-        alert('上传失败');
+        alert('上傳失敗');
     }
 }
 var clipArea = new PhotoClip("#widgetparent", {

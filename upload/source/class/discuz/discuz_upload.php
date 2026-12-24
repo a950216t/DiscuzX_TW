@@ -53,7 +53,7 @@ class discuz_upload {
 			$attach['attachdir'] = $this->get_target_dir($this->type, $extid, true, $subdir, $dirtype);
 			$attach['attachment'] = $attach['attachdir'].$this->get_target_filename($this->type, $this->extid, $this->forcename, $filename).'.'.$attach['extension'];
 
-			// 自定义类型(如tag)存储在 data/attachment/{type}/ 目录下
+			// 自訂類型（如 tag）存儲在 data/attachment/{type}/ 目錄下
 			if(self::is_custom_type($this->type)) {
 				$attach['target'] = getglobal('setting/attachdir').'./'.$this->type.'/'.$attach['attachment'];
 			} else {
@@ -95,7 +95,7 @@ class discuz_upload {
 			$this->errorcode = -104;
 			@unlink($this->attach['target']);
 		} elseif($this->attach['ext'] == 'svg' && self::has_dangerous_content($this->attach['target'])) {
-			// SVG 内嵌脚本或 PHP 代码，拒绝
+			// SVG 內嵌腳本或 PHP 程式碼，拒絕
 			$this->errorcode = -104;
 			@unlink($this->attach['target']);
 		} else {
@@ -145,7 +145,7 @@ class discuz_upload {
 		} elseif($imageinfo = @getimagesize($target)) {
 			list($width, $height, $type) = !empty($imageinfo) ? $imageinfo : ['', '', ''];
 			$size = $width * $height;
-			// Imagick 不受最大大小限制, GD 限制值从数据库读取
+			// Imagick 不受最大大小限制，GD 限制值從資料庫讀取
 			if((!getglobal('setting/imagelib') && $size > (getglobal('setting/gdlimit') ? getglobal('setting/gdlimit') : 16777216)) || $size < 16) {
 				return false;
 			} elseif($ext == 'swf' && $type != 4 && $type != 13) {
@@ -196,7 +196,7 @@ class discuz_upload {
 			if($found) {
 				break;
 			}
-			// 保留尾部用于跨块匹配
+			// 保留尾部用於跨塊匹配
 			$carry = substr($window, -256);
 			if($length > 0 && $read >= $length) {
 				break;
@@ -219,7 +219,7 @@ class discuz_upload {
 
 	public static function get_target_filename($type, $extid = 0, $forcename = '', $filename = '') {
 		if(empty($filename)) {
-			// 自定义类型(如tag)或group/common类型且指定了forcename时，使用强制文件名
+			// 自訂類型（如 tag）或 group/common 類型且指定了 forcename 時，使用強制檔案名稱
 			if(self::is_custom_type($type) || $type == 'group' || ($type == 'common' && $forcename != '')) {
 				$filename = $forcename != '' ? $forcename : ($type.'_'.intval($extid));
 			} else {
@@ -240,7 +240,7 @@ class discuz_upload {
 	public static function get_target_dir($type, $extid = '', $check_exists = true, $subdir = '', $dirtype = 1) {
 
 		$dir = $subdir1 = $subdir2 = '';
-		// $dirtype == 0 表示不需要子目录
+		// $dirtype == 0 表示不需要子目錄
 		if($dirtype == 1) {
 			if($type == 'group' || $type == 'common') {
 				$dir = $subdir1 = substr(md5($extid), 0, 2).'/';
@@ -278,7 +278,7 @@ class discuz_upload {
 	}
 
 	public static function is_custom_type($type) {
-		// 检查是否为自定义上传类型(如tag等)
+		// 檢查是否為自訂上傳類型（如 tag 等）
 		static $custom_types = ['tag'];
 		return in_array(strtolower($type), $custom_types);
 	}
@@ -289,7 +289,7 @@ class discuz_upload {
 
 		$basedir = !getglobal('setting/attachdir') ? (DISCUZ_ROOT.'./data/attachment') : getglobal('setting/attachdir');
 
-		// 自定义类型直接使用basedir，不添加type子目录
+		// 自訂類型直接使用 basedir，不新增 type 子目錄
 		if(self::is_custom_type($type)) {
 			$typedir = $basedir;
 		} else {
@@ -313,8 +313,8 @@ class discuz_upload {
 		if(!discuz_upload::is_upload_file($source)) {
 			$succeed = false;
 		} elseif($this->attach['isimage'] && self::has_dangerous_content($source)) {
-			// 图片内容中检出可执行代码（图片尾部追加 PHP 标签），拒绝落盘
-			// 仅对图片类生效：非图片附件允许包含代码片段（如技术文档），其安全由扩展名白名单保证
+			// 圖片內容中檢出可執行程式碼（圖片尾部追加 PHP 標籤），拒絕落盤
+			// 僅對圖片類生效：非圖片附件允許包含程式碼片段（如技術文件），其安全由副檔名白名單確保
 			$succeed = false;
 		} elseif(function_exists('move_uploaded_file') && @move_uploaded_file($source, $target)) {
 			$succeed = true;

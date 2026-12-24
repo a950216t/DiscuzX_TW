@@ -9,7 +9,7 @@
 $data = [[
     'levelid' => '1',
     'type' => 'default',
-    'leveltitle' => '普通級',
+    'leveltitle' => '一般級',
     'creditshigher' => '-999999999',
     'creditslower' => '500',
     'icon' => '',
@@ -70,7 +70,7 @@ $data = [[
   ],[
     'levelid' => '3',
     'type' => 'default',
-    'leveltitle' => '高級',
+    'leveltitle' => '進階',
     'creditshigher' => '3000',
     'creditslower' => '999999999',
     'icon' => '',

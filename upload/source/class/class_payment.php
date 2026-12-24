@@ -57,18 +57,18 @@ class payment {
 	}
 
 	/**
-	 * 支付对账计划任务与渠道开关的幂等同步
+	 * 支付對帳排程任務與渠道開關的冪等同步
 	 *
-	 * 有任意支付渠道开通：写入（或重新启用）cron_payment_check.php，每 10 分钟执行一次
-	 * 全部渠道关闭：停用该计划任务（保留记录，便于再次开通时秒级生效）
-	 * 可重复调用，不会产生重复记录，供后台电子商务设置与渠道开关共用
+	 * 有任意支付渠道開通：寫入（或重新啟用）cron_payment_check.php，每 10 分鐘執行一次
+	 * 全部渠道關閉：停用該排程任務（保留記錄，便於再次開通時秒級生效）
+	 * 可重複呼叫，不會產生重複記錄，供後台電子商務設定與渠道開關共用
 	 */
 	public static function cron_sync() {
 		$filename = 'cron_payment_check.php';
 		$cronid = table_common_cron::t()->get_cronid_by_filename($filename);
 		if(self::enable()) {
 			if(!$cronid) {
-				$name = '支付订单对账';
+				$name = '支付訂單對帳';
 				if(defined('IN_ADMINCP')) {
 					$langname = lang('admincp', 'ec_payment_check_cron');
 					if($langname && $langname != 'ec_payment_check_cron') {
@@ -104,7 +104,7 @@ class payment {
 	}
 
 	/**
-	 * 让计划任务缓存（cronnextrun）在下一次请求时重新计算，使新增/启用的任务尽快生效
+	 * 讓排程任務快取（cronnextrun）在下一次請求時重新計算，使新增/啟用的任務盡快生效
 	 */
 	private static function cron_reset_nextrun() {
 		savecache('cronnextrun', TIMESTAMP);
@@ -232,16 +232,16 @@ class payment {
 	}
 
 	/**
-	 * 记录支付渠道异步回调日志（X5 标准日志，写入 common_log，type=pmt）
+	 * 記錄支付渠道非同步回呼日誌（X5 標準日誌，寫入 common_log，type=pmt）
 	 *
-	 * 后台：工具 - 日志 - 支付日志；异常码对应语言包 payment_error_{code}
+	 * 後台：工具 - 日誌 - 支付日誌；異常碼對應語言包 payment_error_{code}
 	 *
-	 * @param string $channel   渠道标识 wechat/alipay/qpay
-	 * @param int $status       1=回调处理完成，0=回调异常
-	 * @param int $error        异常码，0 表示无异常
-	 * @param string $out_biz_no 商户订单号
-	 * @param array $data       附加信息（展开日志行可见）
-	 * @param array|null $order 已取到的订单记录，避免重复查询
+	 * @param string $channel   渠道標識 wechat/alipay/qpay
+	 * @param int $status       1=回呼處理完成，0=回呼異常
+	 * @param int $error        異常碼，0 表示無異常
+	 * @param string $out_biz_no 商戶訂單號
+	 * @param array $data       附加資訊（展開日誌行可見）
+	 * @param array|null $order 已取到的訂單記錄，避免重複查詢
 	 */
 	public static function notifylog($channel, $status, $error, $out_biz_no = '', $data = [], $order = null) {
 		if($order === null) {
@@ -252,20 +252,20 @@ class payment {
 	}
 
 	/**
-	 * 回调日志落单：调用 finish_order 并记录成功回调
+	 * 回呼日誌落單：呼叫 finish_order 並記錄成功回呼
 	 *
-	 * 失败场景（订单不存在/已完成/更新失败）由 finish_order 自行记录，此处不重复记录
+	 * 失敗場景（訂單不存在/已完成/更新失敗）由 finish_order 自行記錄，此處不重複記錄
 	 */
 	public static function finish_order_notify($channel, $out_biz_no, $trade_no, $payment_time, $data = []) {
 		$order = $out_biz_no ? table_common_payment_order::t()->fetch_by_biz_no($out_biz_no) : [];
-		// 渠道一致性校验：订单已记录下单渠道且与回调渠道不符时不予落单，防跨渠道顶单/多渠道密钥混用
-		// 未记录渠道的历史订单不做限制；被拦截的订单可由后台「支付订单 - 查询」按实际支付渠道人工补单
+		// 渠道一致性校驗：訂單已記錄下單渠道且與回呼渠道不符時不予落單，防跨渠道頂單/多渠道金鑰混用
+		// 未記錄渠道的歷史訂單不做限制；被攔截的訂單可由後台「支付訂單 - 查詢」按實際支付渠道人工補單
 		if($order && !empty($order['channel']) && $order['channel'] != $channel) {
 			self::notifylog($channel, 0, 50011, $out_biz_no, array_merge([
 				'trade_no' => $trade_no,
 				'order_channel' => $order['channel'],
 			], is_array($data) ? $data : []), $order);
-			// 已确定无法自动完成，应答成功避免支付平台持续重试
+			// 已確定無法自動完成，應答成功避免支付平台持續重試
 			return true;
 		}
 		$unpaid = $order && empty($order['status']);
@@ -293,8 +293,8 @@ class payment {
 				$v = substr($v, 0, 500).'...';
 			}
 		});
-		// HEX_* 转义：日志明细会原样输出到后台页面，避免回调内容里的 HTML 被执行
-		// common_log.data 为 json 字段，编码失败会导致写入异常，此处兜底
+		// HEX_* 轉義：日誌明細會原樣輸出到後台頁面，避免回呼內容裡的 HTML 被執行
+		// common_log.data 為 json 欄位，編碼失敗會導致寫入異常，此處兜底
 		$json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 		return $json === false ? '{"detail":"encode failed"}' : $json;
 	}

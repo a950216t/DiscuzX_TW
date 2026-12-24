@@ -14,13 +14,13 @@ class editorblock_audio {
 
 	var $version = '1.1.0';
 	var $name = 'name';
-	var $available = 1; // 默认启用状态 0:不启用 1:启用
-	var $columns = 1; //  默认是否支持多列 0:不支持 1:支持
+	var $available = 1; // 預設啟用狀態 0:不啟用 1:啟用
+	var $columns = 1; //  預設是否支援多列 0:不支援 1:支援
 	var $identifier = 'audio';
 	var $description = 'description';
 	var $filename = 'audio';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
-	var $type = '4'; // 0:数据类型 1:图片类型 2:附件类型 3:视频类型 4:音频类型 5:文件类型
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">雲諾</a>';
+	var $type = '4'; // 0:資料類型 1:圖片類型 2:附件類型 3:影片類型 4:音訊類型 5:檔案類型
 
 	function __construct() {
 
@@ -57,7 +57,7 @@ EOF;
 	}
 
 	/*
-	 * 结构(左顶头)：
+	 * 結構（左頂頭）：
 	 * 	{
 	 * 		tools_$identifier: {
 	 * 			$identifier: {
@@ -88,9 +88,9 @@ EOF;
                 remote_attachurl: editor_remote_attachurl,
                 attachurl: editor_attachurl,
                 showCoverButton: true,
-                captionPlaceholder: '描述信息',
-                buttonContent: '请选择需要上传的音频（MP3）',
-                coverButtonContent: '请选择需要上传的音频封面图（可选）',
+                captionPlaceholder: '描述資訊',
+                buttonContent: '請選擇需要上傳的音訊（MP3）',
+                coverButtonContent: '請選擇需要上傳的音訊封面圖（可選）',
             },
          	tunes: ['anchorTune', 'hideTune']
         },
@@ -99,18 +99,18 @@ EOF;
        messages: {
           tools: {
             'audio': {
-                  'Add border': '添加边框',
-        	  'Stretch': '横向平铺',
-        	  'Add background': '添加背景色',
-        	  'Autoplay': '自动播放',
-        	  'Mute': '静音播放',
-        	  'Controls': '视频控制',
-        	  'Loop': '循环播放',
-        	  'Unsupported file type': '不支持的文件类型',
-        	  'File has exceptions': '文件存在异常',
-        	  'File size cannot exceed ': '文件大小不可超过 ',
-        	  'User group does not support uploading this type of file': '用户组不支持上传该类型的文件',
-        	  'Couldn’t upload audio. Please try another.': '无法上传音频，请尝试另一个。',
+                  'Add border': '增加邊框',
+        	  'Stretch': '橫向平鋪',
+        	  'Add background': '增加背景色',
+        	  'Autoplay': '自動播放',
+        	  'Mute': '靜音播放',
+        	  'Controls': '視訊控制',
+        	  'Loop': '迴圈播放',
+        	  'Unsupported file type': '不支援的檔案類型',
+        	  'File has exceptions': '檔案存在異常',
+        	  'File size cannot exceed ': '檔案大小不可超過 ',
+        	  'User group does not support uploading this type of file': '用戶組不支援上傳該類型的檔案',
+        	  'Couldn’t upload audio. Please try another.': '無法上傳音訊，請嘗試另一個。',
             }
           }
         },
@@ -168,12 +168,12 @@ EOF;
             margin-bottom: 16px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
-        /* 原生音频控件美化（适配主流浏览器） */
+        /* 原生音訊控制項美化（適配主流瀏覽器） */
     .audio-tool__audio audio {
             width: 100%;
             outline: none;
         }
-        /* 标题样式 */
+        /* 標題樣式 */
         .audio-title {
             text-align: center;
             font-size: 18px;

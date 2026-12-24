@@ -46,7 +46,7 @@ $data = [[
   ],[
     'styleid' => '2',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱列表',
+    'name' => '[內置]版區名稱清單',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -89,7 +89,7 @@ $data = [[
   ],[
     'styleid' => '3',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱＋總帖數',
+    'name' => '[內置]版區名稱＋總帖數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -133,7 +133,7 @@ $data = [[
   ],[
     'styleid' => '4',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱+總帖數（有序）',
+    'name' => '[內置]版區名稱+總帖數（有序）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -177,7 +177,7 @@ $data = [[
   ],[
     'styleid' => '5',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱+今日發貼數',
+    'name' => '[內置]版區名稱+今日發貼數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -221,7 +221,7 @@ $data = [[
   ],[
     'styleid' => '6',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱+今日發貼數（有序）',
+    'name' => '[內置]版區名稱+今日發貼數（有序）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -265,7 +265,7 @@ $data = [[
   ],[
     'styleid' => '7',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱（兩列）',
+    'name' => '[內置]版區名稱（兩列）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl2">
@@ -308,7 +308,7 @@ $data = [[
   ],[
     'styleid' => '8',
     'blockclass' => 'forum_forum',
-    'name' => '[內置]版塊名稱＋介紹',
+    'name' => '[內置]版區名稱＋介紹',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -356,7 +356,7 @@ $data = [[
   ],[
     'styleid' => '9',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題',
+    'name' => '[內置]文章標題',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -399,7 +399,7 @@ $data = [[
   ],[
     'styleid' => '10',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+回覆數',
+    'name' => '[內置]文章標題+回覆數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -443,7 +443,7 @@ $data = [[
   ],[
     'styleid' => '11',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+查看數',
+    'name' => '[內置]文章標題+檢視數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -487,7 +487,7 @@ $data = [[
   ],[
     'styleid' => '12',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+熱度',
+    'name' => '[內置]文章標題+熱度',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -531,7 +531,7 @@ $data = [[
   ],[
     'styleid' => '13',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+發帖時間',
+    'name' => '[內置]文章標題+發文時間',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -575,7 +575,7 @@ $data = [[
   ],[
     'styleid' => '14',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+最後回覆時間',
+    'name' => '[內置]文章標題+最後回覆時間',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -619,7 +619,7 @@ $data = [[
   ],[
     'styleid' => '15',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+作者',
+    'name' => '[內置]文章標題+作者',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -664,7 +664,7 @@ $data = [[
   ],[
     'styleid' => '16',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+作者+摘要',
+    'name' => '[內置]文章標題+作者+摘要',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -714,7 +714,7 @@ $data = [[
   ],[
     'styleid' => '17',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題+摘要',
+    'name' => '[內置]文章標題+摘要',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -810,7 +810,7 @@ $data = [[
   ],[
     'styleid' => '19',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子標題（第一條帶摘要）',
+    'name' => '[內置]文章標題（第一條帶摘要）',
     'template' =>
     [
       'raw' => '<div class="module cl xl">
@@ -870,7 +870,7 @@ $data = [[
   ],[
     'styleid' => '24',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題',
+    'name' => '[內置]文章標題',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -913,7 +913,7 @@ $data = [[
   ],[
     'styleid' => '25',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+回覆數',
+    'name' => '[內置]文章標題+回覆數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -957,7 +957,7 @@ $data = [[
   ],[
     'styleid' => '26',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+查看數',
+    'name' => '[內置]文章標題+檢視數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1001,7 +1001,7 @@ $data = [[
   ],[
     'styleid' => '27',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+熱度',
+    'name' => '[內置]文章標題+熱度',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1045,7 +1045,7 @@ $data = [[
   ],[
     'styleid' => '28',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+發帖時間',
+    'name' => '[內置]文章標題+發文時間',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1089,7 +1089,7 @@ $data = [[
   ],[
     'styleid' => '29',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+最後回覆時間',
+    'name' => '[內置]文章標題+最後回覆時間',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1133,7 +1133,7 @@ $data = [[
   ],[
     'styleid' => '30',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+作者',
+    'name' => '[內置]文章標題+作者',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1178,7 +1178,7 @@ $data = [[
   ],[
     'styleid' => '31',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+作者+摘要',
+    'name' => '[內置]文章標題+作者+摘要',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -1228,7 +1228,7 @@ $data = [[
   ],[
     'styleid' => '32',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題+摘要',
+    'name' => '[內置]文章標題+摘要',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -1324,7 +1324,7 @@ $data = [[
   ],[
     'styleid' => '34',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子標題（第一條帶摘要）',
+    'name' => '[內置]文章標題（第一條帶摘要）',
     'template' =>
     [
       'raw' => '<div class="module cl xl">
@@ -1384,7 +1384,7 @@ $data = [[
   ],[
     'styleid' => '39',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子名稱',
+    'name' => '[內置]群組名稱',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1427,7 +1427,7 @@ $data = [[
   ],[
     'styleid' => '40',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子名稱+成員數',
+    'name' => '[內置]群組名稱+成員數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1471,7 +1471,7 @@ $data = [[
   ],[
     'styleid' => '41',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子名稱+成員數（有序）',
+    'name' => '[內置]群組名稱+成員數（有序）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1515,7 +1515,7 @@ $data = [[
   ],[
     'styleid' => '42',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子名稱+總帖數',
+    'name' => '[內置]群組名稱+總帖數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1559,7 +1559,7 @@ $data = [[
   ],[
     'styleid' => '43',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子名稱+今日發貼數',
+    'name' => '[內置]群組名稱+今日發貼數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -1603,7 +1603,7 @@ $data = [[
   ],[
     'styleid' => '44',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子圖標+名稱+介紹',
+    'name' => '[內置]群組圖示+名稱+介紹',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -1654,7 +1654,7 @@ $data = [[
   ],[
     'styleid' => '45',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子圖標列表',
+    'name' => '[內置]群組圖示清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml mls">
@@ -1698,7 +1698,7 @@ $data = [[
   ],[
     'styleid' => '46',
     'blockclass' => 'group_group',
-    'name' => '[內置]圈子名稱（兩列）',
+    'name' => '[內置]群組名稱（兩列）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl2">
@@ -1874,7 +1874,7 @@ $data = [[
   ],[
     'styleid' => '50',
     'blockclass' => 'portal_article',
-    'name' => '[內置]文章標題+摘要+縮略圖',
+    'name' => '[內置]文章標題+摘要+縮圖',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -2294,7 +2294,7 @@ runslideshow();
   ],[
     'styleid' => '59',
     'blockclass' => 'portal_topic',
-    'name' => '[內置]專題名稱+介紹+縮略圖',
+    'name' => '[內置]專題名稱+介紹+縮圖',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -2585,7 +2585,7 @@ runslideshow();
   ],[
     'styleid' => '65',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌標題',
+    'name' => '[內置]網誌標題',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -2628,7 +2628,7 @@ runslideshow();
   ],[
     'styleid' => '66',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌標題+作者',
+    'name' => '[內置]網誌標題+作者',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -2673,7 +2673,7 @@ runslideshow();
   ],[
     'styleid' => '67',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌標題+發佈時間',
+    'name' => '[內置]網誌標題+發布時間',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -2717,7 +2717,7 @@ runslideshow();
   ],[
     'styleid' => '68',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌標題+評論數',
+    'name' => '[內置]網誌標題+評論數',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -2761,7 +2761,7 @@ runslideshow();
   ],[
     'styleid' => '69',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌標題+作者+簡介',
+    'name' => '[內置]網誌標題+作者+簡介',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -2811,7 +2811,7 @@ runslideshow();
   ],[
     'styleid' => '70',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌縮略圖+標題+簡介',
+    'name' => '[內置]網誌縮圖+標題+簡介',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -2864,7 +2864,7 @@ runslideshow();
   ],[
     'styleid' => '71',
     'blockclass' => 'space_blog',
-    'name' => '[內置]日誌圖片幻燈',
+    'name' => '[內置]網誌圖片幻燈',
     'template' =>
     [
       'raw' => '<div class="module cl slidebox">
@@ -2959,7 +2959,7 @@ runslideshow();
   ],[
     'styleid' => '73',
     'blockclass' => 'space_album',
-    'name' => '[內置]相簿列表',
+    'name' => '[內置]相簿清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -3010,7 +3010,7 @@ runslideshow();
   ],[
     'styleid' => '74',
     'blockclass' => 'space_album',
-    'name' => '[內置]相簿列表+名稱+用戶',
+    'name' => '[內置]相簿清單+名稱+會員',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -3065,7 +3065,7 @@ runslideshow();
   ],[
     'styleid' => '75',
     'blockclass' => 'space_pic',
-    'name' => '[內置]圖片列表',
+    'name' => '[內置]圖片清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -3162,7 +3162,7 @@ runslideshow();
   ],[
     'styleid' => '77',
     'blockclass' => 'member_member',
-    'name' => '[內置]會員頭像列表',
+    'name' => '[內置]會員頭像清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml mls">
@@ -3212,7 +3212,7 @@ runslideshow();
   ],[
     'styleid' => '78',
     'blockclass' => 'member_member',
-    'name' => '[內置]用戶名列表',
+    'name' => '[內置]會員名稱清單',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -3255,7 +3255,7 @@ runslideshow();
   ],[
     'styleid' => '79',
     'blockclass' => 'member_member',
-    'name' => '[內置]頭像+用戶名+發貼數（有序）',
+    'name' => '[內置]頭像+會員名稱+發貼數（有序）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -3300,7 +3300,7 @@ runslideshow();
   ],[
     'styleid' => '80',
     'blockclass' => 'member_member',
-    'name' => '[內置]頭像+用戶名+積分數（有序）',
+    'name' => '[內置]頭像+會員名稱+積分數（有序）',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -3345,7 +3345,7 @@ runslideshow();
   ],[
     'styleid' => '81',
     'blockclass' => 'forum_trade',
-    'name' => '[內置]商品列表',
+    'name' => '[內置]商品清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -3398,7 +3398,7 @@ runslideshow();
   ],[
     'styleid' => '82',
     'blockclass' => 'forum_activity',
-    'name' => '[內置]活動列表',
+    'name' => '[內置]活動清單',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -3453,7 +3453,7 @@ runslideshow();
   ],[
     'styleid' => '83',
     'blockclass' => 'group_trade',
-    'name' => '[內置]商品列表',
+    'name' => '[內置]商品清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -3506,7 +3506,7 @@ runslideshow();
   ],[
     'styleid' => '84',
     'blockclass' => 'group_activity',
-    'name' => '[內置]活動列表',
+    'name' => '[內置]活動清單',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -3561,7 +3561,7 @@ runslideshow();
   ],[
     'styleid' => '85',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子作者＋標題+摘要（帶頭像）',
+    'name' => '[內置]文章作者＋標題+摘要（帶頭像）',
     'template' =>
     [
       'raw' => '<div class="module cl xld xlda">
@@ -3705,7 +3705,7 @@ runslideshow();
   ],[
     'styleid' => '88',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]首頁熱議-帖子',
+    'name' => '[內置]首頁熱議-文章',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -3756,7 +3756,7 @@ runslideshow();
   ],[
     'styleid' => '89',
     'blockclass' => 'group_thread',
-    'name' => '[內置]首頁熱議-圈子帖子',
+    'name' => '[內置]首頁熱議-群組文章',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -3807,7 +3807,7 @@ runslideshow();
   ],[
     'styleid' => '90',
     'blockclass' => 'space_blog',
-    'name' => '[內置]首頁熱議-日誌',
+    'name' => '[內置]首頁熱議-網誌',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -3954,7 +3954,7 @@ runslideshow();
   ],[
     'styleid' => '93',
     'blockclass' => 'group_activity',
-    'name' => '[內置]圈子活動:大圖＋摘要',
+    'name' => '[內置]群組活動:大圖＋摘要',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -4019,13 +4019,13 @@ runslideshow();
   ],[
     'styleid' => '94',
     'blockclass' => 'group_activity',
-    'name' => '[內置]圈子活動:小圖＋標題',
+    'name' => '[內置]群組活動:小圖＋標題',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
 [loop]
 <dl class="cl">
-<dd class="m"><a href="{url}"{target}><img src="{pic}" width="48" height="48“ alt="{title}" /></a></dd>
+<dd class="m"><a href="{url}"{target}><img src="{pic}" width="48" height="48" alt="{title}" /></a></dd>
 <dt style="padding-bottom: 0;"><a href="{url}" title="{title}"{target}>{title}</a></dt>
 <dd style="margin: 0;"> {time} {place}</dd>
 <dd class="xg1" style="margin: 0;">{applynumber} 人關注</dd>
@@ -4050,7 +4050,7 @@ runslideshow();
       [
       ],
       'loop' => '<dl class="cl">
-<dd class="m"><a href="{url}"{target}><img src="{pic}" width="48" height="48“ alt="{title}" /></a></dd>
+<dd class="m"><a href="{url}"{target}><img src="{pic}" width="48" height="48" alt="{title}" /></a></dd>
 <dt style="padding-bottom: 0;"><a href="{url}" title="{title}"{target}>{title}</a></dt>
 <dd style="margin: 0;"> {time} {place}</dd>
 <dd class="xg1" style="margin: 0;">{applynumber} 人關注</dd>
@@ -4074,7 +4074,7 @@ runslideshow();
   ],[
     'styleid' => '95',
     'blockclass' => 'space_album',
-    'name' => '[內置]相簿列表（豎線分隔）',
+    'name' => '[內置]相簿清單（豎線分隔）',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -4135,7 +4135,7 @@ runslideshow();
   ],[
     'styleid' => '96',
     'blockclass' => 'space_pic',
-    'name' => '[內置]圖片列表（豎線分隔）',
+    'name' => '[內置]圖片清單（豎線分隔）',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -4195,7 +4195,7 @@ runslideshow();
   ],[
     'styleid' => '97',
     'blockclass' => 'portal_article',
-    'name' => '[內置]碎片式文章標題列表',
+    'name' => '[內置]碎片式文章標題清單',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -4242,7 +4242,7 @@ runslideshow();
   ],[
     'styleid' => '98',
     'blockclass' => 'portal_article',
-    'name' => '[內置]文章封面列表（豎線分隔）',
+    'name' => '[內置]文章封面清單（豎線分隔）',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -4302,7 +4302,7 @@ runslideshow();
   ],[
     'styleid' => '99',
     'blockclass' => 'html_announcement',
-    'name' => '[內置]站點公告',
+    'name' => '[內置]網站公告',
     'template' =>
     [
       'raw' => '<div class="module cl">
@@ -4346,7 +4346,7 @@ runslideshow();
   ],[
     'styleid' => '100',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子圖文展示',
+    'name' => '[內置]文章圖文展示',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -4399,7 +4399,7 @@ runslideshow();
   ],[
     'styleid' => '101',
     'blockclass' => 'group_thread',
-    'name' => '[內置]帖子圖文列表',
+    'name' => '[內置]文章圖文清單',
     'template' =>
     [
       'raw' => '<div class="module cl xld">
@@ -4452,7 +4452,7 @@ runslideshow();
   ],[
     'styleid' => '102',
     'blockclass' => 'group_thread',
-    'name' => '[內置][圈子名]+圈子帖子標題',
+    'name' => '[內置][群組名]+群組文章標題',
     'template' =>
     [
       'raw' => '<div class="module cl xl xl1">
@@ -4497,7 +4497,7 @@ runslideshow();
   ],[
     'styleid' => '103',
     'blockclass' => 'other_otherfriendlink',
-    'name' => '[內置]友情鏈接圖文',
+    'name' => '[內置]友情連結圖文',
     'template' =>
     [
       'raw' => '<div class="bn lk">
@@ -4548,7 +4548,7 @@ runslideshow();
   ],[
     'styleid' => '104',
     'blockclass' => 'other_otherfriendlink',
-    'name' => '[內置]友情鏈接僅圖片',
+    'name' => '[內置]友情連結僅圖片',
     'template' =>
     [
       'raw' => '<div class="bn lk">
@@ -4592,7 +4592,7 @@ runslideshow();
   ],[
     'styleid' => '105',
     'blockclass' => 'other_otherfriendlink',
-    'name' => '[內置]友情鏈接僅文字',
+    'name' => '[內置]友情連結僅文字',
     'template' =>
     [
       'raw' => '<div class="x cl">
@@ -4783,7 +4783,7 @@ runslideshow();
   ],[
     'styleid' => '108',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子圖片幻燈片',
+    'name' => '[內置]文章圖片幻燈片',
     'template' =>
     [
       'raw' => '<div class="module cl slidebox">
@@ -4830,7 +4830,7 @@ runslideshow();
   ],[
     'styleid' => '109',
     'blockclass' => 'forum_thread',
-    'name' => '[內置]帖子圖片列表',
+    'name' => '[內置]文章圖片清單',
     'template' =>
     [
       'raw' => '<div class="module cl ml">
@@ -4880,7 +4880,7 @@ runslideshow();
   ],[
     'styleid' => '110',
     'blockclass' => 'html_misctag',
-    'name' => '[內置]標籤模版',
+    'name' => '[內置]標籤模板',
     'template' =>
     [
       'raw' => '<!-- 熱門標籤模組 -->

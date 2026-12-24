@@ -12,9 +12,9 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'forumtree_name' => '版塊樹形列表',
-	'forumtree_desc' => '樹形顯示版塊列表',
-	'forumtree_fids' => '顯示的版塊',
-	'forumtree_fids_comment' => '設定允許顯示的版塊，留空爲顯示所有版塊',
+	'forumtree_name' => '版區樹形列表',
+	'forumtree_desc' => '樹形顯示版區列表',
+	'forumtree_fids' => '顯示的版區',
+	'forumtree_fids_comment' => '設定允許顯示的版區，留空為顯示所有版區',
 	];
 

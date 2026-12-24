@@ -4,7 +4,7 @@
 		{lang home_sitestatus}
 	</div>
 	<div class="boxbody">
-		<!-- 安全评分 -->
+		<!-- 安全評分 -->
 		<div class="ss-security">
 			<div class="ss-score-circle ss-score-$sitestatus[security_level]">
 				<span class="ss-score-num">$sitestatus[security_score]</span>
@@ -27,7 +27,7 @@
 			<!--{/if}-->
 		</div>
 
-		<!-- 资源监控 -->
+		<!-- 資源監控 -->
 		<div class="ss-section">
 			<div class="section-title">
 				<span>{lang sitestatus_resource}</span>
@@ -46,7 +46,7 @@
 				</div>
 				<!--{/if}-->
 				<!--{if $sitestatus['memory_supported']}-->
-				<!-- 内存 -->
+				<!-- 記憶體 -->
 				<div class="ss-resource-item">
 					<div class="ss-resource-info">
 						<span class="ss-resource-name">{lang sitestatus_memory}</span>
@@ -57,7 +57,7 @@
 					</div>
 				</div>
 				<!--{/if}-->
-				<!-- 磁盘 -->
+				<!-- 磁碟 -->
 				<div class="ss-resource-item">
 					<div class="ss-resource-info">
 						<span class="ss-resource-name">{lang sitestatus_disk}</span>
@@ -73,7 +73,7 @@
 					</div>
 					<!--{/if}-->
 				</div>
-				<!-- 数据库尺寸 -->
+				<!-- 資料庫尺寸 -->
 				<div class="ss-resource-item">
 					<div class="ss-resource-info">
 						<span class="ss-resource-name">{lang sitestatus_database_size}</span>
@@ -90,7 +90,7 @@
 			</div>
 		</div>
 
-		<!-- 服务状态 -->
+		<!-- 服務狀態 -->
 		<div class="ss-section">
 			<div class="section-title">
 				<span>{lang sitestatus_services}</span>
@@ -143,7 +143,7 @@
 			</div>
 		</div>
 
-		<!-- 备份状态 -->
+		<!-- 備份狀態 -->
 		<div class="ss-section">
 			<div class="section-title">
 				<span>{lang sitestatus_backup}</span>

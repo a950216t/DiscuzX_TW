@@ -27,7 +27,7 @@ class pay_base {
 	}
 
 	/**
-	 * 供回调入口等外部场景查询渠道启用状态（enable() 为 protected）
+	 * 供回呼入口等外部場景查詢渠道啟用狀態（enable() 為 protected）
 	 */
 	public function enabled() {
 		return $this->enable();

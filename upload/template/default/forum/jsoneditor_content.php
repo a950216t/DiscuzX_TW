@@ -117,37 +117,37 @@ $postinfo['noticetrimstr_html']
     }
 </script>
 <script >
-	// 启动周期性自动保存
+	// 啟動週期性自動儲存
 	startPeriodicAutoSave();
 
 	var autoSaveTimeout;
 	const AUTO_SAVE_DELAY = 30000;
 
 	/**
-	 * 获取草稿存储键名
+	 * 取得草稿存儲鍵名
 	 */
 	function getDraftKey() {
 		return 'editor_draft_' + (typeof editor_tid !== 'undefined' ? editor_tid : 'new');
 	}
 
 	/**
-	 * 调度自动保存 - 防抖处理
+	 * 調度自動儲存 - 防彈跳處理
 	 */
 	function scheduleAutoSave() {
-		// 清除之前的定时器
+		// 清除之前的定時器
 		clearTimeout(autoSaveTimeout);
 
-		// 设置新的定时器
+		// 設定新的定時器
 		autoSaveTimeout = setTimeout(() => {
 			saveDraft();
-		}, 5000); // 用户停止操作5秒后保存
+		}, 5000); // 會員停止操作 5 秒後儲存
 	}
 
 	/**
-	 * 定时自动保存 - 周期性保存
+	 * 定時自動儲存 - 週期性儲存
 	 */
 	function startPeriodicAutoSave() {
-		// 确保在DOM加载完成后启动
+		// 確保在 DOM 載入完成後啟動
 		if (document.readyState === 'loading') {
 			document.addEventListener('DOMContentLoaded', function() {
 				setInterval(() => {
@@ -162,28 +162,28 @@ $postinfo['noticetrimstr_html']
 	}
 
 
-	// 修改保存草稿函数
+	// 修改儲存草稿函式
 	function saveDraft() {
-		// 检查editor是否已正确初始化
+		// 檢查 editor 是否已正確初始化
 		if (typeof editor === 'undefined' || !editor || typeof editor.save !== 'function') {
 			return;
 		}
 
-		// 只有在编辑模式下且内容发生更改时才保存草稿
+		// 只有在編輯模式下且內容發生更改時才儲存草稿
 		if (isEditMode && !contentChanged) {
 			return;
 		}
 
 		editor.save().then((outputData) => {
 			try {
-				// 比较当前内容与原始内容
+				// 比較目前內容與原始內容
 				const currentContent = JSON.stringify(outputData);
 				if (isEditMode && currentContent === originalContent) {
-					// 如果是编辑模式且内容没有变化，则不保存草稿
+					// 如果是編輯模式且內容沒有變化，則不儲存草稿
 					return;
 				}
 
-				// 添加时间戳到草稿数据中
+				// 新增時間戳到草稿資料中
 				const draftWithTimestamp = {
 					...outputData,
 					_draftTimestamp: new Date().getTime()
@@ -191,16 +191,16 @@ $postinfo['noticetrimstr_html']
 
 				localStorage.setItem(getDraftKey(), JSON.stringify(draftWithTimestamp));
 
-				// console.log('草稿已保存:', new Date().toLocaleString());
+				// console.log('草稿已儲存：', new Date().toLocaleString());
 			} catch (e) {
-				// console.error('保存草稿失败:', e);
+				// console.error('儲存草稿失敗：', e);
 			}
 		}).catch((error) => {
-			// console.error('获取编辑器内容失败:', error);
+			// console.error('取得編輯器內容失敗：', error);
 		});
 	}
 
-	// 修改加载草稿函数
+	// 修改載入草稿函式
 	function loadDraft() {
 		try {
 			const draft = localStorage.getItem(getDraftKey());
@@ -209,40 +209,40 @@ $postinfo['noticetrimstr_html']
 				return draftData;
 			}
 		} catch (e) {
-			// console.error('加载草稿失败:', e);
+			// console.error('載入草稿失敗：', e);
 		}
 		return null;
 	}
 
-	// 修改清除草稿函数
+	// 修改清除草稿函式
 	function clearDraft() {
 		try {
 			localStorage.removeItem(getDraftKey());
-			// 重置内容变更标记
+			// 重置內容變更標記
 			contentChanged = false;
 		} catch (e) {
-			// console.error('清除草稿失败:', e);
+			// console.error('清除草稿失敗：', e);
 		}
 	}
 
 	var draft = loadDraft();
 	var useDraft = false;
 
-	// 初始默认使用数据库数据
+	// 初始預設使用資料庫資料
 	var initialData = content;
 
-	// 检查是否有需要用户选择的情况
+	// 檢查是否有需要會員選擇的情況
 	if (draft && isEditMode && JSON.stringify(draft).replace(/_draftTimestamp":\d+/g, '') !== originalContent) {
-		// 创建非阻塞的自定义提示框
+		// 建立非阻塞的自訂提示框
 		createDraftNotification();
 	}
 
-	// 创建非阻塞的草稿通知
+	// 建立非阻塞的草稿通知
 	function createDraftNotification() {
-		// 检查是否已存在提示框，避免重复创建
+		// 檢查是否已存在提示框，避免重複建立
 		if (document.getElementById('draft-notification') || document.getElementById('draft-overlay')) return;
 
-		// 创建遮罩层
+		// 建立遮罩層
 		const overlay = document.createElement('div');
 		overlay.id = 'draft-overlay';
 		overlay.style.cssText = `
@@ -253,13 +253,13 @@ $postinfo['noticetrimstr_html']
 			height: 100%;
 			background-color: rgba(0, 0, 0, 0.5);
 			z-index: 9998;
-			/* 防止移动端滚动穿透 */
+			/* 防止行動端滾動穿透 */
 			touch-action: none;
-			/* 支持平滑过渡效果 */
+			/* 支持平滑過渡效果 */
 			transition: opacity 0.2s ease;
 		`;
 
-		// 创建提示框元素
+		// 建立提示框元素
 		const notification = document.createElement('div');
 		notification.id = 'draft-notification';
 		notification.style.cssText = `
@@ -272,12 +272,12 @@ $postinfo['noticetrimstr_html']
 			border-radius: 8px;
 			box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 			z-index: 9999;
-			/* 响应式宽度设置 */
+			/* 回應式寬度設置 */
 			width: 90%;
 			max-width: 400px;
 			min-width: 280px;
 			text-align: center;
-			/* 支持平滑过渡效果 */
+			/* 支持平滑過渡效果 */
 			transition: transform 0.2s ease, opacity 0.2s ease;
 		`;
 
@@ -293,7 +293,7 @@ $postinfo['noticetrimstr_html']
 					cursor: pointer;
 					font-size: 16px;
 					min-width: 120px;
-					/* 移动端适配 */
+					/* 行動端適配 */
 					flex: 1;
 					max-width: 150px;
 				">
@@ -308,7 +308,7 @@ $postinfo['noticetrimstr_html']
 					cursor: pointer;
 					font-size: 16px;
 					min-width: 120px;
-					/* 移动端适配 */
+					/* 行動端適配 */
 					flex: 1;
 					max-width: 150px;
 				">
@@ -317,11 +317,11 @@ $postinfo['noticetrimstr_html']
 			</div>
 		`;
 
-		// 添加到页面
+		// 新增到頁面
 		document.body.appendChild(overlay);
 		document.body.appendChild(notification);
 
-		// 为移动设备添加触摸反馈
+		// 為行動設備新增觸摸回饋
 		const buttons = notification.querySelectorAll('button');
 		buttons.forEach(button => {
 			button.style.userSelect = 'none';
@@ -334,16 +334,16 @@ $postinfo['noticetrimstr_html']
 			});
 		});
 
-		// 绑定事件
+		// 綁定事件
 		document.getElementById('use-draft-btn').addEventListener('click', function() {
-			// 用户选择使用草稿
+			// 會員選擇使用草稿
 			if (editor) {
 				editor.isReady
 					.then(() => {
 						editor.render(draft);
 					})
 					.catch((err) => {
-						// console.error('切换到草稿内容失败:', err);
+						// console.error('切換到草稿內容失敗：', err);
 					});
 			}
 			notification.remove();
@@ -351,18 +351,18 @@ $postinfo['noticetrimstr_html']
 		});
 
 		document.getElementById('use-newest-btn').addEventListener('click', function() {
-			// 用户选择使用最新数据
+			// 會員選擇使用最新資料
 			clearDraft();
 
-			// 重新渲染编辑器内容为数据库中的最新数据
+			// 重新繪製編輯器內容為資料庫中的最新資料
 			if (editor) {
 				editor.isReady
 					.then(() => {
-						// 使用原始的content（数据库中的最新数据）重新渲染
+						// 使用原始的 content（資料庫中的最新資料）重新繪製
 						editor.render(content);
 					})
 					.catch((err) => {
-						// console.error('切换到最新数据失败:', err);
+						// console.error('切換到最新資料失敗：', err);
 					});
 			}
 

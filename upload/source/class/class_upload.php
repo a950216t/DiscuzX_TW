@@ -11,18 +11,18 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /**
- * upload 上传类
+ * upload 上傳類
  *
  * $upload = new upload(
- *      path:     data/attachment 的子目录名,
- *      filekey:  $_FILES 的 key，留空时上传 $_FILES 的所有文件
- *      base64:   base64 编码的文件内容，留空时解析 $_FILES
+ *      path:     data/attachment 的子目錄名,
+ *      filekey:  $_FILES 的 key，留空時上傳 $_FILES 的所有檔案
+ *      base64:   base64 編碼的檔案內容，留空時解析 $_FILES
  * );
  *
- * $upload->getInfo();                  // 用于上传前判断获取文件信息，返回上传前的文件信息
- * $upload->upload();                   // 开始上传，返回上传后的文件信息
- * $upload->delete(attachment: 文件名);  // 删除上传的文件
- * $upload->getUrl(attachment: 文件名);  // 获取上传文件的 URL, attachment参数为空时获取存储目录路径
+ * $upload->getInfo();                  // 用於上傳前判斷取得檔案資訊，回傳上傳前的檔案資訊
+ * $upload->upload();                   // 開始上傳，回傳上傳後的檔案資訊
+ * $upload->delete(attachment: 檔案名稱);  // 刪除上傳的檔案
+ * $upload->getUrl(attachment: 檔案名稱);  // 取得上傳檔案的 URL, attachment 參數為空時取得存儲目錄路徑
  */
 class upload {
 

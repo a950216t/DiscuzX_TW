@@ -13,7 +13,7 @@ if(!defined('IN_DISCUZ')) {
 $lang =
 	[
 	'doodle_name' => '塗鴉板',
-	'doodle_desc' => '在日誌、帖子中使用塗鴉板',
-	'doodle_info' => '在日誌、帖子中使用塗鴉板',
+	'doodle_desc' => '在網誌、文章中使用塗鴉板',
+	'doodle_info' => '在網誌、文章中使用塗鴉板',
 	];
 

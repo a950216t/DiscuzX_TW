@@ -163,7 +163,7 @@
 (function($) {
 	'use strict';
 
-	// 缓存 DOM 引用，避免重复查询
+	// 快取 DOM 參照，避免重複查詢
 	var btn = $('#postsubmit'),
 	    form = $('#postform'),
 	    needsubject = $('#needsubject'),
@@ -175,7 +175,7 @@
 		submitting: false
 	};
 
-	// 根据页面类型初始化必填状态
+	// 根據頁面類型初始化必填狀態
 	<!--{if $_GET['action'] == 'reply'}-->
 	state.needsubject = true;
 	<!--{elseif $_GET['action'] == 'edit'}-->
@@ -183,7 +183,7 @@
 	state.needmessage = true;
 	<!--{/if}-->
 
-	// 统一按钮状态控制
+	// 統一按鈕狀態控制
 	function updateButton() {
 		if (state.submitting) {
 			btn.attr('data-disabled', 'true').removeClass('btn_pn_blue').addClass('btn_pn_grey');
@@ -200,7 +200,7 @@
 		return !el.length || $.trim(el.val() || '') === '';
 	}
 
-	// 输入防抖
+	// 輸入防彈跳
 	var subjectTimer = null,
 	    messageTimer = null;
 
@@ -226,10 +226,10 @@
 		messageTimer = setTimeout(checkMessage, 150);
 	});
 
-	// 初始化按钮状态
+	// 初始化按鈕狀態
 	updateButton();
 
-	// 重构数据提交流程
+	// 重構資料送出流程
 	btn.on('click', function(e) {
 		e.preventDefault();
 
@@ -245,7 +245,7 @@
 		post_content = `{$postinfo['content']}`;
 		<!--{/if}-->
 
-		// 异步保存编辑器内容，等待完成后再继续提交
+		// 非同步儲存編輯器內容，等待完成後再繼續送出
 		var savePromise = (typeof saveJsonContent === 'function')
 			? saveJsonContent()
 			: Promise.resolve();
@@ -265,12 +265,12 @@
 
 			continueSubmit();
 		}).catch(function(error) {
-			console.error('保存编辑器内容失败:', error);
+			console.error('儲存編輯器內容失敗：', error);
 			popup.open('{lang networkerror}', 'alert');
 			return false;
 		});
 
-		return false; // 阻止同步继续执行，等待 Promise 完成
+		return false; // 阻止同步繼續執行，等待 Promise 完成
 		<!--{else}-->
 		continueSubmit();
 		<!--{/if}-->
@@ -314,7 +314,7 @@
 
 			popup.open(msg);
 
-			// 页面跳转控制：解析响应中的 location.href 跳转脚本
+			// 頁面跳轉控制：解析響應中的 location.href 跳轉腳本
 			var redirectMatch = msg && msg.match(/location\.href\s*=\s*['"]([^'"]+)['"]/i);
 			if (redirectMatch && redirectMatch[1]) {
 				setTimeout(function() {

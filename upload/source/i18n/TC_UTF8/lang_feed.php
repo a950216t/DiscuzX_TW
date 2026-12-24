@@ -13,8 +13,8 @@ if(!defined('IN_DISCUZ')) {
 $lang =
 	[
 
-	'feed_blog_password' => '{actor} 發表了新加密日誌 {subject}',
-	'feed_blog_title' => '{actor} 發表了新日誌',
+	'feed_blog_password' => '{actor} 發表了新加密網誌 {subject}',
+	'feed_blog_title' => '{actor} 發表了新網誌',
 	'feed_blog_body' => '<b>{subject}</b><br />{summary}',
 	'feed_album_title' => '{actor} 更新了相簿',
 	'feed_album_body' => '<b>{album}</b><br />共 {picnum} 張圖片',
@@ -26,7 +26,7 @@ $lang =
 
 	'feed_comment_space' => '{actor} 在 {touser} 的留言板留了言',
 	'feed_comment_image' => '{actor} 評論了 {touser} 的圖片',
-	'feed_comment_blog' => '{actor} 評論了 {touser} 的日誌 {blog}',
+	'feed_comment_blog' => '{actor} 評論了 {touser} 的網誌 {blog}',
 	'feed_comment_poll' => '{actor} 評論了 {touser} 的投票 {poll}',
 	'feed_comment_event' => '{actor} 在 {touser} 組織的活動 {event} 中留言了',
 	'feed_comment_share' => '{actor} 對 {touser} 分享的 {share} 發表了評論',
@@ -34,13 +34,13 @@ $lang =
 	'feed_showcredit' => '{actor} 贈送給 {fusername} 競價積分 {credit} 個，幫助好友提升在<a href="misc.php?mod=ranklist&type=member" target="_blank">競價排行榜</a>中的名次',
 	'feed_showcredit_self' => '{actor} 增加競價積分 {credit} 個，提升自己在<a href="misc.php?mod=ranklist&type=member" target="_blank">競價排行榜</a>中的名次',
 	'feed_doing_title' => '{actor}：{message}',
-	'feed_friend_title' => '{actor} 和 {touser} 成爲了好友',
+	'feed_friend_title' => '{actor} 和 {touser} 成為了好友',
 
 
-	'feed_click_blog' => '{actor} 送了一個“{click}”給 {touser} 的日誌 {subject}',
-	'feed_click_thread' => '{actor} 送了一個“{click}”給 {touser} 的話題 {subject}',
-	'feed_click_pic' => '{actor} 送了一個“{click}”給 {touser} 的圖片',
-	'feed_click_article' => '{actor} 送了一個“{click}”給 {touser} 的文章 {subject}',
+	'feed_click_blog' => '{actor} 送了一個「{click}」給 {touser} 的網誌 {subject}',
+	'feed_click_thread' => '{actor} 送了一個「{click}」給 {touser} 的話題 {subject}',
+	'feed_click_pic' => '{actor} 送了一個「{click}」給 {touser} 的圖片',
+	'feed_click_article' => '{actor} 送了一個「{click}」給 {touser} 的文章 {subject}',
 
 
 	'feed_task' => '{actor} 完成了有獎任務 {task}',
@@ -49,16 +49,16 @@ $lang =
 	'feed_profile_update_base' => '{actor} 更新了自己的基本資料',
 	'feed_profile_update_contact' => '{actor} 更新了自己的聯繫方式',
 	'feed_profile_update_edu' => '{actor} 更新了自己的教育情況',
-	'feed_profile_update_work' => '{actor} 更新了自己的工作資訊',
-	'feed_profile_update_info' => '{actor} 更新了自己的個人資訊',
-	'feed_profile_update_bbs' => '{actor} 更新了自己的論壇資訊',
-	'feed_profile_update_verify' => '{actor} 更新了自己的認證資訊',
+	'feed_profile_update_work' => '{actor} 更新了自己的工作資料',
+	'feed_profile_update_info' => '{actor} 更新了自己的個人資料',
+	'feed_profile_update_bbs' => '{actor} 更新了自己的論壇資料',
+	'feed_profile_update_verify' => '{actor} 更新了自己的認證資料',
 
 	'feed_add_attachsize' => '{actor} 用 {credit} 個積分兌換了 {size} 附件空間，可以上傳更多的圖片啦(<a href="home.php?mod=spacecp&ac=credit&op=addsize">我也來兌換</a>)',
 
-	'feed_invite' => '{actor} 發起邀請，和 {username} 成爲了好友',
+	'feed_invite' => '{actor} 發起邀請，和 {username} 成為了好友',
 
-	'magicuse_thunder_announce_title' => '<strong>{username} 發出了“雷鳴之聲”</strong>',
+	'magicuse_thunder_announce_title' => '<strong>{username} 發出了「雷鳴之聲」</strong>',
 	'magicuse_thunder_announce_body' => '大家好，我上線啦<br /><a href="home.php?mod=space&uid={uid}" target="_blank">歡迎來我家串個門</a>',
 
 

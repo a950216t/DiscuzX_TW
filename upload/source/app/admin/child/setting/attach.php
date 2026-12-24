@@ -61,7 +61,7 @@ if(submitcheck('settingsubmit')) {
 	$settingnew['oss']['oss_subtype'] = $subValue;
 
 	if($settingnew['allowattachurl'] && !in_array($_G['config']['download']['readmod'], [1, 4])) {
-		// 如需附件URL地址、媒体附件播放，需选择支持Range参数的读取模式1或4，其他模式会导致部分浏览器下视频播放异常
+		// 如需附件 URL 位址、媒體附件播放，需選擇支援 Range 參數的讀取模式 1 或 4，其他模式會導致部分瀏覽器下影片播放異常
 		cpmsg('attach_readmod_error', '', 'error');
 	}
 	$settingnew['thumbwidth'] = intval($settingnew['thumbwidth']) > 0 ? intval($settingnew['thumbwidth']) : 200;

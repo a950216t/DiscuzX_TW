@@ -19,7 +19,7 @@ if($do == 'list') {
 
 	$adminscript = preg_replace('#\?platform=\w+#', '', ADMINSCRIPT);
 	$platformlist = table_common_admincp_menu_platform::t()->fetch_all_data();
-	// system 固定置顶，与其 displayorder 无关
+	// system 固定置頂，與其 displayorder 無關
 	if(isset($platformlist['system'])) {
 		$system = $platformlist['system'];
 		unset($platformlist['system']);
@@ -91,8 +91,8 @@ if($do == 'list') {
 				['displayorder' => $_GET['displayorder'][$menuData['platform']] ?? 0]);
 		}
 
-		// 以平台表为准重建缓存：旧写法从 $_G['cache']['admin']['platform'] 逐项回填，
-		// 缓存里缺的平台会被写成 NULL 并 savecache，导致右上角「全部应用」出现空白入口
+		// 以平台表為準重建快取：舊寫法從 $_G['cache']['admin']['platform'] 逐項回填，
+		// 快取裡缺的平台會被寫成 NULL 並 savecache，導致右上角「全部應用」出現空白入口
 		menu::platform_refresh();
 	}
 

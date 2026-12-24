@@ -234,11 +234,11 @@ if(!submitcheck('topicsubmit', 0, $seccodecheck, $secqaacheck)) {
 
 	$params['typeexpiration'] = getgpc('typeexpiration');
 
-	// 原创声明 0未声明、1声明原创、-1非原创
+	// 原創聲明 0 未聲明、1 聲明原創、-1 非原創
 	if(!empty($original)) {
 		$params['original'] = $original;
 	}
-	// 文章来源
+	// 文章來源
 	if(!empty($source)) {
 		$params['source'] = $source;
 	}
@@ -262,7 +262,7 @@ if(!submitcheck('topicsubmit', 0, $seccodecheck, $secqaacheck)) {
 	$params['geoloc'] = diconv(getgpc('geoloc'), 'UTF-8');
 
 
-	// 开始处理json编辑器内容中的图片、视频等附件
+	// 開始處理 json 編輯器內容中的圖片、影片等附件
 	if(is_valid_non_empty_json($params['content'], true)) {
 		$blocksData = json_decode($params['content'], true);
 
@@ -294,7 +294,7 @@ if(!submitcheck('topicsubmit', 0, $seccodecheck, $secqaacheck)) {
 			}
 		}
 	}
-	// 结束处理json编辑器内容中的图片、视频等附件
+	// 結束處理 json 編輯器內容中的圖片、影片等附件
 
 
 	if(getgpc('rushreply')) {

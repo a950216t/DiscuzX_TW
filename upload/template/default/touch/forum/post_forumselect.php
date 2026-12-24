@@ -48,7 +48,7 @@
 	if(document.getElementById('commonforum')) {
 		switchforums(document.getElementById('commonforum'), 1, 'common');
 	} else {
-		// 如果没有常用版块，尝试切换到第一个可用版块
+		// 如果沒有常用版區，嘗試切換到第一個可用版區
 		var firstLink = document.querySelector('#block_group a');
 		if(firstLink) {
 			var fid = firstLink.getAttribute('onclick').match(/\d+/)[0];
@@ -77,7 +77,7 @@
 			}
 			document.getElementById('block_forum').innerHTML = '<div class="forum-level-title">{lang choose_please}{lang forum}</div>' + s;
 			document.getElementById('block_subforum').innerHTML = '<div class="forum-level-title">{lang choose_please}{lang forum_subforums}</div>';
-			// 当block为1时，隐藏block_subforum
+			// 當 block 為 1 時，隱藏 block_subforum
 			document.getElementById('block_subforum').style.display = 'none';
 			switchforum = switchsubforum = '';
 			selectfid = 0;
@@ -92,7 +92,7 @@
 					s += '<p><a href="javascript:;" ondblclick="locationforums(3, ' + fid + ')" onclick="switchforums(this, 3, ' + fid + ')">' + lis[i].innerHTML + '</a></p>';
 				}
 				document.getElementById('block_subforum').innerHTML = '<div class="forum-level-title">{lang choose_please}{lang forum_subforums}</div>' + s;
-				// 如果子版块内容不为空，则显示block_subforum，否则隐藏
+				// 如果子版區內容不為空，則顯示 block_subforum，否則隱藏
 				if(s.trim() !== '') {
 					document.getElementById('block_subforum').style.display = 'block';
 				} else {

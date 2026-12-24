@@ -35,9 +35,9 @@ function userlogin($username, $password, $questionid, $answer, $loginfield = 'us
 		} elseif(isemail($username)) {
 			$return['ucresult'] = uc_user_login($username, $password, 2, 1, $questionid, $answer, $ip, 1);
 		}
-		// 纯数字既可能是 UID 也可能是手机号：按 UID 登录失败后再按手机号登录
+		// 純數字既可能是 UID 也可能是手機號碼：按 UID 登入失敗後再按手機號碼登入
 		if($return['ucresult'][0] <= 0 && $return['ucresult'][0] != -3 && preg_match('/^(\d{1,12}|\d{1,3}-\d{1,12})$/', $username) && getglobal('setting/secmobilelogin')) {
-			// 不覆盖 $username，下面按用户名登录时仍用用户输入的原文
+			// 不覆蓋 $username，下面按會員名稱登入時仍用會員輸入的原文
 			$mobile = !str_contains($username, '-') ? (getglobal('setting/smsdefaultcc').'-'.$username) : $username;
 			$return['ucresult'] = uc_user_login($mobile, $password, 4, 1, $questionid, $answer, $ip, 1);
 		}

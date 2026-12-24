@@ -5,36 +5,36 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /*
- * 主题列表可自定义的细胞模板
- * 模板调用方法：{cells forum/portal/threadlist threadlist}
+ * 主題清單可自訂的細胞模板
+ * 模板呼叫方法：{cells forum/portal/threadlist threadlist}
  *
- * PHP 部分准备的数据：
+ * PHP 部分準備的資料：
  *
  * $threadlist = C::t('forum_thread')->fetch_all_search($filterarr, 0, 0, $_G['tpp'], $_order, '');
  */
 class forum_portal_threadlist {
 
-	public static $name = '主题列表';
+	public static $name = '主題清單';
 	public static $useage = '{cells threadlist threadlist}';
 	public static $cellList = array(
-		'forum/threadlist/loop_start' => '循环体开始 (必须包含)',
-		'forum/threadlist/loop_end' => '循环体结束 (必须包含)',
-		'forum/threadlist/subject' => '标题 (必须包含)',
-		'forum/threadlist/url' => '主题 URL',
-		'forum/threadlist/folder_class' => '标题样式',
-		'forum/threadlist/icon' => '图标',
-		'forum/threadlist/forum_name' => '版块或分类',
-		'forum/threadlist/message' => '简介',
-		'forum/threadlist/image' => '图片列表',
+		'forum/threadlist/loop_start' => '循環體開始（必須包含）',
+		'forum/threadlist/loop_end' => '循環體結束（必須包含）',
+		'forum/threadlist/subject' => '標題（必須包含）',
+		'forum/threadlist/url' => '主題 URL',
+		'forum/threadlist/folder_class' => '標題樣式',
+		'forum/threadlist/icon' => '圖示',
+		'forum/threadlist/forum_name' => '版區或分類',
+		'forum/threadlist/message' => '簡介',
+		'forum/threadlist/image' => '圖片清單',
 		'forum/threadlist/author' => '作者',
-		'forum/threadlist/author_avatar' => '作者头像',
-		'forum/threadlist/dateline' => '发布时间',
-		'forum/threadlist/replies' => '回复数',
-		'forum/threadlist/views' => '查看数',
-		'forum/threadlist/lastposter' => '最后回帖人',
-		'forum/threadlist/lastpost' => '最后回复时间',
-		'forum/threadlist/page' => '翻页',
-		'forum/threadlist/nextpage' => '继续加载',
+		'forum/threadlist/author_avatar' => '作者頭像',
+		'forum/threadlist/dateline' => '發佈時間',
+		'forum/threadlist/replies' => '回覆數',
+		'forum/threadlist/views' => '檢視數',
+		'forum/threadlist/lastposter' => '最後回文人',
+		'forum/threadlist/lastpost' => '最後回覆時間',
+		'forum/threadlist/page' => '翻頁',
+		'forum/threadlist/nextpage' => '繼續載入',
 	);
 	public static $requireList = array(
 		'forum/threadlist/loop_start',

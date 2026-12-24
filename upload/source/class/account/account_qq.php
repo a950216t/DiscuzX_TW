@@ -68,7 +68,7 @@ class account_qq extends account_base {
 		$param = $paramBase;
 		$account = new account($param);
 		$account->userBind($uid);
-		// 注册时同步头像
+		// 註冊時同步頭像
 		$avatarRegisterAuto = $account->getSwitch('avatarRegisterAuto');
 		if(in_array('qq', $avatarRegisterAuto)) {
 			if($uid && $_G['cookie']['accountHeadImg']) {
@@ -98,7 +98,7 @@ class account_qq extends account_base {
 		global $_G;
 		$account = new account();
 
-		// state 校验（防 CSRF）
+		// state 校驗（防 CSRF）
 		$state = $_GET['state'] ?? '';
 		$cookieState = $_G['cookie']['qq_state'] ?? '';
 		if(!$state || !$cookieState || $state !== $cookieState) {
@@ -116,7 +116,7 @@ class account_qq extends account_base {
 			account_base::error_logger('qq login failed: empty openid');
 			dheader('Location: '.(!empty($_G['cookie']['qq_referer']) ? $_G['cookie']['qq_referer'] : $_G['siteurl']), true, 302);
 		}
-		//获取访问用户身份
+		//取得瀏覽會員身份
 		$userInfo = $user->getAuthUser($openid);
 		if(!$userInfo) {
 			account_base::error_logger('qq login failed: empty userinfo');
@@ -131,7 +131,7 @@ class account_qq extends account_base {
 					showmessage('account_bind_exists');
 				}
 				$account->userBind($_G['uid'], $paramBase);
-				// 绑定时同步头像
+				// 綁定時同步頭像
 				$avatarBindAuto = $account->getSwitch('avatarBindAuto');
 				if(in_array('qq', $avatarBindAuto)) {
 					if($_G['uid'] && $userInfo['figureurl_2']) {
@@ -181,7 +181,7 @@ class account_qq extends account_base {
 				}
 				showmessage($msg);
 			}
-			// 注册时同步头像
+			// 註冊時同步頭像
 			$avatarRegisterAuto = $account->getSwitch('avatarRegisterAuto');
 			if(in_array('qq', $avatarRegisterAuto)) {
 				if($_G['uid'] && $userInfo['figureurl_2']) {
@@ -207,7 +207,7 @@ class account_qq extends account_base {
 				showmessage('account_bind_other_exists', (!empty($_G['cookie']['qq_referer']) ? $_G['cookie']['qq_referer'] : $_G['siteurl']));
 			} else {
 				$account->userLogin();
-				// 登录时同步头像
+				// 登入時同步頭像
 				$avatarLoginAuto = $account->getSwitch('avatarLoginAuto');
 				if(in_array('qq', $avatarLoginAuto)) {
 					if($_G['uid'] && $userInfo['figureurl_2']) {

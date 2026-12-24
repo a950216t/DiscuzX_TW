@@ -35,7 +35,7 @@ if($op == 'add') {
 	if(empty($followuser)) {
 		showmessage('space_does_not_exist');
 	}
-	// 允许单个用户屏蔽所有人收听 Ta
+	// 允許單個會員禁止所有人收聽 Ta
 	$fields = table_common_member_field_home::t()->fetch($followuid);
 	if(!$fields['allowasfollow']) {
 		showmessage('follow_other_unfollow');

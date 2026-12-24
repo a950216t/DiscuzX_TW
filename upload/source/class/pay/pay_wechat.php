@@ -170,7 +170,7 @@ class pay_wechat extends pay_base {
 		}
 		$public_key = $this->v3_wechat_public_key($serial);
 		if(!$public_key) {
-			// 序列号未匹配到验签公钥：把本地缓存的证书序列号一并带出，便于直接判断是证书轮换还是公钥模式未配置
+			// 序列號未匹配到驗簽公鑰：把本機快取的憑證序列號一併帶出，便於直接判斷是憑證輪換還是公鑰模式未設定
 			return [
 				'code' => 50001,
 				'data' => $json,
@@ -187,7 +187,7 @@ class pay_wechat extends pay_base {
 			return ['code' => 50008, 'data' => $json, 'serial' => $serial];
 		}
 		if($resource['event_type'] != 'TRANSACTION.SUCCESS') {
-			// 非支付成功事件（如退款结果通知）不属于本接口处理范围，但仍需应答成功
+			// 非支付成功事件（如退款結果通知）不屬於本介面處理範圍，但仍需應答成功
 			return ['code' => 200, 'data' => '', 'ignored' => true, 'event_type' => $resource['event_type']];
 		}
 		$resource = $resource['resource'] ?? [];
@@ -199,7 +199,7 @@ class pay_wechat extends pay_base {
 	}
 
 	/**
-	 * 按 Wechatpay-Serial 取验签公钥：优先「微信支付公钥」，其次平台证书（序列号未命中时自动刷新）
+	 * 按 Wechatpay-Serial 取驗簽公鑰：優先「微信支付公鑰」，其次平台憑證（序列號未命中時自動重新整理）
 	 */
 	private function v3_wechat_public_key($serial) {
 		$serial = strtoupper(trim($serial));
@@ -229,7 +229,7 @@ class pay_wechat extends pay_base {
 		if(!empty($certificates[$serial])) {
 			return $certificates[$serial];
 		}
-		// 序列号大小写/前导 0 差异的兜底匹配
+		// 序列號大小寫/前導 0 差異的兜底匹配
 		$normalized = strtoupper(ltrim($serial, '0'));
 		foreach($certificates as $k => $v) {
 			if(strtoupper(ltrim($k, '0')) === $normalized) {
@@ -240,7 +240,7 @@ class pay_wechat extends pay_base {
 	}
 
 	/**
-	 * 刷新微信支付平台证书（每小时最多一次，避免平台证书不可用时被回调反复触发）
+	 * 重新整理微信支付平台憑證（每小時最多一次，避免平台憑證不可用時被回呼反復觸發）
 	 */
 	private function v3_wechat_certificates_refresh() {
 		$lasttime = intval($this->settings['v3_certificates_time'] ?? 0);
@@ -268,7 +268,7 @@ class pay_wechat extends pay_base {
 			return '';
 		}
 		if(!str_contains($pem, '-----BEGIN')) {
-			// 允许只粘贴 base64 主体
+			// 允許只貼上 base64 主體
 			$body = preg_replace('/\s+/', '', $pem);
 			if($body === '') {
 				return '';
@@ -304,7 +304,7 @@ class pay_wechat extends pay_base {
 				$list[$serial_no] = $data;
 			}
 		}
-		// response 仅在拉取失败时回传原始应答，便于日志定位（如商户号使用「微信支付公钥」模式时该接口不可用）
+		// response 僅在拉取失敗時回傳原始應答，便於日誌定位（如商戶號使用「微信支付公鑰」模式時該介面不可用）
 		return ['code' => 200, 'data' => $list, 'response' => $list ? '' : substr((string)$raw, 0, 300)];
 	}
 
@@ -594,7 +594,7 @@ class pay_wechat extends pay_base {
 	}
 
 	private function v3_wechat_jsapi_authorization($data) {
-		// APIv3 JSAPI 调起支付签名串：每行（含最后一样）都必须以 \n 结尾
+		// APIv3 JSAPI 調起支付簽名串：每行（含最後一樣）都必須以 \n 結尾
 		$message = $data['appId']."\n".$data['timeStamp']."\n".$data['nonceStr']."\n".$data['package']."\n";
 		openssl_sign($message, $sign, $this->settings['v3_private_key'], 'sha256WithRSAEncryption');
 		$sign = base64_encode($sign);
@@ -671,7 +671,7 @@ class pay_wechat extends pay_base {
 			'Authorization' => 'WECHATPAY2-SHA256-RSA2048 '.$this->v3_wechat_authorization($api, $method, $json)
 		];
 		if(!empty($this->settings['v3_public_key_id'])) {
-			// 微信支付公钥模式下，请求需要带上公钥 ID
+			// 微信支付公鑰模式下，請求需要帶上公鑰 ID
 			$header['Wechatpay-Serial'] = $this->settings['v3_public_key_id'];
 		}
 		$client = filesock::open([

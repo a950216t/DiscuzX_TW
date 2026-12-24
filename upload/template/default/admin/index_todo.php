@@ -7,7 +7,7 @@
 		{lang home_todo}
 	</div>
 	<div class="boxbody">
-		<!-- 待办统计汇总 -->
+		<!-- 待辦統計匯總 -->
 		<!--{if $totalcount}-->
 		<div class="todo-summary">
 			<div class="todo-stat-item">
@@ -28,7 +28,7 @@
 		</div>
 		<!--{/if}-->
 
-		<!-- 用户审核 -->
+		<!-- 會員審核 -->
 		<!--{if $membersmod}-->
 		<div class="todo-section todo-section-users">
 			<div class="section-title">
@@ -46,7 +46,7 @@
 		</div>
 		<!--{/if}-->
 
-		<!-- 内容审核 -->
+		<!-- 內容審核 -->
 		<!--{if $threadsmod || $postsmod || $blogsmod || $doingsmod || $picturesmod || $sharesmod || $commentsmod || $articlesmod || $articlecommentsmod || $topiccommentsmod}-->
 		<div class="todo-section todo-section-content">
 			<div class="section-title">
@@ -138,7 +138,7 @@
 		</div>
 		<!--{/if}-->
 
-		<!-- 其他待办 -->
+		<!-- 其他待辦 -->
 		<!--{if $medalsmod || $groupmod || $reportcount || $threadsdel || !empty($verify) || $errcredits}-->
 		<div class="todo-section todo-section-other">
 			<div class="section-title">

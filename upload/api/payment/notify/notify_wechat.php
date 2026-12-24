@@ -9,7 +9,7 @@
 const IN_API = true;
 const CURSCRIPT = 'api';
 const DISABLEXSSCHECK = true;
-// 第三方服务器异步通知：不做 IP 白名单/禁止访问时段/计划任务等面向访客的检查
+// 第三方伺服器非同步通知：不做 IP 白名單/禁止瀏覽時段/排程任務等面向訪客的檢查
 const DISABLEDEFENSE = true;
 
 require '../../../source/class/class_core.php';
@@ -28,7 +28,7 @@ if(!empty($_SERVER['HTTP_WECHATPAY_SIGNATURE'])) {
 	// APIv3
 	$result = $payment->v3_wechat_sign_verify();
 	if($result['code'] != 200) {
-		// 50000 参数不完整 / 50001 验签失败（含序列号未匹配到公钥）/ 50006 解密失败 / 50008 报文格式错误
+		// 50000 參數不完整 / 50001 驗簽失敗（含序列號未匹配到公鑰）/ 50006 解密失敗 / 50008 報文格式錯誤
 		payment::notifylog('wechat', 0, $result['code'], '', [
 			'api' => 'v3',
 			'serial' => $result['serial'] ?? '',
@@ -79,7 +79,7 @@ if(!empty($_SERVER['HTTP_WECHATPAY_SIGNATURE'])) {
 			exit();
 		}
 	} else {
-		// 50000 参数不完整 / 50001 验签失败 / 50007 业务结果非 SUCCESS / 50008 返回码非 SUCCESS
+		// 50000 參數不完整 / 50001 驗簽失敗 / 50007 業務結果非 SUCCESS / 50008 回傳碼非 SUCCESS
 		$logdata = $result['data'] ?? [];
 		payment::notifylog('wechat', 0, $result['code'] ?? 50000, is_array($logdata) ? ($logdata['out_trade_no'] ?? '') : '', [
 			'api' => 'v2',

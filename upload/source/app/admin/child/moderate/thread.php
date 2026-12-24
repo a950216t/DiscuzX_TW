@@ -95,7 +95,7 @@ if(!submitcheck('modsubmit') && !$_GET['fast']) {
 	loadcache('forums');
 	require_once libfile('function/misc');
 	foreach($threadlist as $thread) {
-		//修正数据：帖子已经通过，却仍然显示在待审核列表
+		//修正資料：文章已經透過，卻仍然顯示在待審核清單
 		if($thread['displayorder'] >= 0) {
 			updatemoderate('tid', $thread['tid'], 2);
 			continue;
@@ -284,7 +284,7 @@ if(!submitcheck('modsubmit') && !$_GET['fast']) {
 		$forums = [];
 
 		$tids = $authoridarray = $moderatedthread = [];
-		$firsttime_validatethread = [];//首次审核通过帖子
+		$firsttime_validatethread = [];//首次審核透過文章
 		$uids = [];
 		foreach(table_forum_thread::t()->fetch_all_by_tid_fid($moderation['validate'], $fidadd['fids']) as $thread) {
 			if($thread['displayorder'] != -2 && $thread['displayorder'] != -3) {
@@ -316,14 +316,14 @@ if(!submitcheck('modsubmit') && !$_GET['fast']) {
 				];
 			}
 		}
-		if($firsttime_validatethread) {//首次审核通过,发布动态
+		if($firsttime_validatethread) {//首次審核透過，發布動態
 			require_once libfile('function/post');
 			require_once libfile('function/feed');
-			$forumsinfo = table_forum_forum::t()->fetch_all_info_by_fids($forums);//需要allowfeed信息,允许推送动态,默认推送广播
+			$forumsinfo = table_forum_forum::t()->fetch_all_info_by_fids($forums);//需要 allowfeed 資訊，允許推送動態，預設推送廣播
 			$users = [];
 			foreach($uids as $uid) {
 				$space = ['uid' => $uid];
-				space_merge($space, 'field_home');//需要['privacy']['feed']['newthread']信息
+				space_merge($space, 'field_home');//需要['privacy']['feed']['newthread']資訊
 				$users[$uid] = $space;
 			}
 			foreach($firsttime_validatethread as $thread) {

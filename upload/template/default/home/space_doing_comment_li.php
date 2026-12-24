@@ -9,7 +9,7 @@
 
 <!--{loop $list $value}-->
 	<!--{if $value['is_toggle']}-->
-	<!-- 展开/折叠按钮 -->
+	<!-- 展開/折疊按鈕 -->
 	<div id="comment_{$value['id']}_li" class="doing_comment_list cl{$value['class']}" style="{$value['style']}">
 		<div class="ptm" style="margin-left: 10px;">
 			<div>
@@ -22,7 +22,7 @@
 		</div>
 	</div>
 	<!--{else}-->
-	<!-- 普通评论 -->
+	<!-- 一般評論 -->
 	 <div id="comment_{$value['id']}_li" class="doing_list cl cl{$value['class']} <!--{if $value['is_hidden']}--> hidden-comment <!--{/if}-->" style="{$value['style']}" <!--{if $value['root_id']}--> data-root-id="{$value['root_id']}" <!--{/if}--> >
 		<div class="doing_list_item">
 			<div class="doing_avatar">
@@ -103,7 +103,7 @@
 .hidden-comment {
 	display: none;
 }
-/* 优化加载更多评论链接样式 */
+/* 優化載入更多評論連結樣式 */
 .more_comments {
 	text-align: center;
 	padding: 10px 0;
@@ -119,11 +119,11 @@
 }
 </style>
 <script>
-// 子评论展开/折叠功能
+// 子評論展開/折疊功能
 function toggle_child_comments(root_id) {
-	// 获取所有带有指定root_id的评论
+	// 取得所有帶有指定 root_id 的評論
 	var all_comments = document.querySelectorAll('[data-root-id="' + root_id + '"]');
-	// 过滤出隐藏的评论
+	// 過濾出隱藏的評論
 	var hidden_comments = [];
 	for (var i = 0; i < all_comments.length; i++) {
 		var comment = all_comments[i];
@@ -132,7 +132,7 @@ function toggle_child_comments(root_id) {
 		}
 	}
 	
-	// 获取切换按钮
+	// 取得切換按鈕
 	var toggle_btns = document.querySelectorAll('.toggle-comment-btn');
 	var toggle_btn = null;
 	for (var i = 0; i < toggle_btns.length; i++) {
@@ -150,31 +150,31 @@ function toggle_child_comments(root_id) {
 	var toggle_icon = toggle_btn.querySelector('.toggle-icon');
 	
 	if (toggle_icon.textContent === '+') {
-		// 展开评论
+		// 展開評論
 		toggle_icon.textContent = '-';
-		// 更新按钮文本
+		// 更新按鈕文字
 		var btn_text = toggle_btn.textContent;
 		btn_text = btn_text.replace('查看更多', '收起');
 		toggle_btn.innerHTML = toggle_btn.innerHTML.replace('查看更多', '收起');
-		// 显示所有隐藏的评论
+		// 顯示所有隱藏的評論
 		for (var i = 0; i < hidden_comments.length; i++) {
 			hidden_comments[i].style.display = 'block';
 		}
 	} else {
-		// 折叠评论
+		// 折疊評論
 		toggle_icon.textContent = '+';
-		// 更新按钮文本
+		// 更新按鈕文字
 		var btn_text = toggle_btn.textContent;
 		btn_text = btn_text.replace('收起', '查看更多');
 		toggle_btn.innerHTML = toggle_btn.innerHTML.replace('收起', '查看更多');
-		// 隐藏所有评论
+		// 隱藏所有評論
 		for (var i = 0; i < hidden_comments.length; i++) {
 			hidden_comments[i].style.display = 'none';
 		}
 	}
 }
 
-// 评论分页加载功能
+// 評論分頁載入功能
 function docomment_get_page(doid, key, page) {
 	var showid = key + '_' + doid;
 	var url = 'home.php?mod=spacecp&ac=doing&op=getcomment&handlekey=msg_'+doid+'&doid='+doid+'&key='+key+'&page_c='+page;

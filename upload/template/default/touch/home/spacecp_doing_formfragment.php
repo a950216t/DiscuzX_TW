@@ -1,5 +1,5 @@
 <?php exit('Access Denied');?>
-<!-- 移动端评论表单片段：仅供单条详情页内联加载（op=docomment&fragment=1），独立于弹窗 UI -->
+<!-- 行動版評論表單片段：僅供單條詳情頁內聯載入（op=docomment&fragment=1），獨立於彈窗 UI -->
 <!--{if helper_access::check_module('doing')}-->
 	<div class="doing_inline_reply" id="{$_GET['key']}_form_inner_{$doid}_{$docid}">
 		<form id="{$_GET['key']}_docommform_{$doid}_{$docid}" method="post" autocomplete="off" action="home.php?mod=spacecp&ac=doing&op=comment&doid=$doid&docid=$docid">

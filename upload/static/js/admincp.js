@@ -588,7 +588,7 @@ function perm_show_item(data) {
 	$(type + '_show').innerHTML = '';
 
 
-	// 窗口拖拽
+	// 視窗拖曳
 	const permitemMenu = $(id);
 	let isDragging = false;
 	let initialX, initialY, initialOffsetX, initialOffsetY;

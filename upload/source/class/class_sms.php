@@ -13,22 +13,22 @@ if(!defined('IN_DISCUZ')) {
 
 class sms {
 
-	// DISCUZ_CLASS_SMS_TYPE 表示宽泛业务类型, 以便区分是否需要验证
-	// 验证类短信为 0 , 通知类短信为 1
+	// DISCUZ_CLASS_SMS_TYPE 表示寬泛業務類型，以便區分是否需要驗證
+	// 驗證類簡訊為 0 , 通知類簡訊為 1
 	const DISCUZ_CLASS_SMS_TYPE_SECCODE = 0;
 	const DISCUZ_CLASS_SMS_TYPE_MESSAGE = 1;
 
-	// DISCUZ_CLASS_SMS_SRVTYPE 表示特定业务类型, 以便快速查询对应业务
-	// 系统级手机号码验证业务为 1, 系统级短消息通知业务为 2
-	// 第三方业务可设置为 0 或不低于 10000 的整数
+	// DISCUZ_CLASS_SMS_SRVTYPE 表示特定業務類型，以便快速查詢對應業務
+	// 系統級手機號碼碼驗證業務為 1, 系統級短訊息通知業務為 2
+	// 第三方業務可設定為 0 或不低於 10000 的整數
 	const DISCUZ_CLASS_SMS_SRVTYPE_OTHERSRV = 0;
 	const DISCUZ_CLASS_SMS_SRVTYPE_SECCHECK = 1;
 	const DISCUZ_CLASS_SMS_SRVTYPE_NEWSLETT = 2;
 
-	// DISCUZ_CLASS_SMS_ERROR 表示短信发送中的错误信息
-	// 当前步骤正常返回 0
-	// 发送时间短于设置返回 -1, 单号码发送次数风控规则不通过返回 -2, 万号段风控规则不通过返回 -3, 全局风控规则不通过返回 -4, 无可用网关返回 -5, 网关接口文件不存在返回 -6,
-	// 网关接口类不存在返回 -7, 短信功能已被关闭返回 -8, 短信网关私有异常返回 -9
+	// DISCUZ_CLASS_SMS_ERROR 表示簡訊傳送中的錯誤資訊
+	// 目前步驟正常回傳 0
+	// 傳送時間短於設定回傳 -1, 單號碼傳送次數風控規則不透過回傳 -2, 萬號段風控規則不透過回傳 -3, 全域風控規則不透過回傳 -4, 無可用網關回傳 -5, 網關介面檔案不存在回傳 -6,
+	// 網關介面類別不存在回傳 -7, 簡訊功能已被關閉回傳 -8, 簡訊網關私有異常回傳 -9
 	const DISCUZ_CLASS_SMS_ERROR_NOWNOERR = 0;
 	const DISCUZ_CLASS_SMS_ERROR_TIMELESS = -1;
 	const DISCUZ_CLASS_SMS_ERROR_NUMLIMIT = -2;
@@ -40,20 +40,20 @@ class sms {
 	const DISCUZ_CLASS_SMS_ERROR_SMSDISAB = -8;
 	const DISCUZ_CLASS_SMS_ERROR_SMSGWERR = -9;
 
-	// DISCUZ_CLASS_SMS_VERIFY 代表短信验证结果
-	// 未通过校验为 0, 通过校验为 1, 验证码验证超过有效验证次数则失效为 -1
+	// DISCUZ_CLASS_SMS_VERIFY 代表簡訊驗證結果
+	// 未透過校驗為 0, 透過校驗為 1, 驗證碼驗證超過有效驗證次數則失效為 -1
 	const DISCUZ_CLASS_SMS_VERIFY_FAIL = 0;
 	const DISCUZ_CLASS_SMS_VERIFY_PASS = 1;
 	const DISCUZ_CLASS_SMS_VERIFY_INVALID = -1;
 
-	// DISCUZ_CLASS_SMSGW_GWTYPE 代表网关类型
-	// 消息短信为 0 , 模板短信为 1
+	// DISCUZ_CLASS_SMSGW_GWTYPE 代表網關類型
+	// 訊息簡訊為 0 , 模板簡訊為 1
 	const DISCUZ_CLASS_SMSGW_GWTYPE_MSG = 0;
 	const DISCUZ_CLASS_SMSGW_GWTYPE_TPL = 1;
 
-	// 校验用户获取到的验证码是否正确
+	// 校驗會員取得到的驗證碼是否正確
 	public static function verify($uid, $svctype, $secmobicc, $secmobile, $seccode, $updateverify = 1) {
-		// 限制时间区间, 默认 86400 秒
+		// 限制時間區間，預設 86400 秒
 		$smstimelimit = getglobal('setting/smstimelimit');
 		$smstimelimit = $smstimelimit > 0 ? $smstimelimit : 86400;
 		$smsverifylimit = getglobal('setting/smsverifylimit');
@@ -63,7 +63,7 @@ class sms {
 		if(empty($lastsend)) {
 			return $result;
 		}
-		// 按字符串严格比较，避免数字字符串按数值比较（如 0123 与 123）
+		// 按字串嚴格比較，避免數字字串按數值比較（如 0123 與 123）
 		if((string)$seccode !== '' && hash_equals((string)$lastsend['content'], (string)$seccode) && $lastsend['verify'] < $smsverifylimit && time() - $lastsend['dateline'] < $smstimelimit) {
 			$result = self::DISCUZ_CLASS_SMS_VERIFY_PASS;
 		}
@@ -77,59 +77,59 @@ class sms {
 	}
 
 	public static function send($uid, $smstype, $svctype, $secmobicc, $secmobile, $content, $force) {
-		// 获取用户基础信息
+		// 取得會員基础資訊
 		$time = time();
 		$ip = getglobal('clientip');
 		$port = getglobal('remoteport');
 
-		// 判断短信功能是否开启、用户是否允许发送短信
+		// 判斷簡訊功能是否開啟、會員是否允許傳送簡訊
 		$check = self::check($uid, $secmobicc, $secmobile, $time, $ip, $port, $force);
 		if($check < 0) {
 			self::log($smstype, $svctype, 0, $check, $uid, $secmobicc, $secmobile, $time, $ip, $port, $content);
 			return $check;
 		}
 
-		// 获取对应的短信网关
+		// 取得對應的簡訊網關
 		$smsgw = self::smsgw($smstype, $secmobicc);
 		if($smsgw < 0) {
 			self::log($smstype, $svctype, 0, $smsgw, $uid, $secmobicc, $secmobile, $time, $ip, $port, $content);
 			return $smsgw;
 		}
 
-		// 加载网关文件进行发送
+		// 載入網關檔案進行傳送
 		$output = self::output($smsgw, $uid, $smstype, $svctype, $secmobicc, $secmobile, $content);
 		self::log($smstype, $svctype, 0, $output, $uid, $secmobicc, $secmobile, $time, $ip, $port, $content);
 		return $output;
 	}
 
 	protected static function check($uid, $secmobicc, $secmobile, $time, $ip, $port, $force) {
-		// $ip 和 $port 是为后续可能新增的基于 IP 地址的风控所做的预留
-		// 具体是否实现需要看上线之后的具体情况
+		// $ip 和 $port 是為後續可能新增的基於 IP 位址的風控所做的預留
+		// 具體是否實作需要看上線之後的具體情況
 		if(!getglobal('setting/smsstatus')) {
 			return self::DISCUZ_CLASS_SMS_ERROR_SMSDISAB;
 		}
 
 		if(!$force) {
-			// 限制时间区间, 默认 86400 秒
+			// 限制時間區間，預設 86400 秒
 			$smstimelimit = getglobal('setting/smstimelimit');
 			$smstimelimit = $smstimelimit > 0 ? $smstimelimit : 86400;
-			// 单用户/单号码短信限制时间区间内总量, 默认 5 条
+			// 單會員/單號碼簡訊限制時間區間內總量，預設 5 條
 			$smsnumlimit = getglobal('setting/smsnumlimit');
 			$smsnumlimit = $smsnumlimit > 0 ? $smsnumlimit : 5;
-			// 单用户/单号码短信时间间隔, 默认 300 秒
+			// 單會員/單號碼簡訊時間間隔，預設 300 秒
 			$smsinterval = getglobal('setting/smsinterval');
 			$smsinterval = $smsinterval > 0 ? $smsinterval : 300;
-			// 万号段短信限制时间区间内总量, 默认 20 条
+			// 萬號段簡訊限制時間區間內總量，預設 20 條
 			$smsmillimit = getglobal('setting/smsmillimit');
 			$smsmillimit = $smsmillimit > 0 ? $smsmillimit : 20;
-			// 全局短信限制时间区间内总量, 默认 1000 条
+			// 全域簡訊限制時間區間內總量，預設 1000 條
 			$smsglblimit = getglobal('setting/smsglblimit');
 			$smsglblimit = $smsglblimit > 0 ? $smsglblimit : 1000;
 
-			// 单号码/单用户风控规则
+			// 單號碼/單會員風控規則
 			$ut = table_common_smslog::t()->get_sms_by_ut($uid, $smstimelimit);
 			$mmt = table_common_smslog::t()->get_sms_by_mmt($secmobicc, $secmobile, $smstimelimit);
-			// 查询结果无序，需取时间窗口内最近一次发送时间
+			// 查詢結果無序，需取時間視窗內最近一次傳送時間
 			$utlast = $ut ? max(array_column($ut, 'dateline')) : 0;
 			$mmtlast = $mmt ? max(array_column($mmt, 'dateline')) : 0;
 			if($time - $utlast < $smsinterval || $time - $mmtlast < $smsinterval) {
@@ -139,13 +139,13 @@ class sms {
 				return self::DISCUZ_CLASS_SMS_ERROR_NUMLIMIT;
 			}
 
-			// 万号段风控规则
+			// 萬號段風控規則
 			$lastmilion = table_common_smslog::t()->count_sms_by_milions_mmt($secmobicc, $secmobile, $smstimelimit);
 			if($lastmilion > $smsmillimit) {
 				return self::DISCUZ_CLASS_SMS_ERROR_MILLIMIT;
 			}
 
-			// 全局风控规则
+			// 全域風控規則
 			$globalsend = table_common_smslog::t()->count_sms_by_time($smstimelimit);
 			if($globalsend > $smsglblimit) {
 				return self::DISCUZ_CLASS_SMS_ERROR_GLBLIMIT;

@@ -1159,7 +1159,7 @@ $data = [[
 惡意灌水
 違規內容
 文不對題
-重複發帖
+重複發文
 
 我很贊同
 精品文章
@@ -1901,7 +1901,7 @@ discuz',
 	'svalue' => '1000',
 ], [
 	'skey' => 'threadsticky',
-	'svalue' => '全局置頂,分類置頂,本版置頂',
+	'svalue' => '全域置頂,分類置頂,本版置頂',
 ], [
 	'skey' => 'thumbheight',
 	'svalue' => '300',
@@ -2171,7 +2171,7 @@ j/n/Y',
 	'svalue' => '{username}，您好，感謝您的註冊，請閱讀以下內容。',
 ], [
 	'skey' => 'welcomemsgtxt',
-	'svalue' => '尊敬的{username}，您已經註冊成爲{sitename}的會員，請您在發表言論時，遵守當地法律法規。
+	'svalue' => '尊敬的{username}，您已經註冊成為{sitename}的會員，請您在發表言論時，遵守當地法律法規。
 如果您有什麼疑問可以聯繫管理員，Email: {adminemail}。
 
 
@@ -2293,7 +2293,7 @@ j/n/Y',
 	'svalue' =>
 		[
 			'status' => '0',
-			'addtext' => '支持',
+			'addtext' => '支援',
 			'subtracttext' => '反對',
 			'defaultshow' => '1',
 			'daycount' => '0',
@@ -2306,7 +2306,7 @@ j/n/Y',
 		[
 			'portal' => '門戶',
 			'forum' => '論壇',
-			'group' => '圈子',
+			'group' => '群組',
 			'home' => '家園',
 		],
 ], [
@@ -2408,7 +2408,7 @@ j/n/Y',
 				],
 			'contact' =>
 				[
-					'title' => '聯繫方式',
+					'title' => '聯絡方式',
 					'available' => '1',
 					'displayorder' => '1',
 					'field' =>

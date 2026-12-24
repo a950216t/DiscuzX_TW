@@ -10,12 +10,12 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 	exit('Access Denied');
 }
 
-// 扫描woff文件函数
+// 掃描 woff 檔案函式
 function scan_woff_files() {
     $woff_files = array();
     $base_path = DISCUZ_ROOT;
     
-    // 检查默认电脑版模板字体文件
+    // 檢查預設電腦版範本字型檔案
     $default_pc_font = $base_path . '/static/image/common/dzicon.woff';
     if (file_exists($default_pc_font)) {
         $woff_files[] = array(
@@ -25,7 +25,7 @@ function scan_woff_files() {
         );
     }
     
-    // 检查默认手机版模板字体文件
+    // 檢查預設手機版範本字型檔案
     $default_mobile_font = $base_path . '/static/image/mobile/font/dzmicon.woff';
     if (file_exists($default_mobile_font)) {
         $woff_files[] = array(
@@ -35,13 +35,13 @@ function scan_woff_files() {
         );
     }
     
-    // 扫描模板目录
+    // 掃描範本目錄
     $template_path = $base_path . '/template';
     if (is_dir($template_path)) {
         $dir = dir($template_path);
         while (($file = $dir->read()) !== false) {
             if ($file != '.' && $file != '..' && is_dir($template_path . '/' . $file)) {
-                // 扫描每个模板目录下的woff文件
+                // 掃描每個範本目錄下的 woff 檔案
                 $template_woff_files = glob($template_path . '/' . $file . '/**/*.woff', GLOB_BRACE);
                 foreach ($template_woff_files as $woff_file) {
                     $relative_path = str_replace($base_path, '', $woff_file);
@@ -59,14 +59,14 @@ function scan_woff_files() {
     return $woff_files;
 }
 
-// 获取所有woff文件
+// 取得所有 woff 檔案
 $woff_files = scan_woff_files();
 
-// 设置页面标题
+// 設定頁面標題
 showsubmenu('misc_iconfont_title', array());
-// 显示提示信息
+// 顯示提示資訊
 showtips('misc_iconfont_tips');
-// 显示字体文件列表盒子
+// 顯示字型檔案清單盒子
 showboxheader('misc_iconfont_scanned_files');
 if (!empty($woff_files)) {
     foreach ($woff_files as $file) {
@@ -80,7 +80,7 @@ if (!empty($woff_files)) {
 }
 showboxfooter();
 
-// 显示字体文件输入表格
+// 顯示字型檔案輸入表格
 showtableheader('misc_iconfont_input');
 showtablerow('', array('class="td21"', 'class="vtop rowform"'), array(cplang('misc_iconfont_online_url'), 
 	'<input type="text" id="font-url" class="txt" style="width: 400px;" placeholder="' . cplang('misc_iconfont_online_url_tip') . '">
@@ -90,7 +90,7 @@ showtablerow('', array('class="td21"', 'class="vtop rowform"'), array(cplang('mi
 	<input type="button" class="btn" id="load-local-btn" value="' . cplang('misc_iconfont_parse_local') . '">'));
 showtablefooter();
 
-// 显示操作按钮
+// 顯示操作按鈕
 showtableheader('misc_iconfont_operation');
 showtablerow('', array('colspan="2"'), '<div class="operation-buttons" id="operation-buttons" style="display: none; margin: 15px 0;">
 	<button class="btn" id="copy-type-btn">' . cplang('misc_iconfont_copy_value') . '</button>
@@ -101,7 +101,7 @@ showtablerow('', array('colspan="2"'), '<div class="operation-buttons" id="opera
 </div>');
 showtablefooter();
 
-// 显示解析结果
+// 顯示解析結果
 showboxheader('misc_iconfont_result', '', 'id="icon-result" style="display: none; margin-top: 10px;"');
 showboxrow('', '', '<div id="icon-list" class="icon-list"></div>');
 showboxfooter();
@@ -172,10 +172,10 @@ showboxfooter();
 		background: var(--admincp-bgc);
 	}
 </style>
-<!--ttf文件解析库-->
+<!--ttf 檔案解析庫-->
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
 <script>
-	// 语言包变量
+	// 語言包變數
 	const lang = {
 		copyValue: '<?php echo cplang('misc_iconfont_copy_value'); ?>',
 		copyName: '<?php echo cplang('misc_iconfont_copy_name'); ?>',
@@ -193,7 +193,7 @@ showboxfooter();
 		copySuccess: '<?php echo cplang('misc_iconfont_copy_success'); ?>'
 	};
 	
-	// 全局变量
+	// 全域變數
 	let backgroundIndex = 0;
 	let copyType = 'value';
 	let bufferStr = null;
@@ -218,9 +218,9 @@ showboxfooter();
 	const iconResult = document.getElementById('icon-result');
 	const iconListContainer = document.getElementById('icon-list');
 	
-	// 初始化事件监听
+	// 初始化事件監聽
 	function initEventListeners() {
-		// 字体文件项点击事件
+		// 字體檔項點擊事件
 		woffFileItems.forEach(item => {
 			item.addEventListener('click', function() {
 				const path = this.getAttribute('data-path');
@@ -229,17 +229,17 @@ showboxfooter();
 			});
 		});
 		
-		// 在线链接加载
+		// 線上連結載入
 		loadUrlBtn.addEventListener('click', function() {
 			const url = fontUrlInput.value.trim();
 			if (url) {
-				loadFontFile(url, '在线字体文件');
+				loadFontFile(url, '線上字體檔');
 			} else {
 				alert(lang.pleaseInputUrl);
 			}
 		});
 		
-		// 本地文件加载
+		// 本機檔案載入
 		loadLocalBtn.addEventListener('click', function() {
 			const file = localFontInput.files[0];
 			if (file) {
@@ -249,39 +249,39 @@ showboxfooter();
 			}
 		});
 		
-		// 复制类型切换
+		// 複製類型切換
 		copyTypeBtn.addEventListener('click', function() {
 			copyType = copyType === 'value' ? 'name' : 'value';
 			this.textContent = copyType === 'value' ? lang.copyValue : lang.copyName;
 		});
 		
-		// 背景切换
+		// 背景切換
 		changeBackgroundBtn.addEventListener('click', function() {
 			backgroundIndex = (backgroundIndex + 1) % 3;
 			updateIconBackgrounds();
 		});
 		
-		// 显示所有 Unicode
+		// 顯示所有 Unicode
 		showAllBtn.addEventListener('click', function() {
 			if (bufferStr) {
 				parseIcon(bufferStr, true, /woff2/.test(currentFontUrl));
 			}
 		});
 		
-		// 重新载入
+		// 重新載入
 		reloadBtn.addEventListener('click', function() {
 			loadFontFile(currentFontUrl, currentFontName);
 		});
 		
-		// 返回文件列表
+		// 返回檔案列表
 		backBtn.addEventListener('click', function() {
 			backToFileList();
 		});
 	}
 	
-	// 加载字体文件
+	// 載入字體檔案
 	function loadFontFile(path, name) {
-		// 标记当前活动的文件项
+		// 標記當前活動的檔項
 		woffFileItems.forEach(item => {
 			item.classList.remove('active');
 			if (item.getAttribute('data-path') === path) {
@@ -292,52 +292,52 @@ showboxfooter();
 		currentFontUrl = path;
 		currentFontName = name;
 		
-		// 隐藏文件列表，显示操作按钮和结果区域
+		// 隱藏檔案清單，顯示操作按鈕和結果區域
 		operationButtons.style.display = 'block';
 		iconResult.style.display = 'block';
 		
-		// 清空之前的图标列表
+		// 清空之前的圖示清單
 			iconListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: #999;">' + lang.parsing + '</div>';
 		
-		// 判断文件类型
+		// 判斷檔案類型
 		if (/(ttf|woff2|woff|otf)/.test(path.toLowerCase())) {
-			// 字体文件
+			// 字體檔案
 			isCSS = false;
 			isSymbol = false;
 			getOnlineTTF(path);
 		} else if (path.toLowerCase().indexOf('.css') !== -1) {
-			// CSS 文件
+			// CSS 檔案
 			isCSS = true;
 			isSymbol = false;
 			getOnlineCSS(path);
 		} else if (path.toLowerCase().indexOf('.js') !== -1) {
-			// JS 文件
+			// JS 檔案
 			isCSS = false;
 			isSymbol = true;
 			getOnlineJS(path);
 		}
 	}
 	
-	// 返回文件列表
+	// 返回檔案列表
 	function backToFileList() {
-		// 清除活动状态
+		// 清除活動狀態
 		woffFileItems.forEach(item => {
 			item.classList.remove('active');
 		});
 		
-		// 隐藏操作按钮和结果区域
+		// 隱藏操作按鈕和結果區域
 		operationButtons.style.display = 'none';
 		iconResult.style.display = 'none';
 		
-		// 清空图标列表
+		// 清空圖示清單
 		iconListContainer.innerHTML = '';
 		
-		// 清空输入
+		// 清空輸入
 		fontUrlInput.value = '';
 		localFontInput.value = '';
 	}
 	
-	// ajax 请求
+	// ajax 請求
 	function ajax(options) {
 		options = options || {};
 		let xhr = new XMLHttpRequest();
@@ -360,9 +360,9 @@ showboxfooter();
 		xhr.send(null);
 	}
 	
-	// 解析在线 ttf/woff 文件
+	// 解析線上 ttf/woff 檔案
 	function getOnlineTTF(url) {
-		// 远程获取文件
+		// 遠端取得檔案
 		ajax({
 			url: url,
 			type: 'buffer',
@@ -378,25 +378,25 @@ showboxfooter();
 		setStyle(url);
 	}
 	
-	// 解析本地字体文件
+	// 解析本機字體檔案
 	function loadLocalFontFile(file) {
-		// 隐藏文件列表，显示操作按钮和结果区域
+		// 隱藏檔案清單，顯示操作按鈕和結果區域
 		operationButtons.style.display = 'block';
 		iconResult.style.display = 'block';
 		
-		// 清空之前的图标列表
+		// 清空之前的圖示清單
 		iconListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: #999;">' + lang.parsing + '</div>';
 		
 		currentFontName = file.name;
 		
-		// 解析文件内容
+		// 解析檔案內容
 		let reader = new FileReader();
 		reader.readAsArrayBuffer(file);
 		reader.onload = function(evt) {
 			parseIcon(evt.target.result, false, /woff2/.test(file.name));
 		};
 
-		// base64 编码，动态加入 @font-face
+		// base64 編碼，動態加入 @font-face
 		let readerBase64 = new FileReader();
 		readerBase64.readAsDataURL(file);
 		readerBase64.onload = function(evt) {
@@ -404,9 +404,9 @@ showboxfooter();
 		};
 	}
 	
-	// 解析 CSS 文件
+	// 解析 CSS 檔案
 	function getOnlineCSS(url) {
-		// 远程获取文件
+		// 遠端取得檔案
 		ajax({
 			url: url,
 			success: function(params) {
@@ -428,9 +428,9 @@ showboxfooter();
 		});
 	}
 	
-	// 解析 JS 文件
+	// 解析 JS 檔案
 	function getOnlineJS(url) {
-		// 远程获取文件
+		// 遠端取得檔案
 		ajax({
 			url: url,
 			success: function(params) {
@@ -455,13 +455,13 @@ showboxfooter();
 		});
 	}
 	
-	// 解析icon
+	// 解析 icon
 	function parseIcon(bufferStr, showAll, isWoff2) {
 		window.bufferStr = bufferStr;
 		iconList = [];
 		
 		try {
-			// 目前只处理woff文件，暂不支持woff2解码
+			// 目前只處理 woff 檔，暫不支援 woff2 解碼
 			if (isWoff2) {
 				alert(lang.woff2NotSupport);
 				iconListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: #ff6666;">' + lang.woff2Failed + '</div>';
@@ -472,7 +472,7 @@ showboxfooter();
 			for (let key in result.glyphs.glyphs) {
 				let item = result.glyphs.glyphs[key];
 				if (item.unicode) {
-					if (showAll && item.unicodes) { // 是否显示所有 unicodes
+					if (showAll && item.unicodes) { // 是否顯示所有 unicodes
 						let valueStr = '';
 						item.unicodes.forEach(unicode => valueStr += `&#${unicode};\n`);
 						iconList.push({
@@ -490,7 +490,7 @@ showboxfooter();
 				}
 			}
 			
-			// 转换为十六进制表示
+			// 轉換為十六進位表示
 			iconList.forEach(item => {
 				item.value = item.value.replace(/&#([^;]+);/ig, function(target, value) {
 					return `&#x${parseInt(value).toString(16)};`;
@@ -500,10 +500,10 @@ showboxfooter();
 				});
 			});
 			
-			// 显示图标
+			// 顯示圖示
 			displayIcons();
 			
-			// 显示显示所有Unicode按钮（如果有多个unicode）
+			// 顯示顯示所有 Unicode 按鈕（如果有多個 unicode）
 			showAllBtn.style.display = iconList.some(item => item.value.includes('\n')) ? 'inline-block' : 'none';
 			
 		} catch (error) {
@@ -512,21 +512,21 @@ showboxfooter();
 		}
 	}
 	
-	// 显示图标
+	// 顯示圖示
 	function displayIcons() {
 		if (iconList.length === 0) {
 			iconListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: #999;">' + lang.noIcons + '</div>';
 			return;
 		}
 		
-		// 转义HTML特殊字符
+		// 轉義 HTML 特殊字元
 		function escapeHtml(text) {
 			return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 		}
 		
 		let html = '';
 		iconList.forEach((item, index) => {
-			// 转义value中的特殊字符，确保显示unicode文本而不是直接渲染字符
+			// 轉義 value 中的特殊字元，確保顯示 unicode 文字而不是直接渲染字元
 			const escapedValue = escapeHtml(item.value);
 			html += `
 				<div class="icon-item" data-index="${index}" onclick="copyToClipboard(this)">
@@ -540,14 +540,14 @@ showboxfooter();
 		updateIconBackgrounds();
 	}
 	
-	// 更新图标背景
+	// 更新圖示背景
 	function updateIconBackgrounds() {
 		const iconItems = document.querySelectorAll('.icon-item');
 	}
 	
-	// 添加style
+	// 增加 style
 	function setStyle(url, cssFile) {
-		// 移除之前的样式
+		// 移除之前的樣式
 		const oldStyle = document.getElementById('iconfont-style');
 		if (oldStyle) {
 			document.head.removeChild(oldStyle);
@@ -574,27 +574,27 @@ showboxfooter();
 		document.head.appendChild(style);
 	}
 	
-	// 拷贝剪切板
+	// 複製剪貼簿
 	function copyToClipboard(element) {
 		const index = parseInt(element.getAttribute('data-index'));
 		const item = iconList[index];
 		const content = item[copyType];
 		
-		// 使用现代的Clipboard API
+		// 使用現代的 Clipboard API
 		if (navigator.clipboard) {
 			navigator.clipboard.writeText(content).then(function() {
 				showCopySuccess(content);
 			}).catch(function(err) {
-				// 降级方案
+				// 降級方案
 				fallbackCopyTextToClipboard(content);
 			});
 		} else {
-			// 降级方案
+			// 降級方案
 			fallbackCopyTextToClipboard(content);
 		}
 	}
 	
-	// 降级拷贝方案
+	// 降級複製方案
 	function fallbackCopyTextToClipboard(content) {
 		let textArea = document.createElement('textarea');
 		textArea.value = content;
@@ -619,9 +619,9 @@ showboxfooter();
 		document.body.removeChild(textArea);
 	}
 	
-	// 显示复制成功提示
+	// 顯示複製成功提示
 	function showCopySuccess(content) {
-		// 创建提示元素
+		// 建立提示元素
 		let tip = document.createElement('div');
 		tip.style.cssText = `
 			position: fixed;
@@ -638,7 +638,7 @@ showboxfooter();
 		tip.textContent = lang.copySuccess + content;
 		document.body.appendChild(tip);
 		
-		// 3秒后移除提示
+		// 3秒後移除提示
 		setTimeout(function() {
 			document.body.removeChild(tip);
 		}, 3000);

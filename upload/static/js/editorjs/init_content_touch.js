@@ -145,7 +145,7 @@ var editor = new EditorJS({
 	 * Enable/Disable the read only mode
 	 */
 	readOnly: false,
-	/** 启用自动对焦 */
+	/** 啟用自動對焦 */
 	autofocus: false,
 
 	/**
@@ -167,7 +167,7 @@ var editor = new EditorJS({
 	tools: main_tools,
 	/*
 	toolbar: {
-		// 这里设置需要显示的按钮
+		// 這裡設定需要顯示的按鈕
 		buttons: ['header', 'bold', 'italic', 'underline', 'strike', 'code', 'link', 'image']
 	},
 	 */
@@ -199,22 +199,22 @@ var editor = new EditorJS({
 		scheduleAutoSave();
 		var needsubject = document.getElementById("needsubject");
 		var replysubmit = document.getElementsByName("replysubmit")[0];
-		var postBtn = $('#postsubmit'); // 使用正确的选择器
+		var postBtn = $('#postsubmit'); // 使用正確的選擇器
 
-		// 检查编辑器内容是否为空
-		// 确保editor.save是一个函数
+		// 檢查編輯器內容是否為空
+		// 確保 editor.save 是一個函式
 		if (editor && typeof editor.save === 'function') {
 			editor.save().then((savedData) => {
 				var hasContent = false;
 				if (savedData && savedData.blocks && savedData.blocks.length > 0) {
-					// 检查是否有实际内容（不仅仅是空块）
+					// 檢查是否有實際內容（不僅僅是空塊）
 					hasContent = savedData.blocks.some(block => {
 						if (block.data && typeof block.data === 'object') {
-							// 对于文本块，检查文本内容
+							// 對於文字塊，檢查文字內容
 							if (block.data.text && block.data.text.trim() !== '') {
 								return true;
 							}
-							// 对于其他类型块，检查是否有数据
+							// 對於其他類型塊，檢查是否有資料
 							if (Object.keys(block.data).length > 0) {
 								return Object.values(block.data).some(val => {
 									if (val === null || val === undefined) return false;
@@ -227,17 +227,17 @@ var editor = new EditorJS({
 					});
 				}
 
-				// 同步 needmessage 的值，触发 post.php 中的 checkMessage
+				// 同步 needmessage 的值，觸發 post.php 中的 checkMessage
 				var needmessageEl = document.getElementById('needmessage');
 				if (needmessageEl) {
 					needmessageEl.value = hasContent ? '1' : '';
-					// 触发自定义事件，让 post.php 的 checkMessage 能响应
+					// 觸發自訂事件，讓 post.php 的 checkMessage 能響應
 					var event = document.createEvent('HTMLEvents');
 					event.initEvent('input', true, false);
 					needmessageEl.dispatchEvent(event);
 				}
 
-				// 根据条件设置按钮状态
+				// 根據條件設定按鈕狀態
 				var subjectHasValue = needsubject && needsubject.value && needsubject.value.trim() !== '';
 				var isReply = !!replysubmit;
 				if (hasContent && (isReply || subjectHasValue)) {
@@ -248,8 +248,8 @@ var editor = new EditorJS({
 					postBtn.attr('data-disabled', 'true');
 				}
 			}).catch((error) => {
-				console.error('检查编辑器内容时出错:', error);
-				// 出错时默认禁用按钮
+				console.error('檢查編輯器內容時發生錯誤：', error);
+				// 出錯時預設停用按鈕
 				postBtn.removeClass('btn_pn_blue').addClass('btn_pn_grey');
 				postBtn.attr('data-disabled', 'true');
 			});
@@ -265,27 +265,27 @@ if (needsubject) {
 }
 
 /**
- * 保存编辑器内容为JSON格式
- * @param {Event} [event] - 可选的事件对象
- * @param {Object} [options] - 可选配置参数
- * @param {Boolean} [options.validate=true] - 是否验证内容是否为空
- * @param {String} [options.targetElementId='content'] - 目标表单元素ID
- * @returns {Promise<Object|Boolean>} 返回保存的数据或false（当验证失败时）
+ * 儲存編輯器內容為 JSON 格式
+ * @param {Event} [event] - 可選的事件物件
+ * @param {Object} [options] - 可選設定參數
+ * @param {Boolean} [options.validate=true] - 是否驗證內容是否為空
+ * @param {String} [options.targetElementId='content'] - 目標表單元素 ID
+ * @returns {Promise<Object|Boolean>} 回傳儲存的資料或 false（當驗證失敗時）
  */
 function saveJsonContent(event, options = {}) {
-	// 默认配置
+	// 預設設定
 	const defaultOptions = {
 		validate: true,
 		targetElementId: 'content'
 	};
 
-	// 合并配置
+	// 合併設定
 	const config = Object.assign(defaultOptions, options);
 
 	return editor.save().then((savedData) => {
 		const contentElement = document.getElementById(config.targetElementId);
 
-		// 验证内容是否为空
+		// 驗證內容是否為空
 		if (config.validate && (!savedData.blocks || savedData.blocks.length === 0)) {
 			if (event && typeof event.stopPropagation === 'function') {
 				event.stopPropagation();
@@ -293,12 +293,12 @@ function saveJsonContent(event, options = {}) {
 			return false;
 		}
 
-		// 设置内容到目标元素
+		// 設定內容到目標元素
 		if (contentElement) {
 			contentElement.value = JSON.stringify(savedData);
 		}
 
-		// 触发自定义事件，方便其他页面监听
+		// 觸發自訂事件，方便其他頁面監聽
 		if (typeof CustomEvent !== 'undefined' && typeof document.dispatchEvent !== 'undefined') {
 			const saveEvent = new CustomEvent('editorContentSaved', {
 				detail: {
@@ -311,9 +311,9 @@ function saveJsonContent(event, options = {}) {
 
 		return savedData;
 	}).catch((error) => {
-		console.error('保存编辑器内容时出错:', error);
+		console.error('儲存編輯器內容時發生錯誤：', error);
 
-		// 触发错误事件
+		// 觸發錯誤事件
 		if (typeof CustomEvent !== 'undefined' && typeof document.dispatchEvent !== 'undefined') {
 			const errorEvent = new CustomEvent('editorContentSaveError', {
 				detail: {
@@ -351,7 +351,7 @@ const convertBlock = (type, data = undefined, e) => {
 	const index = editor.blocks.getCurrentBlockIndex();
 	const currentBlock = editor.blocks.getBlockByIndex(index);
 	editor.blocks.convert(currentBlock.id, type, {
-		...data, // 合并预设数据
+		...data, // 合併預設資料
 	}).then((newBlock) => {
 		//console.log("New Block:", newBlock);
 		editor.caret.setToBlock(newBlock.id, 'end');

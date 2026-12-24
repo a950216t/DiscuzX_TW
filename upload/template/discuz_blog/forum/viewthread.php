@@ -180,7 +180,7 @@
 		$sg_thread_cover = dhtmlspecialchars($sg_thread_cover);
 		
 		if (!empty($_G['forum_thread']['digest'])) {
-			$sg_thread_label = '精选';
+			$sg_thread_label = '精選';
 			$sg_thread_label_url = 'forum.php?mod=forumdisplay&fid='.$_G['fid'].'&filter=digest&digest=1';
 		} elseif (!empty($_G['forum_thread']['typeid']) && !empty($_G['forum']['threadtypes']['types'][$_G['forum_thread']['typeid']])) {
 			$sg_thread_label = strip_tags($_G['forum']['threadtypes']['types'][$_G['forum_thread']['typeid']]);
@@ -297,7 +297,7 @@
 								<span class="sg-thread-hero__author"><span class="sg-thread-hero__avatar sg-thread-hero__avatar--anonymous">匿</span><span>$_G[setting][anonymoustext]</span></span>
 							<!--{/if}-->
 							<span>$sg_thread_dateline</span>
-							<span>$_G[forum_thread][views] 阅读</span>
+							<span>$_G[forum_thread][views] 閱讀</span>
 						</div>
 					</div>
 				<!--{/if}-->

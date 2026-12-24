@@ -35,8 +35,8 @@ class hook {
 	/**
 	 * @param $data [
 	 *      [
-	 *        hookid: 嵌入点 ID
-	 *        method: [类名, 方法名]
+	 *        hookid: 嵌入點 ID
+	 *        method: [類名，方法名]
 	 *        modid: CURSCRIPT::CURMODULE
 	 *        type: 1=funcs,2=outputfuncs,3=messagefuncs
 	 *        hookType: 1=PC,2=mobile,空=所有

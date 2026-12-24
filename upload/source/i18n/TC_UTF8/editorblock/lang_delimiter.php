@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '分隔符',
-	'description' => '分隔符',
+	'name' => '分隔線',
+	'description' => '分隔線',
 ];

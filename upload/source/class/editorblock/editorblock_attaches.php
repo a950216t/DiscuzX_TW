@@ -14,13 +14,13 @@ class editorblock_attaches {
 
 	var $version = '1.3.8';
 	var $name = 'name';
-	var $available = 1; // 默认启用状态 0:不启用 1:启用
-	var $columns = 1; //  默认是否支持多列 0:不支持 1:支持
+	var $available = 1; // 預設啟用狀態 0:不啟用 1:啟用
+	var $columns = 1; //  預設是否支援多列 0:不支援 1:支援
 	var $identifier = 'attaches';
 	var $description = 'description';
 	var $filename = 'attaches';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
-	var $type = '2'; // 0:数据类型 1:图片类型 2:附件类型 3:视频类型 4:音频类型 5:文件类型
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">雲諾</a>';
+	var $type = '2'; // 0:資料類型 1:圖片類型 2:附件類型 3:影片類型 4:音訊類型 5:檔案類型
 
 	function __construct() {
 
@@ -57,7 +57,7 @@ EOF;
 	}
 
 	/*
-	 * 结构(左顶头)：
+	 * 結構（左頂頭）：
 	 * 	{
 	 * 		tools_$identifier: {
 	 * 			$identifier: {
@@ -83,8 +83,8 @@ EOF;
                 remote_attachurl: editor_remote_attachurl,
                 attachurl: editor_attachurl,
                 additionalRequestHeaders: {},
-                errorMessage: '文件上传失败，请重试',
-                buttonText: '请选择需要上传的文件',
+                errorMessage: '檔案上傳失敗，請重試',
+                buttonText: '請選擇需要上傳的檔案',
             },
             tunes: ['anchorTune', 'hideTune']
         },
@@ -93,11 +93,11 @@ EOF;
        messages: {
           tools: {
             'attaches': {
-        	  'Unsupported file type': '不支持的文件类型',
-        	  'File has exceptions': '文件存在异常',
-        	  'File size cannot exceed ': '文件大小不可超过 ',
-        	  'User group does not support uploading this type of file': '用户组不支持上传该类型的文件',
-        	  'Couldn’t upload attachment. Please try another.': '无法上传附件，请尝试另一个。',
+        	  'Unsupported file type': '不支援的檔案類型',
+        	  'File has exceptions': '檔案存在異常',
+        	  'File size cannot exceed ': '檔案大小不可超過 ',
+        	  'User group does not support uploading this type of file': '用戶組不支援上傳該類型的檔案',
+        	  'Couldn’t upload attachment. Please try another.': '無法上傳附件，請嘗試另一個。',
             }
           }
         },
@@ -303,7 +303,7 @@ EOF;
 			</div>
 			<a class="cdx-attaches__download-button" href="forum.php?mod=attachment&aid=[attach data.file.aid]" target="_self">
 				<svg t="1786936813963" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2992" width="25" height="25"><path d="M505.7 661c3.2 4.1 9.4 4.1 12.6 0l112-141.7c4.1-5.2 0.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8z" p-id="2993"></path><path d="M878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" p-id="2994"></path></svg>
-				<span class="cdx-attaches__download-button-text">下载附件</span>
+				<span class="cdx-attaches__download-button-text">下載附件</span>
 			</a>
 		</div>
 	</div>

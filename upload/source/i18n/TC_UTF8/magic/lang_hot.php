@@ -12,8 +12,8 @@ if(!defined('IN_DISCUZ')) {
 
 $lang =
 	[
-	'hot_name' => '熱點燈',
-	'hot_desc' => '把自己的日誌熱度增加站點推薦的熱點值',
-	'hot_info' => '把自己的日誌熱度增加 {num} 個熱點值',
+	'hot_name' => '熱門燈',
+	'hot_desc' => '把自己的網誌熱度增加網站推薦的熱門值',
+	'hot_info' => '把自己的網誌熱度增加 {num} 個熱門值',
 	];
 

@@ -164,9 +164,9 @@ if(!submitcheck('editsubmit')) {
 	}
 
 	showsetting('members_edit_fields', 'fieldsnew', $member['fields'], 'textarea');
-	// 用户历史资料下载 开始
+	// 會員歷史資料下載 開始
 	showsetting('members_edit_exphistory', '', '', "<a href=\"".ADMINSCRIPT."?action=members&operation=exphistory&uid={$member['uid']}\" class=\"act\">{$lang['members_edit_exphistory']}</a>");
-	// 用户历史资料下载 结束
+	// 會員歷史資料下載 結束
 
 	showsubmit('editsubmit');
 	showtablefooter();
@@ -183,10 +183,10 @@ if(!submitcheck('editsubmit')) {
 	$secmobile = $_GET['secmobilenew'];
 
 	if(!empty($secmobile) && $secmobicc === '') {
-		//安全手机号非空，区号为空时，使用默认区号
+		//安全手機號碼非空，區號為空時，使用預設區號
 		$secmobicc = $_G['setting']['smsdefaultcc'];
 	} elseif($secmobicc === '') {
-		//空字符串代表没传递这个参数，传递0时，代表清空这个数据
+		//空字串代表沒傳遞這個參數，傳遞 0 時，代表清空這個資料
 		$secmobicc = 0;
 	} elseif(!preg_match('#^(\d){1,3}$#', $secmobicc)) {
 		cpmsg('members_mobicc_illegal', '', 'error');
@@ -242,7 +242,7 @@ if(!submitcheck('editsubmit')) {
 			}
 		}
 	}
-	// 判断更多自定义字段是否符合预设结构
+	// 判斷更多自訂欄位是否符合預設結構
 	$fieldsnew = trim($_GET['fieldsnew']);
 	if(!empty($fieldsnew) && !in_array($fieldsnew, ['{}', 'null'])) {
 		$field = $_G['cache']['profilesetting']['fields'];
@@ -320,7 +320,7 @@ if(!submitcheck('editsubmit')) {
 		table_common_member_validate::t()->delete($uid);
 	}
 
-	// 将安全手机号同步给account表
+	// 將安全手機號碼同步給 account 表
 	if(!empty($secmobile)) {
 		require_once libfile('class/account');
 		if(table_common_member_account::t()->fetch_by_uid($uid, account::aType_phone)) {

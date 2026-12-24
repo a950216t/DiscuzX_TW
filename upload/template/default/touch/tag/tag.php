@@ -26,31 +26,31 @@
 </div>
 
 <script>
-	// 关键词数据 - 包含文本和权重(影响大小)
+	// 關鍵詞資料 - 包含文字和權重（影響大小）
 	const keywords = [
 		<!--{loop $tagarray $tag}-->
 		{ text: "{$tag['tagname']}", weight: {$tag['hot_score']}, url: 'misc.php?mod=tag&id={$tag['tagid']}' },
 		<!--{/loop}-->
 	];
 
-	// 颜色方案
+	// 顏色方案
 	const colors = [
 		'#0071e3', '#34c759', '#ff9500', '#ff2d55', '#5856d6',
 		'#af52de', '#ffcc00', '#5ac8fa', '#ff9500', '#32ade6'
 	];
 
-	// DOM元素引用
+	// DOM 元素參照
 	const wordcloudContainer = document.getElementById('wordcloud');
 	let animationFrameId = null;
 
-	// 优化的URL编码函数，确保特殊字符正确处理
+	// 最佳化的 URL 編碼函式，確保特殊字元正確處理
 	function encodeSpecialChars(url) {
-		// 解析URL结构
+		// 解析 URL 結構
 		let urlParts = url.split('?');
 		let baseUrl = urlParts[0];
 		let queryString = urlParts.length > 1 ? urlParts[1] : '';
 
-		// 处理查询参数
+		// 處理查詢參數
 		if (queryString) {
 			let params = queryString.split('&');
 			let encodedParams = [];
@@ -60,76 +60,76 @@
 				let key = param[0];
 				let value = param.length > 1 ? param[1] : '';
 
-				// 对参数名和值分别进行编码
+				// 對參數名和值分別進行編碼
 				encodedParams.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
 			}
 
-			// 重新组合URL
+			// 重新組合 URL
 			return baseUrl + '?' + encodedParams.join('&');
 		}
 
 		return url;
 	}
 
-	// 生成字云函数
+	// 產生字雲函式
 	function generateWordCloud() {
 		// 清空容器
 		wordcloudContainer.innerHTML = '';
 
-		// 获取容器尺寸
+		// 取得容器尺寸
 		let containerWidth = wordcloudContainer.clientWidth;
 		let containerHeight = wordcloudContainer.clientHeight;
 
-		// 创建一个数组用于存储已放置的词语位置，避免重叠
+		// 建立一個陣列用於存儲已放置的詞語位置，避免重疊
 		let placedWords = [];
 
-		// 为每个关键词创建元素
+		// 為每個關鍵詞建立元素
 		for (let i = 0; i < keywords.length; i++) {
 			let keyword = keywords[i];
 
-			// 创建链接元素
+			// 建立連結元素
 			let wordElement = document.createElement('a');
 			wordElement.className = 'word';
 			wordElement.textContent = keyword.text;
 
-			// 处理URL中的特殊字符
+			// 處理 URL 中的特殊字元
 			let encodedUrl = encodeSpecialChars(keyword.url);
 			wordElement.href = encodedUrl;
 			wordElement.target = "";
 
-			// 根据权重设置字体大小
+			// 根據權重設定字型大小
 			let fontSize = 12 + (keyword.weight / 10);
 			wordElement.style.fontSize = fontSize + 'px';
 
-			// 随机颜色
+			// 隨機顏色
 			let colorIndex = Math.floor(Math.random() * colors.length);
 			wordElement.style.color = colors[colorIndex];
 
-			// 先添加到DOM再计算尺寸
+			// 先新增到 DOM 再計算尺寸
 			wordcloudContainer.appendChild(wordElement);
 
-			// 获取词语尺寸
+			// 取得詞語尺寸
 			let wordWidth = wordElement.offsetWidth;
 			let wordHeight = wordElement.offsetHeight;
 
-			// 寻找不重叠的位置
+			// 尋找不重疊的位置
 			let positionFound = false;
 			let left, top;
 			let attempts = 0;
 
-			// 尝试最多50次寻找不重叠的位置
+			// 嘗試最多 50 次尋找不重疊的位置
 			while (!positionFound && attempts < 50) {
-				// 随机位置，但确保在容器内
+				// 隨機位置，但確保在容器內
 				left = Math.floor(Math.random() * (containerWidth - wordWidth - 40)) + 20;
 				top = Math.floor(Math.random() * (containerHeight - wordHeight - 40)) + 20;
 
-				// 检查是否与已放置的词语重叠
+				// 檢查是否與已放置的詞語重疊
 				let overlap = false;
 				for (let j = 0; j < placedWords.length; j++) {
 					let placedWord = placedWords[j];
 					let distance = Math.hypot(left - placedWord.left, top - placedWord.top);
 
-					// 距离小于两个词语尺寸之和的一半，则认为重叠
+					// 距離小於兩個詞語尺寸之和的一半，則認為重疊
 					if (distance < (wordWidth + placedWord.width) / 2) {
 						overlap = true;
 						break;
@@ -149,7 +149,7 @@
 				attempts++;
 			}
 
-			// 如果找不到不重叠的位置，仍然放置
+			// 如果找不到不重疊的位置，仍然放置
 			if (!positionFound) {
 				left = Math.floor(Math.random() * (containerWidth - wordWidth - 40)) + 20;
 				top = Math.floor(Math.random() * (containerHeight - wordHeight - 40)) + 20;
@@ -161,14 +161,14 @@
 				});
 			}
 
-			// 设置位置（使用标准变量拼接，不使用模板字符串）
+			// 設定位置（使用標準變數串接，不使用模板字串）
 			wordElement.style.left = left + 'px';
 			wordElement.style.top = top + 'px';
 
-			// 保持水平显示
+			// 保持水平顯示
 			wordElement.style.transform = 'rotate(0deg)';
 
-			// 添加出现动画
+			// 新增出現動畫
 			wordElement.style.opacity = '0';
 			wordElement.style.transform = 'rotate(0deg) scale(0.8)';
 
@@ -179,7 +179,7 @@
 		}
 	}
 
-	// 窗口大小改变时重新生成字云
+	// 視窗大小改變時重新產生字雲
 	window.addEventListener('resize', function() {
 		if (animationFrameId) {
 			cancelAnimationFrame(animationFrameId);
@@ -187,7 +187,7 @@
 		animationFrameId = requestAnimationFrame(generateWordCloud);
 	});
 
-	// 初始生成字云
+	// 初始產生字雲
 	window.addEventListener('load', generateWordCloud);
 </script>
 

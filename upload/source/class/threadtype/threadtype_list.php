@@ -11,7 +11,7 @@ if(!defined('IN_DISCUZ')) {
 }
 
 /*
-扩充设置范例：
+擴充設定範例：
 [
  {"type": "text", "field": "f1", "name": "text1", "width": 80, "maxlen": "2,4"},
  {"type": "radio", "field": "f3", "name": "radio2", "options": [{"name":"A","value":"a","default":true},{"name":"B","value":"b"}]},
@@ -23,33 +23,33 @@ if(!defined('IN_DISCUZ')) {
 
 class threadtype_list {
 
-	var $name = '自定义列表';
+	var $name = '自訂清單';
 
 	var $desc = '
 <pre>	
 [
 	{
-		"type": "类型", "field": "字段名", "name": "显示名称", "options": [
-			{"name":"显示名称","value":"值","default":"默认(bool)"}
+		"type": "類型", "field": "欄位名稱", "name": "顯示名稱", "options": [
+			{"name":"顯示名稱","value":"值","default":"預設（bool）"}
 			...
 		]
 	},
-	{"template": {"global": "全局模板", "viewthread": "帖子页模板"}}
+	{"template": {"global": "全域模板", "viewthread": "文章頁模板"}}
 	...
 ]
-type: 支持 text(文本)、radio(单选)、checkbox(复选)、select(下拉)、color(颜色)
-options: type 为 mradio、checkbox、select 时有效
-field: 字段变量名称
-name: 字段显示名称
-width: 显示宽度
-maxlen: 最大长度，type 为 text、color 有效
-mask: 星号掩码，格式“s,l”，s=起始位，l=长度，type 为 text 有效
-template: 模板中用 {字段名} 引用相应的列表字段
+type：支援 text（文字）、radio（單選）、checkbox（複選）、select（下拉）、color（顏色）
+options：type 為 mradio、checkbox、select 時有效
+field：欄位變數名稱
+name: 欄位顯示名稱
+width: 顯示寬度
+maxlen: 最大長度，type 為 text、color 有效
+mask：星號遮罩，格式「s,l」，s=起始位，l=長度，type 為 text 有效
+template: 模板中用 {欄位名} 引用相應的列表欄位
 
-【范例】
+【範例】
 [
- {"type": "text", "field": "f1", "name": "文本", "width": 80},
- {"type": "radio", "field": "f2", "name": "开关", "options": [{"name":"A","value":"a","default":true},{"name":"B","value":"b"}]},
+ {"type": "text", "field": "f1", "name": "文字", "width": 80},
+ {"type": "radio", "field": "f2", "name": "開關", "options": [{"name":"A","value":"a","default":true},{"name":"B","value":"b"}]},
  {"template": {"global": "{f1} - {f2}", "viewthread": "{f1} - {f2}<br>"}}
 ]
 

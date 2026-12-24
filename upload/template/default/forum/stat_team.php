@@ -90,7 +90,7 @@
 								<div class="stat-group-hd">
 									<!--{if $forum[type] == 'group'}--><a href="forum.php?gid=$fid" target="_blank"><!--{else}--><a href="forum.php?mod=forumdisplay&fid=$fid" target="_blank"><!--{/if}-->$forum[name]</a>
 									<span class="stat-tag">$forum[moderators] 位版主</span>
-									<!--{if $forum['inheritedmod']}--><span class="stat-tag">继承版主</span><!--{/if}-->
+									<!--{if $forum['inheritedmod']}--><span class="stat-tag">繼承版主</span><!--{/if}-->
 								</div>
 								<!--{loop $team['moderators'][$fid] $key $uid}-->
 									<div class="stat-member">

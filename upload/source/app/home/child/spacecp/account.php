@@ -162,14 +162,14 @@ if($operation == 'list') {
 			if(empty($verify)) {
 				$security_verify_tmp = $security_verify;
 				if(empty($_G['member']['secmobile'])) {
-					// 手机号为空，销毁手机验证方式
+					// 手機號碼為空，銷毀手機驗證方式
 					$secmobile_index = array_search('secmobile', $security_verify);
 					if($secmobile_index != '' && $secmobile_index >= 0) {
 						unset($security_verify[$secmobile_index]);
 					}
 				}
 				if(empty($_G['member']['email'])) {
-					// 邮箱为空，销毁邮箱验证方式
+					// 信箱為空，銷毀信箱驗證方式
 					$email_index = array_search('email', $security_verify);
 					if($email_index != '' && $email_index >= 0) {
 						unset($security_verify[$email_index]);
@@ -224,14 +224,14 @@ if($operation == 'list') {
 				if(empty($secmobseccode)) {
 					showmessage('message_secmobseccode_null_err');
 				}
-				// 短信发送前先校验安全手机号是否正确, 避免错误安全手机号送往短信网关
+				// 簡訊傳送前先校驗安全手機號碼是否正確，避免錯誤安全手機號碼送往簡訊網關
 				if(empty($secmobicc) || !preg_match('#^(\d){1,3}$#', $secmobicc)) {
 					showmessage('profile_secmobicc_illegal');
 				} else if(empty($secmobile) || !preg_match('#^(\d){1,12}$#', $secmobile)) {
 					showmessage('profile_secmobile_illegal');
 				}
 
-				// 短信验证码验证, 未通过校验为 0, 通过校验为 1, 验证码验证超过有效验证次数则失效为 -1
+				// 簡訊驗證碼驗證，未透過校驗為 0, 透過校驗為 1, 驗證碼驗證超過有效驗證次數則失效為 -1
 				$secmobseccode_verify_result = sms::verify($_G['uid'], 1, $secmobicc, $secmobile, $secmobseccode);
 				if($secmobseccode_verify_result == 0) {
 					showmessage('message_secmobseccode_verify_err');
@@ -260,12 +260,12 @@ if($operation == 'list') {
 				if(empty($seccode)) {
 					showmessage('message_seccode_null_err');
 				}
-				// 短信发送前先校验安全手机号是否正确, 避免错误安全手机号送往短信网关
+				// 簡訊傳送前先校驗安全手機號碼是否正確，避免錯誤安全手機號碼送往簡訊網關
 				if(empty($email) || !preg_match('/^[\-\.\w]+@[\.\-\w]+(\.\w+)+$/', $email)) {
 					showmessage('profile_email_illegal');
 				}
 
-				// 邮件验证码验证, 未通过校验为 0, 通过校验为 1, 验证码验证超过有效验证次数则失效为 -1
+				// 郵件驗證碼驗證，未透過校驗為 0, 透過校驗為 1, 驗證碼驗證超過有效驗證次數則失效為 -1
 				$secemailseccode_verify_result = mailcode::verify($_G['uid'], 1, $email, $seccode);
 				if($secemailseccode_verify_result == 0) {
 					showmessage('message_seccode_verify_err');
@@ -401,7 +401,7 @@ function bindmobile($secprofile) {
 		'mobile' => $secprofile['secmobile'],
 	]);
 
-	// 将安全手机号同步给account表
+	// 將安全手機號碼同步給 account 表
 	table_common_member_account::t()->insert([
 		'uid' => $_G['uid'],
 		'atype' => account::aType_phone,
@@ -438,7 +438,7 @@ function unbindmobile($secprofile) {
 		'mobile' => '',
 	]);
 
-	// 将安全手机号绑定从account表删除
+	// 將安全手機號碼綁定從 account 表刪除
 	libfile('class/account');
 	table_common_member_account::t()->delete_by_uid($_G['uid'], account::aType_phone);
 

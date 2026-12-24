@@ -140,7 +140,7 @@ $data = [[
     'stylevarid' => '27',
     'styleid' => '1',
     'variable' => 'threadtitlefont',
-    'substitute' => 'Tahoma,Helvetica,\'Microsoft Yahei\',sans-serif',
+    'substitute' => 'Tahoma,Helvetica,\'Microsoft JhengHei\',sans-serif',
   ],[
     'stylevarid' => '28',
     'styleid' => '1',
@@ -165,7 +165,7 @@ $data = [[
     'stylevarid' => '32',
     'styleid' => '1',
     'variable' => 'font',
-    'substitute' => 'Tahoma,Helvetica,\'Microsoft Yahei\',sans-serif',
+    'substitute' => 'Tahoma,Helvetica,\'Microsoft JhengHei\',sans-serif',
   ],[
     'stylevarid' => '33',
     'styleid' => '1',

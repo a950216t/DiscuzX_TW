@@ -30,18 +30,18 @@ if($_GET['action'] == 'send') {
 		$length = $setting_mail['emailcodedefaultlength'] ? $setting_mail['emailcodedefaultlength'] : 6;
 		$secemailseccode = random($length, 1);
 
-		// 验证码发送前先校验安全邮箱是否正确, 避免错误安全邮箱送往短信网关
+		// 驗證碼傳送前先校驗安全信箱是否正確，避免錯誤安全信箱送往簡訊網關
 		if(empty($email) || !preg_match('/^[\-\.\w]+@[\.\-\w]+(\.\w+)+$/', $email)) {
 			showmessage('profile_email_illegal');
 		}
 
-		// 用户 UID : $_G['uid'], 短信类型: 验证类短信, 服务类型: $svctype
-		// 邮箱: $email, 内容: $secemailseccode, 强制发送: false
+		// 會員 UID : $_G['uid'], 簡訊類型：驗證類簡訊，服務類型：$svctype
+		// 信箱：$email, 內容：$secemailseccode, 強制傳送：false
 		$result = mailcode::send($_G['uid'], 0, $svctype, $email, $secemailseccode, 0);
 
-		// 当前步骤正常返回 0
-		// 发送时间短于设置返回 -1, 单邮箱发送次数风控规则不通过返回 -2,  全局风控规则不通过返回 -4,
-		// 邮箱验证码功能已被关闭返回 -8, 邮箱验证码私有异常返回 -9
+		// 目前步驟正常回傳 0
+		// 傳送時間短於設定回傳 -1, 單信箱傳送次數風控規則不透過回傳 -2,  全域風控規則不透過回傳 -4,
+		// 信箱驗證碼功能已被關閉回傳 -8, 信箱驗證碼私有異常回傳 -9
 		if(is_string($result)) {
 			showmessage('secemailseccode_send_failure', '', [$result]);
 		} else if($result >= 0) {
@@ -56,7 +56,7 @@ if($_GET['action'] == 'send') {
 	} else {
 		$handlekey = 'sendemailseccode';
 
-		// 邮件验证码发送前先校验邮箱是否已经填写或格式是否正确
+		// 郵件驗證碼傳送前先校驗信箱是否已經填寫或格式是否正確
 		if(empty($email) || !preg_match('/^[\-\.\w]+@[\.\-\w]+(\.\w+)+$/', $email)) {
 			showmessage('profile_email_illegal');
 		}

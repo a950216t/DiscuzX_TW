@@ -63,20 +63,20 @@
 </form>
 <script type="text/javascript">
 	(function() {
-		// 获取输入框元素
+		// 取得輸入框元素
 		const amountInput = document.getElementById('amount');
-		// 获取显示金额的元素
+		// 取得顯示金額的元素
 		const desAmountElement = document.getElementById('desamount');
-		// 获取邀请码单价
+		// 取得邀請碼單價
 		const inviteCodePrice = $_G['setting']['inviteconfig']['invitecodeprice'];
 
-		// 为输入框添加 input 事件监听器
+		// 為輸入框新增 input 事件監聽器
 		amountInput.addEventListener('input', function() {
-			// 去除输入值开头的 0
+			// 去除輸入值開頭的 0
 			let amount = this.value.replace(/^0/, '');
-			// 将输入值转换为整数
+			// 將輸入值轉換為整數
 			amount = parseInt(amount, 10);
-			// 计算并更新显示的金额
+			// 計算並更新顯示的金額
 			desAmountElement.innerHTML = !isNaN(amount) ? (amount * inviteCodePrice).toFixed(2) : '0.00';
 		});
 	})();

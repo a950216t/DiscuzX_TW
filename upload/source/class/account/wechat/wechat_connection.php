@@ -12,7 +12,7 @@ if(!defined('IN_DISCUZ')) {
 
 /**
  * 微信
- * 创建连接
+ * 建立連接
  */
 class wechat_connection {
 
@@ -25,7 +25,7 @@ class wechat_connection {
 	}
 
 	/**
-	 * 获取AccessToken
+	 * 取得 AccessToken
 	 * @param $appid appid
 	 * @param $appsecret appsecret
 	 */
@@ -43,7 +43,7 @@ class wechat_connection {
 	}
 
 	/**
-	 * 更新AccessToken
+	 * 更新 AccessToken
 	 * @param $appid appid
 	 * @param $refresh_token refresh_token
 	 */
@@ -61,9 +61,9 @@ class wechat_connection {
 	}
 
 	/**
-	 * 获取存储在本地的AccessToken
-	 * @param $appid 企业ID
-	 * @param $appsecret 管理组的凭证密钥
+	 * 取得存儲在本機的 AccessToken
+	 * @param $appid 企業 ID
+	 * @param $appsecret 管理組的憑證金鑰
 	 */
 	private function getLocalAccessToken($appid = FALSE, $appsecret = FALSE, $code = FALSE) {
 		if(empty($appid) || empty($appsecret) || empty($code)) {
@@ -74,9 +74,9 @@ class wechat_connection {
 	}
 
 	/**
-	 * 从服务器上获取AccessToken
+	 * 從伺服器上取得 AccessToken
 	 * @param $appid appid
-	 * @param $appsecret 管理组的凭证密钥
+	 * @param $appsecret 管理組的憑證金鑰
 	 */
 	private function getRemoteAccessToken($appid = FALSE, $appsecret = FALSE, $code = FALSE) {
 		if(empty($appid) || empty($appsecret) || empty($code)) {
@@ -97,9 +97,9 @@ class wechat_connection {
 	}
 
 	/**
-	 * 从服务器上获取更新的AccessToken
+	 * 從伺服器上取得更新的 AccessToken
 	 * @param $appid appid
-	 * @param $appsecret 管理组的凭证密钥
+	 * @param $appsecret 管理組的憑證金鑰
 	 */
 	private function getRemoteRefreshAccessToken($appid = FALSE, $appsecret = FALSE, $refresh_token = FALSE) {
 		if(empty($appid) || empty($appsecret) || empty($refresh_token)) {

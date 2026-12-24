@@ -16,13 +16,13 @@ $lang =
 
 	'feed_thread_digest_title' => '{actor} 發表的主題 {subject} 被 {operater} 加精',
 
-	'feed_thread_highlight_title' => '{actor} 發表的主題 {subject} 被 {operater} 高亮',
+	'feed_thread_highlight_title' => '{actor} 發表的主題 {subject} 被 {operater} 醒目提示',
 
 	'feed_thread_del_title' => '{actor} 發表的主題 {subject} 被 {operater} 刪除',
 
 	'feed_thread_move_title' => '{actor} 發表的主題 {subject} 被 {operater} 移動',
 
-	'feed_thread_views_title' => '{actor} 發表的主題 {subject} 查看數超過了 {count}',
+	'feed_thread_views_title' => '{actor} 發表的主題 {subject} 點閱數超過了 {count}',
 
 	'feed_thread_replies_title' => '{actor} 發表的主題 {subject} 回覆數超過了 {count}',
 
@@ -32,25 +32,25 @@ $lang =
 
 	'feed_thread_recommend_title' => '{actor} 發表的主題 {subject} 被版主推薦',
 
-	'feed_post_rate_title' => '{actor} 在 {thread} 的回覆評分超過了{count}',
+	'feed_post_rate_title' => '{actor} 在 {thread} 的回覆評分超過了 {count}',
 
 	'feed_post_magic_title' => '{actor} 在 {thread} 的回覆被 {operater} 使用了 {magiccard}',
 
 	'feed_user_profile_title' => '{actor} 更新了自己的個人資料',
 
-	'feed_user_usergroup_title' => '{actor} 的用戶組升級爲 {usergroup}',
+	'feed_user_usergroup_title' => '{actor} 的用戶組升級為 {usergroup}',
 
 	'feed_user_credit_title' => '{actor} 的總積分達到 {count}',
 
 	'feed_user_threads_title' => '{actor} 發表的主題數達到 {count}',
 
-	'feed_user_posts_title' => '{actor} 的發帖數達到 {count}',
+	'feed_user_posts_title' => '{actor} 的發文數達到 {count}',
 
-	'feed_user_digest_title' => '{actor} 的精華帖數達到 {count}',
+	'feed_user_digest_title' => '{actor} 的精華文章數達到 {count}',
 
 	'feed_user_medal_title' => '{actor} 得到勳章 {medal} 獎勵',
 
-	'feed_announce_title' => '公告: {subject}',
+	'feed_announce_title' => '公告：{subject}',
 	'feed_announce_body' => '{message}',
 
 	'you' => '您',

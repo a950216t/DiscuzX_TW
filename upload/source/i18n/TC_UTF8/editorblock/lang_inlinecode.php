@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '行內代碼',
-	'description' => '行內代碼',
+	'name' => '行內程式碼',
+	'description' => '行內程式碼',
 ];

@@ -179,14 +179,14 @@ function authcode_numeric($string, $operation = 'DECODE', $key = '') {
 	$result = '';
 	$box = range(0, 9);
 
-	// 产生密钥簿
+	// 產生金鑰簿
 	$rndkey = [];
 	for($i = 0; $i < 10; $i++) {
 		$rndkey[$i] = ord($key[$i % $key_length]);
 	}
 
-	// 打乱密钥簿, 增加随机性
-	// 类似 AES 算法中的 SubBytes 步骤
+	// 打亂金鑰簿，增加隨機性
+	// 類似 AES 算法中的 SubBytes 步驟
 	for($j = $i = 0; $i < 10; $i++) {
 		$j = ($j + $box[$i] + $rndkey[$i]) % 10;
 		$tmp = $box[$i];
@@ -195,7 +195,7 @@ function authcode_numeric($string, $operation = 'DECODE', $key = '') {
 	}
 
 	$mask = 0;
-	// 从密钥簿得出密钥进行异或，再转成字符
+	// 從金鑰簿得出金鑰進行異或，再轉成字元
 	for($a = $j = $i = 0; $i < $string_length; $i++) {
 		$a = ($a + 1) % 10;
 		$j = ($j + $box[$a]) % 10;
@@ -212,7 +212,7 @@ function authcode_numeric($string, $operation = 'DECODE', $key = '') {
 		}
 		$result .= $v;
 	}
-	// 最后一位为校验位
+	// 最後一位為校驗位
 	if($operation == 'ENCODE') {
 		$result .= $mask % 10;
 	} elseif($mask % 10 != $check_mask) {
@@ -222,33 +222,33 @@ function authcode_numeric($string, $operation = 'DECODE', $key = '') {
 }
 
 function authcode($string, $operation = 'DECODE', $key = '', $expiry = 0, $ckey_length = 4) {
-	// 动态密钥长度, 通过动态密钥可以让相同的 string 和 key 生成不同的密文, 提高安全性
+	// 動態金鑰長度，透過動態金鑰可以讓相同的 string 和 key 產生不同的密文，提高安全性
 	$key = md5($key != '' ? $key : getglobal('authkey'));
-	// a参与加解密, b参与数据验证, c进行密文随机变换
+	// a 參與加解密，b 參與資料驗證，c 進行密文隨機變換
 	$keya = md5(substr($key, 0, 16));
 	$keyb = md5(substr($key, 16, 16));
 	$keyc = $ckey_length ? ($operation == 'DECODE' ? substr($string, 0, $ckey_length) : substr(md5(microtime()), -$ckey_length)) : '';
 
-	// 参与运算的密钥组
+	// 參與運算的金鑰組
 	$cryptkey = $keya.md5($keya.$keyc);
 	$key_length = strlen($cryptkey);
 
-	// 前 10 位用于保存时间戳验证数据有效性, 10 - 26位保存 $keyb , 解密时通过其验证数据完整性
-	// 如果是解码的话会从第 $ckey_length 位开始, 因为密文前 $ckey_length 位保存动态密匙以保证解密正确 
+	// 前 10 位用於儲存時間戳驗證資料有效性，10 - 26 位儲存 $keyb , 解密時透過其驗證資料完整性
+	// 如果是解碼的話會從第 $ckey_length 位開始，因為密文前 $ckey_length 位儲存動態密匙以確保解密正確 
 	$string = $operation == 'DECODE' ? base64_decode(substr($string, $ckey_length)) : sprintf('%010d', $expiry ? $expiry + time() : 0).substr(md5($string.$keyb), 0, 16).$string;
 	$string_length = strlen($string);
 
 	$result = '';
 	$box = range(0, 255);
 
-	// 产生密钥簿
+	// 產生金鑰簿
 	$rndkey = [];
 	for($i = 0; $i <= 255; $i++) {
 		$rndkey[$i] = ord($cryptkey[$i % $key_length]);
 	}
 
-	// 打乱密钥簿, 增加随机性
-	// 类似 AES 算法中的 SubBytes 步骤
+	// 打亂金鑰簿，增加隨機性
+	// 類似 AES 算法中的 SubBytes 步驟
 	for($j = $i = 0; $i < 256; $i++) {
 		$j = ($j + $box[$i] + $rndkey[$i]) % 256;
 		$tmp = $box[$i];
@@ -256,7 +256,7 @@ function authcode($string, $operation = 'DECODE', $key = '', $expiry = 0, $ckey_
 		$box[$j] = $tmp;
 	}
 
-	// 从密钥簿得出密钥进行异或，再转成字符 
+	// 從金鑰簿得出金鑰進行異或，再轉成字元 
 	for($a = $j = $i = 0; $i < $string_length; $i++) {
 		$a = ($a + 1) % 256;
 		$j = ($j + $box[$a]) % 256;
@@ -267,16 +267,16 @@ function authcode($string, $operation = 'DECODE', $key = '', $expiry = 0, $ckey_
 	}
 
 	if($operation == 'DECODE') {
-		// 这里按照算法对数据进行验证, 保证数据有效性和完整性
-		// $result 01 - 10 位是时间, 如果小于当前时间或为 0 则通过
-		// $result 10 - 26 位是加密时的 $keyb , 需要和入参的 $keyb 做比对
+		// 這裡按照算法對資料進行驗證，確保資料有效性和完整性
+		// $result 01 - 10 位是時間，如果小於目前時間或為 0 則透過
+		// $result 10 - 26 位是加密時的 $keyb , 需要和入參的 $keyb 做比對
 		if(((int)substr($result, 0, 10) == 0 || (int)substr($result, 0, 10) - time() > 0) && substr($result, 10, 16) === substr(md5(substr($result, 26).$keyb), 0, 16)) {
 			return substr($result, 26);
 		} else {
 			return '';
 		}
 	} else {
-		// 把动态密钥保存在密文里, 并用 base64 编码保证传输时不被破坏
+		// 把動態金鑰儲存在密文裡，並用 base64 編碼確保傳輸時不被破壞
 		return $keyc.str_replace('=', '', base64_encode($result));
 	}
 
@@ -455,7 +455,7 @@ function checkmobile() {
 	}
 	if(($v = dstrpos($useragent, $wmlbrowser_list))) {
 		$_G['mobile'] = $v;
-		return '3'; //wml版
+		return '3'; //wml 版
 	}
 	$brower = ['mozilla', 'chrome', 'safari', 'opera', 'm3gate', 'winwap', 'openwave'];
 	if(dstrpos($useragent, $brower)) return false;
@@ -590,7 +590,7 @@ function avatar($uid, $size = 'middle', $returnsrc = 0, $real = FALSE, $static =
 	$dynavt = intval($_G['setting']['dynavt']);
 
 	$ossavatar = false;
-	if(!empty($_G['setting']['ftp']['on']) && $_G['setting']['ftp']['on'] == 2 && $_G['setting']['oss']['oss_avatar']) {//企飞版
+	if(!empty($_G['setting']['ftp']['on']) && $_G['setting']['ftp']['on'] == 2 && $_G['setting']['oss']['oss_avatar']) {//企飛版
 		$avatarurl = $_G['setting']['ftp']['attachurl'].'avatar';
 		$staticavatar = 1;
 		$ossavatar = true;
@@ -838,7 +838,7 @@ function template($file, $templateid = 0, $tpldir = '', $gettplfile = 0, $primal
 			$indiy = false;
 			$_G['style']['tpldirectory'] = $tpldir ? $tpldir : (defined('TPLDIR') ? TPLDIR : '');
 			$_G['style']['prefile'] = '';
-			$diypath = DISCUZ_DATA.'./diy/'.$_G['style']['tpldirectory'].'/'; //DIY模板文件目录
+			$diypath = DISCUZ_DATA.'./diy/'.$_G['style']['tpldirectory'].'/'; //DIY 模板檔案目錄
 			$preend = '_diy_preview';
 			$_GET['preview'] = !empty($_GET['preview']) ? $_GET['preview'] : '';
 			$curtplname = $oldfile;
@@ -856,7 +856,7 @@ function template($file, $templateid = 0, $tpldir = '', $gettplfile = 0, $primal
 				$tpldir = 'data/diy/'.$_G['style']['tpldirectory'].'/';
 				!$gettplfile && $_G['style']['tplsavemod'] = $tplsavemod;
 				$curtplname = $file;
-				if(isset($_GET['diy']) && $_GET['diy'] == 'yes' || isset($_GET['diy']) && $_GET['preview'] == 'yes') { //DIY模式或预览模式下做以下判断
+				if(isset($_GET['diy']) && $_GET['diy'] == 'yes' || isset($_GET['diy']) && $_GET['preview'] == 'yes') { //DIY 模式或預覽模式下做以下判斷
 					$flag = file_exists($diypath.$file.$preend.'.htm');
 					if($_GET['preview'] == 'yes') {
 						$file .= $flag ? $preend : '';
@@ -1491,7 +1491,7 @@ function output() {
 			$temp_md5 = md5(substr($_G['timestamp'], 0, -3).substr($_G['config']['security']['authkey'], 3, -3));
 			$temp_formhash = substr($temp_md5, 8, 8);
 			$content = preg_replace('/(name=[\'|\"]formhash[\'|\"] value=[\'\"]|formhash=)('.constant('FORMHASH').')/ismU', '${1}'.$temp_formhash, $content);
-			//避免siteurl伪造被缓存
+			//避免 siteurl 偽造被快取
 			$temp_siteurl = 'siteurl_'.substr($temp_md5, 16, 8);
 			$content = preg_replace('/("|\')('.preg_quote($_G['siteurl'], '/').')/ismU', '${1}'.$temp_siteurl, $content);
 			$content = empty($content) ? ob_get_contents() : $content;
@@ -1737,7 +1737,7 @@ function checkformulasyntax($formula, $operators, $tokens, $values = '', $funcs 
 
 function formula_tokenize($formula, $operators, $tokens, $values, $funcs) {
 	$fexp = token_get_all('<?php '.$formula);
-	$prevseg = 1; // 1左括号2右括号3变量4运算符5函数
+	$prevseg = 1; // 1 左括號 2 右括號 3 變數 4 運算符 5 函式
 	$isclose = 0;
 	$tks = implode('|', $tokens);
 	$op1 = $op2 = [];
@@ -1751,7 +1751,7 @@ function formula_tokenize($formula, $operators, $tokens, $values, $funcs) {
 	foreach($fexp as $k => $val) {
 		if(is_array($val)) {
 			if(in_array($val[0], [T_VARIABLE, T_CONSTANT_ENCAPSED_STRING, T_LNUMBER, T_DNUMBER])) {
-				// 是变量
+				// 是變數
 				if(!in_array($prevseg, [1, 4])) {
 					return false;
 				}
@@ -1763,15 +1763,15 @@ function formula_tokenize($formula, $operators, $tokens, $values, $funcs) {
 					return false;
 				}
 			} elseif($val[0] == T_STRING && in_array($val[1], $funcs)) {
-				// 是函数
+				// 是函式
 				if(!in_array($prevseg, [1, 4])) {
 					return false;
 				}
 				$prevseg = 5;
 			} elseif($val[0] == T_WHITESPACE || ($k == 0 && $val[0] == T_OPEN_TAG)) {
-				// 空格或文件头，忽略
+				// 空格或檔案頭，忽略
 			} elseif(in_array($val[1], $op2)) {
-				// 是运算符
+				// 是運算符
 				if(!in_array($prevseg, [2, 3])) {
 					return false;
 				}
@@ -1781,14 +1781,14 @@ function formula_tokenize($formula, $operators, $tokens, $values, $funcs) {
 			}
 		} else {
 			if($val === '(') {
-				// 是左括号
+				// 是左括號
 				if(!in_array($prevseg, [1, 4, 5])) {
 					return false;
 				}
 				$prevseg = 1;
 				$isclose++;
 			} elseif($val === ')') {
-				// 是右括号
+				// 是右括號
 				if(!in_array($prevseg, [2, 3])) {
 					return false;
 				}
@@ -1798,7 +1798,7 @@ function formula_tokenize($formula, $operators, $tokens, $values, $funcs) {
 					return false;
 				}
 			} elseif(in_array($val, $op1)) {
-				// 是运算符
+				// 是運算符
 				if(!in_array($prevseg, [2, 3]) && $val !== '-') {
 					return false;
 				}
@@ -2327,27 +2327,27 @@ function lmemory($cmd, $key = '', $value = '', $ttl = 0) {
 }
 
 /*
- * 以下命令，$value传入的是prefix，其它命令prefix都是最后一个参数
+ * 以下命令，$value 傳入的是 prefix，其它命令 prefix 都是最後一個參數
  * 		get, rm, scard, smembers, hgetall, zcard, exists
- * eval 时，传入参数如下：
+ * eval 時，傳入參數如下：
  * 		$cmd = 'eval', $key = script, $value = argv, 
- * 		$ttl = 用于存储script hash的key, $prefix 会自动成为脚本的第一个参数，其余参数序号顺延
- * zadd 时，参数如下：
+ * 		$ttl = 用於存儲 script hash 的 key, $prefix 會自動成為腳本的第一個參數，其餘參數序號順延
+ * zadd 時，參數如下：
  * 		$cmd = 'zadd', $key = key, $value = member, $ttl = score
- * zincrby 时，参数如下：
+ * zincrby 時，參數如下：
  * 		$cmd = 'zincrby', $key = key, $value = member, $ttl = value to increase
- * zrevrange 和 zrevrangewithscore 时，参数如下；
+ * zrevrange 和 zrevrangewithscore 時，參數如下；
  * 		$cmd = 'zrevrange', $key = key, $value = start, $ttl = end
- * inc, dec, incex 的 $ttl 无效
+ * inc, dec, incex 的 $ttl 無效
  */
 function memory($cmd, $key = '', $value = '', $ttl = 0, $prefix = '') {
 	static $supported_command = [
 		'set', 'add', 'get', 'rm', 'inc', 'dec', 'exists',
-		'incex', /* 存在时才inc */
+		'incex', /* 存在時才 inc */
 		'sadd', 'srem', 'scard', 'smembers', 'sismember',
 		'hmset', 'hgetall', 'hexists', 'hget',
 		'eval',
-		'zadd', 'zcard', 'zrem', 'zscore', 'zrevrange', 'zincrby', 'zrevrangewithscore' /* 带score返回 */,
+		'zadd', 'zcard', 'zrem', 'zscore', 'zrevrange', 'zincrby', 'zrevrangewithscore' /* 帶 score 回傳 */,
 		'pipeline', 'commit', 'discard',
 		'info', 'expire'
 	];
@@ -2763,8 +2763,8 @@ function strhash($string, $operation = 'DECODE', $key = '') {
 }
 
 function dunserialize($data) {
-	// 由于 Redis 驱动侧以序列化保存 array, 取出数据时会自动反序列化（导致反序列化了非Redis驱动序列化的数据），因此存在参数入参为 array 的情况.
-	// 考虑到 PHP 8 增强了类型体系, 此类数据直接送 unserialize 会导致 Fatal Error, 需要通过代码层面对此情况进行规避.
+	// 由於 Redis 驅動側以序列化儲存 array, 取出資料時會自動反序列化（導致反序列化了非 Redis 驅動序列化的資料），因此存在參數入參為 array 的情況.
+	// 考慮到 PHP 8 增強了類型體系，此類資料直接送 unserialize 會導致 Fatal Error, 需要透過程式碼層面對此情況進行規避.
 	if(is_array($data)) {
 		$ret = $data;
 	} elseif(($ret = @unserialize($data, ['allowed_classes' => false])) === false) {
@@ -2874,14 +2874,14 @@ function uuid($salt) {
 	return md5($salt.uniqid(md5(microtime(true)), true));
 }
 
-// 获取毫秒级时间戳
+// 取得毫秒級時間戳
 function getMillisecond() {
-	[$microsecond, $time] = explode(' ', microtime()); //' '中间是一个空格
+	[$microsecond, $time] = explode(' ', microtime()); //' '中間是一個空格
 	return (float)sprintf('%.0f', (floatval($microsecond) + floatval($time)) * 1000);
 }
 
 /**
- * 判断url是否以http://或者https://开头
+ * 判斷 url 是否以http://或者https://開頭
  * @param string $url
  *
  * @return boolean
@@ -2893,21 +2893,21 @@ function isHttpOrHttps($url) {
 	return false;
 }
 
-// 生成不重复的随机数字字符串
+// 產生不重複的隨機數字字串
 function generateRandomNumbers($length) {
 	$numbers = range(0, 9);
 	shuffle($numbers);
 	return implode('', array_slice($numbers, 0, $length));
 }
 
-// 生成不重复的随机大小写字母字符串
+// 產生不重複的隨機大小寫字母字串
 function generateRandomLetters($length) {
 	$letters = array_merge(range('a', 'z'), range('A', 'Z'));
 	shuffle($letters);
 	return implode('', array_slice($letters, 0, $length));
 }
 
-// 生成不重复的随机数字大小写字母混合字符串
+// 產生不重複的隨機數字大小寫字母混合字串
 function generateRandomAlphanumeric($length) {
 	$characters = array_merge(range(0, 9), range('a', 'z'), range('A', 'Z'));
 	shuffle($characters);
@@ -2915,7 +2915,7 @@ function generateRandomAlphanumeric($length) {
 }
 
 /**
- * 对比两个json的结构是否一致
+ * 對比兩個 json 的結構是否一致
  * @param $json1
  * @param $json2
  * @return bool
@@ -2924,17 +2924,17 @@ function compareJsonStructures($json1, $json2) {
 	$data1 = json_decode($json1, true);
 	$data2 = json_decode($json2, true);
 
-	// 检查 $data1 和 $data2 是否都是数组或对象
+	// 檢查 $data1 和 $data2 是否都是陣列或物件
 	if(!is_array($data1) && !is_object($data1) || !is_array($data2) && !is_object($data2)) {
 		return false;
 	}
 
-	// 如果类型不同，则结构不同
+	// 如果類型不同，則結構不同
 	if(gettype($data1) !== gettype($data2)) {
 		return false;
 	}
 
-	// 如果都是数组，则递归比较键和子结构
+	// 如果都是陣列，則遞迴比較鍵和子結構
 	if(is_array($data1)) {
 		if(count($data1) !== count($data2)) {
 			return false;
@@ -2950,7 +2950,7 @@ function compareJsonStructures($json1, $json2) {
 		}
 	}
 
-	// 如果都是对象，则递归比较属性和子结构
+	// 如果都是物件，則遞迴比較屬性和子結構
 	if(is_object($data1)) {
 		$data1 = get_object_vars($data1);
 		$data2 = get_object_vars($data2);
@@ -2970,7 +2970,7 @@ function compareJsonStructures($json1, $json2) {
 		}
 	}
 
-	// 所有检查都通过，结构相同
+	// 所有檢查都透過，結構相同
 	return true;
 }
 
@@ -2984,7 +2984,7 @@ function getimportfilename($fn) {
 	}
 }
 
-// 获取最近使用的标签
+// 取得最近使用的標籤
 function recent_use_tag($idtype = 'tid') {
 	$tagarray = $stringarray = [];
 	$string = '';
@@ -3009,12 +3009,12 @@ function recent_use_tag($idtype = 'tid') {
 }
 
 /**
- * 生成内容发布格式的JSON响应
- * @param string $type 类型，默认：text
- * @param string $editor 编辑器类型，默认：default
- * @param mixed $content 内容，默认空字符串，可以是任意类型
- * @param array $extend 扩展字段，JSON类型，默认空数组
- * @return string JSON格式的字符串
+ * 產生內容發布格式的 JSON 響應
+ * @param string $type 類型，預設：text
+ * @param string $editor 編輯器類型，預設：default
+ * @param mixed $content 內容，預設空字串，可以是任意類型
+ * @param array $extend 擴充欄位，JSON 類型，預設空陣列
+ * @return string JSON 格式的字串
  */
 function generate_content_json($type = 'text', $editor = 'default', $content = '', $extend = []) {
 
@@ -3029,46 +3029,46 @@ function generate_content_json($type = 'text', $editor = 'default', $content = '
 }
 
 /**
- * 判断传入内容是否为有效JSON格式且不为空JSON对象
- * @param mixed $content 要检查的内容
- * @param bool $check_null_empty 是否单独验证null或空字符串，默认true
- * @param bool $return_decode_assoc 是否返回decode后的数组，默认false
- * @return bool 是有效的非空JSON返回true，否则返回false
+ * 判斷傳入內容是否為有效 JSON 格式且不為空 JSON 物件
+ * @param mixed $content 要檢查的內容
+ * @param bool $check_null_empty 是否單獨驗證 null 或空字串，預設 true
+ * @param bool $return_decode_assoc 是否回傳 decode 後的陣列，預設 false
+ * @return bool 是有效的非空 JSON 回傳 true，否則回傳 false
  */
 function is_valid_non_empty_json($content, $check_null_empty = true, $return_decode_assoc = false) {
-	// 如果开启了null和空字符串检查
+	// 如果開啟了 null 和空字串檢查
 	if($check_null_empty) {
-		// 检查是否为null
+		// 檢查是否為 null
 		if($content === null) {
 			return false;
 		}
 
-		// 检查是否为空字符串
+		// 檢查是否為空字串
 		if(is_string($content) && trim($content) === '') {
 			return false;
 		}
 	}
 
-	// 确保内容是字符串类型
+	// 確保內容是字串類型
 	if(!is_string($content)) {
 		return false;
 	}
 
-	// 去除首尾空白字符
+	// 去除首尾空白字元
 	$content = trim($content);
 
-	// 检查是否为空字符串
+	// 檢查是否為空字串
 	if(empty($content)) {
 		return false;
 	}
 
-	// 检查是否为有效的JSON格式
+	// 檢查是否為有效的 JSON 格式
 	json_decode($content);
 	if(json_last_error() !== JSON_ERROR_NONE) {
 		return false;
 	}
 
-	// 检查是否为JSON对象且不为空
+	// 檢查是否為 JSON 物件且不為空
 	if(strpos($content, '{') === 0 && strrpos($content, '}') === strlen($content) - 1) {
 		$decoded = json_decode($content, true);
 		if(is_array($decoded) && empty($decoded)) {
@@ -3076,7 +3076,7 @@ function is_valid_non_empty_json($content, $check_null_empty = true, $return_dec
 		}
 	}
 
-	// 通过所有检查，是有效的非空JSON
+	// 透過所有檢查，是有效的非空 JSON
 	if($return_decode_assoc) {
 		$decoded = json_decode($content, true);
 		return $decoded;
@@ -3096,7 +3096,7 @@ function jsonMsg($return) {
 	exit(json_encode($return));
 }
 
-// 检查 URL 是否为视频文件
+// 檢查 URL 是否為影片檔案
 function isVideoUrl($url) {
 	$video_extensions = ['rm', 'rmvb', 'flv', 'swf', 'asf', 'asx', 'wmv', 'avi', 'mpg', 'mpeg', 'mp4', 'm4v', '3gp', 'ogv', 'webm', 'mov', 'mkv'];
 	$url_parts = parse_url($url);
@@ -3107,7 +3107,7 @@ function isVideoUrl($url) {
 	return false;
 }
 
-// 检查 URL 是否为音频文件
+// 檢查 URL 是否為音訊檔案
 function isAudioUrl($url) {
 	$audio_extensions = ['aac', 'flac', 'ogg', 'mp3', 'm4a', 'weba', 'wma', 'mid', 'wav', 'ra', 'ram'];
 	$url_parts = parse_url($url);
@@ -3119,19 +3119,19 @@ function isAudioUrl($url) {
 }
 
 /**
- * 解析格式@[用户名]的@用户文本（定界符为[]），适配含空格的用户名
- * @param string $content 帖子/评论原始内容
- * @return array 匹配到的用户列表 [用户名 => UID]（Discuz需UID关联用户）
+ * 解析格式@[會員名稱]的@會員文字（定界符為[]），適配含空格的會員名稱
+ * @param string $content 文章/評論原始內容
+ * @return array 匹配到的會員清單 [會員名稱 => UID]（Discuz 需 UID 關聯會員）
  */
 function parse_at_user($content) {
 	global $_G;
 	$atlist = $allUsernames = [];
 
-	// 如果用户组不允许@功能，直接返回空数组
+	// 如果用戶組不允許@功能，直接回傳空陣列
 	if(!$_G['group']['allowat']) {
 		return $atlist;
 	}
-	// 1. 匹配新格式：@[用户名]（支持含空格的用户名）
+	// 1. 匹配新格式：@[會員名稱]（支援含空格的會員名稱）
 	preg_match_all('/@\[([^\]]+)\]/i', $content, $matches);
 	if (isset($matches[1])) {
 		foreach ($matches[1] as $match) {
@@ -3142,7 +3142,7 @@ function parse_at_user($content) {
 		}
 	}
 
-	// 2. 匹配旧格式：@用户名（兼容无空格的旧格式）
+	// 2. 匹配舊格式：@會員名稱（相容無空格的舊格式）
 	preg_match_all('/@([^\s\@\[\]]+)/i', $content.' ', $oldMatches);
 	if (isset($oldMatches[1])) {
 		foreach ($oldMatches[1] as $oldName) {
@@ -3153,13 +3153,13 @@ function parse_at_user($content) {
 	$uniqueUsernames = array_slice(array_unique($allUsernames), 0, $_G['group']['allowat']);
 	if(!empty($uniqueUsernames)) {
 		if(!$_G['setting']['at_anyone']) {
-			// 先查询关注的人
+			// 先查詢關注的人
 			$followList = table_home_follow::t()->fetch_all_by_uid_fusername($_G['uid'], $uniqueUsernames);
 			foreach($followList as $row) {
 				$atlist[$row['followuid']] = $row['fusername'];
 			}
 
-			// 如果关注的人不够，查询好友
+			// 如果關注的人不夠，查詢好友
 			if(count($atlist) < $_G['group']['allowat']) {
 				$friendList = table_home_friend::t()->fetch_all_by_uid_username($_G['uid'], $uniqueUsernames);
 				foreach($friendList as $row) {
@@ -3167,7 +3167,7 @@ function parse_at_user($content) {
 				}
 			}
 		} else {
-			// 允许at任何人时，直接查询所有用户
+			// 允許 at 任何人時，直接查詢所有會員
 			$userList = table_common_member::t()->fetch_all_by_username($uniqueUsernames);
 			foreach($userList as $row) {
 				$atlist[$row['uid']] = $row['username'];

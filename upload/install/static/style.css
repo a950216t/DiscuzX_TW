@@ -1,5 +1,5 @@
 /* common */
-html, body { font-family: "Microsoft YaHei",STHeiti,Arial,Helvetica,sans-serif;width: 100%; min-height: 100%; margin: 0; padding: 0; }
+html, body { font-family: "Microsoft JhengHei", "PingFang TC", Arial, Helvetica, sans-serif; width: 100%; min-height: 100%; margin: 0; padding: 0; }
 html { background: #c8e2fb; background-image: linear-gradient(45deg, #8fc1f1, #fde2ba); background-attachment: fixed; }
 body { display: flex; justify-content: center; font-size: 16px; min-width: 960px; }
 ul, dl, dd, p, h1, h2, h3, h4, h5, h6, form, fieldset { margin: 0; padding: 0; }

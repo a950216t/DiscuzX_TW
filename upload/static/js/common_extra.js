@@ -1363,23 +1363,23 @@ function _setShortcut() {
 }
 
 /**
- * 主导航（#nv）横向滚动增强
+ * 主導航（#nv）橫向捲動增強
  *
- * 解决的问题：主导航项过多时，#nv 需要单行展示、不换行、不压缩文字、不出现滚动条，
- * 同时被溢出的隐藏项必须仍然能够完整查看与点击。
+ * 解決的問題：主導航項過多時，#nv 需要單行展示、不換行、不壓縮文字、不出現捲動條，
+ * 同時被溢位的隱藏項必須仍然能夠完整檢視與點選。
  *
- * 提供的交互（均基于浏览器原生滚动，不重写滚动逻辑）：
- *   1. 滚轮横移：指针在导航上纵向滚动即横向滚动导航，并阻止页面跟随滚动；
- *   2. 拖拽：按住拖动，位移超过 4px 判定为拖拽并抑制误点击；
- *   3. 边缘悬停：指针进入左右 56px 区域自动连续滚动，移开即停；
- *   4. 当前页导航项自动滚入可见区（手动计算 offsetLeft，避免 scrollIntoView 连带滚动页面）。
+ * 提供的交互（均基於瀏覽器原生捲動，不重寫捲動邏輯）：
+ *   1. 滾輪橫移：指標在導航上縱向捲動即橫向捲動導航，並阻止頁面跟隨捲動；
+ *   2. 拖曳：按住拖曳，位移超過 4px 判定為拖曳並抑制誤點選；
+ *   3. 邊缘懸停：指標進入左右 56px 區域自動連續捲動，移開即停；
+ *   4. 目前頁導航項自動滾入可見區（手動計算 offsetLeft，避免 scrollIntoView 連帶捲動頁面）。
  *
  * 第三方模板兜底策略：
- *   1) 模板未同步 common.css 中 #nv 的样式时，自动补齐最小必需样式（横向滚动 + 隐藏滚动条），
- *      只补功能不覆盖视觉，避免出现滚动条或换行错位；
- *   2) 导航结构不匹配（无 ul 列表、id 被改名等）时静默退出，不抛异常、不影响页面；
- *   3) 通过 nv.navscroll 初始化标记避免重复绑定，防止与第三方脚本或二次调用冲突；
- *   4) 不支持 addEventListener 的老浏览器直接返回，保持原有行为。
+ *   1) 模板未同步 common.css 中 #nv 的樣式時，自動補齊最小必需樣式（橫向捲動 + 隱藏捲動條），
+ *      只補功能不覆蓋視覺，避免出現捲動條或換行錯位；
+ *   2) 導航結構不匹配（無 ul 清單、id 被改名等）時靜默退出，不拋異常、不影響頁面；
+ *   3) 透過 nv.navscroll 初始化標記避免重複綁定，防止與第三方腳本或二次呼叫衝突；
+ *   4) 不支援 addEventListener 的老瀏覽器直接回傳，保持原有行為。
  */
 function _navscroll() {
 	var nv = $('nv'), uls, ul = null, i;
@@ -1421,7 +1421,7 @@ function _navscroll() {
 		edgeDir = 0;
 	}
 
-	// 模板未同步样式时的兜底：仅补齐滚动能力与隐藏滚动条，不改动任何视觉样式
+	// 模板未同步樣式時的兜底：僅補齊捲動能力與隱藏捲動條，不改動任何視覺樣式
 	function fallback() {
 		if(window.getComputedStyle && getComputedStyle(ul).overflowX == 'visible') {
 			ul.style.overflowX = 'auto';
@@ -1474,7 +1474,7 @@ function _navscroll() {
 	}
 
 	try {
-		// 滚轮横移
+		// 滾輪橫移
 		ul.addEventListener('wheel', function(e) {
 			var d;
 			if(over() < 1) {
@@ -1488,7 +1488,7 @@ function _navscroll() {
 			ul.scrollLeft += d;
 		}, false);
 
-		// 拖拽滚动
+		// 拖曳捲動
 		ul.addEventListener('mousedown', function(e) {
 			if(e.button !== 0 || over() < 1) {
 				return;
@@ -1527,7 +1527,7 @@ function _navscroll() {
 			}
 		}, true);
 
-		// 边缘悬停自动滚动
+		// 邊缘懸停自動捲動
 		ul.addEventListener('mousemove', function(e) {
 			if(!down) {
 				px = e.clientX;
@@ -1539,7 +1539,7 @@ function _navscroll() {
 			stopEdge();
 		}, false);
 
-		// 窗口尺寸变化后重新判定
+		// 視窗尺寸變化後重新判定
 		window.addEventListener('resize', function() {
 			if(rt) {
 				clearTimeout(rt);
@@ -1552,7 +1552,7 @@ function _navscroll() {
 	fallback();
 	sync();
 
-	// 当前页导航项自动滚入可见区
+	// 目前頁導航項自動滾入可見區
 	var cur = ul.querySelector ? (ul.querySelector('li.a') || ul.querySelector('.a')) : null;
 	if(cur && over() > 1) {
 		var l = cur.offsetLeft, r = l + cur.offsetWidth;
@@ -1563,7 +1563,7 @@ function _navscroll() {
 		}
 	}
 
-	// 字体加载完成后可能发生重排，再校正一次溢出状态
+	// 字型載入完成後可能發生重排，再校正一次溢位狀態
 	if(document.fonts && document.fonts.ready && document.fonts.ready.then) {
 		document.fonts.ready.then(sync);
 	}

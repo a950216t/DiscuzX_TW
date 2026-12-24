@@ -10,7 +10,7 @@ if(!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
 
-//移动端和PC端验证码功能拉齐
+//行動版和 PC 端驗證碼功能拉齊
 $message = '';
 $showid = 'seccode_'.$idhash;
 $rand = random(5, 1);

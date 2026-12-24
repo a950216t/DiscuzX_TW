@@ -15,7 +15,7 @@ class menu_loader {
 	public static function run(&$menuData) {
 		global $_G;
 
-		// 缓存里的平台条目可能因历史单条写入而缺失或为 NULL，损坏时以平台表为准自愈一次
+		// 快取裡的平台條目可能因歷史單條寫入而缺失或為 NULL，損壞時以平台表為準自愈一次
 		if(menu::platform_cache_broken()) {
 			menu::platform_refresh();
 		}

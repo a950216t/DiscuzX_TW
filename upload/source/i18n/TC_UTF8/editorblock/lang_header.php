@@ -12,5 +12,5 @@ if(!defined('IN_DISCUZ')) {
 
 $lang = [
 	'name' => '標題區塊 Header',
-	'description' => '用於添加標題類區塊，如 h1、h2、h3等。',
+	'description' => '用於新增標題類區塊，如 h1、h2、h3 等。',
 ];

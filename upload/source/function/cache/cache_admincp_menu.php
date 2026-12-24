@@ -31,7 +31,7 @@ function build_cache_admincp_menu() {
 	}
 
 	$_G['cache']['admin']['subperms'] = $subperms;
-	// 平台列表同步以库为准，「更新缓存」也能修掉历史上被写成 NULL 的平台条目
+	// 平台清單同步以庫為準，「更新快取」也能修掉歷史上被寫成 NULL 的平台條目
 	menu::platform_refresh();
 	savecache('admin', $_G['cache']['admin']);
 }

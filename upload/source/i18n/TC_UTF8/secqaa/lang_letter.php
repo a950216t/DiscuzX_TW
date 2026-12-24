@@ -13,6 +13,6 @@ if(!defined('IN_DISCUZ')) {
 $lang =
 	[
 	'letter_name' => '輸入字母',
-	'letter_desc' => '在所有顯示出來的字符中選擇字母',
+	'letter_desc' => '在所有顯示出來的字元中選擇字母',
 	'letter_note' => '請輸入所有字母對應的小寫字母',
 	];

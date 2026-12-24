@@ -11,6 +11,6 @@ if(!defined('IN_DISCUZ')) {
 }
 
 $lang = [
-	'name' => '超鏈接',
-	'description' => '超鏈接',
+	'name' => '超連結',
+	'description' => '超連結',
 ];

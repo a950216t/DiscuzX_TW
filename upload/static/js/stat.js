@@ -1,13 +1,13 @@
 /**
- * [Discuz!] 统计页图表助手（echarts 5.4.3）
+ * [Discuz!] 統計頁圖表助手（echarts 5.4.3）
  *
- * 兼容约定：drawstatchart(url, height, titleOption, obj) 的签名与行为保持不变，
- * stat_misc.php（版块统计 / 管理统计）仍在调用它，不可破坏。
- * 本文件在原有 XML 折线图之上，补充：
- *   - 长时段缩放（dataZoom inside + slider）、图表类型切换（magicType）、导出图片、还原
- *   - 千分位数值格式化、空数据中文态、大数据抽稀（lttb）
- *   - 统计页通用图表：statPie / statBarH / statGauge / statLine
- *   - 统一实例登记，窗口缩放时批量 resize
+ * 相容約定：drawstatchart(url, height, titleOption, obj) 的簽名與行為保持不變，
+ * stat_misc.php（版區統計 / 管理統計）仍在呼叫它，不可破壞。
+ * 本檔案在原有 XML 折線圖之上，補充：
+ *   - 長時段縮放（dataZoom inside + slider）、圖表類型切換（magicType）、匯出圖片、還原
+ *   - 千分位數值格式化、空資料中文態、大資料抽稀（lttb）
+ *   - 統計頁通用圖表：statPie / statBarH / statGauge / statLine
+ *   - 統一實例登記，視窗縮放時批量 resize
  */
 
 var STAT_CHARTS = [];
@@ -18,9 +18,9 @@ var STAT_INK = {};
 var STAT_ERRORS = [];
 var STAT_TYPE_OK = {};
 
-/* 图表类型支持探测：Discuz 自带的 echarts.common.min.js 是裁剪版（只含 line/bar/pie/scatter），
-   不支持的类型（如 gauge/radar）调用 setOption 不会报错，但永远不创建画布，表现为"图表空白且无提示"。
-   这里用一次性离屏实例探测并缓存结果，供需要降级的地方使用 */
+/* 圖表類型支援探測：Discuz 自帶的 echarts.common.min.js 是裁切版（只含 line/bar/pie/scatter），
+   不支援的類型（如 gauge/radar）呼叫 setOption 不會錯誤，但永遠不建立畫布，表現為「圖表空白且無提示」。
+   這裡用一次性離屏實例探測並快取結果，供需要降級的地方使用 */
 function statSupports(type) {
 	if(typeof STAT_TYPE_OK[type] !== 'undefined') {
 		return STAT_TYPE_OK[type];
@@ -44,8 +44,8 @@ function statSupports(type) {
 	return ok;
 }
 
-/* 配色统一从 CSS 自定义属性读取（module.css 的 .stat-page 用主题变量定义），
-   切换模板/配色后图表自动跟随；取不到时回退到 STAT_FALLBACK */
+/* 配色統一從 CSS 自訂屬性讀取（module.css 的 .stat-page 用主題變數定義），
+   切換模板/配色後圖表自動跟隨；取不到時回退到 STAT_FALLBACK */
 function statTheme() {
 	var probe = document.querySelector('.stat-page') || document.documentElement;
 	var cs = window.getComputedStyle(probe);
@@ -74,7 +74,7 @@ function statTheme() {
 statTheme();
 window.addEventListener('load', statTheme);
 
-/* 颜色参数支持传色值或调色板序号（0 起），序号随主题自动变化 */
+/* 顏色參數支援傳色值或調色板序號（0 起），序號隨主題自動變化 */
 function statColor(c) {
 	if(typeof c === 'number') {
 		return STAT_PALETTE[c] || STAT_PALETTE[0];
@@ -82,7 +82,7 @@ function statColor(c) {
 	return c || STAT_PALETTE[0];
 }
 
-/* 把主题色转成带透明度的 rgba（CSS 变量只有十六进制值，图表里又需要半透明） */
+/* 把主題色轉成帶透明度的 rgba（CSS 變數只有十六進制值，圖表裡又需要半透明） */
 function statAlpha(c, a) {
 	var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(c);
 	return m ? 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + a + ')' : c;
@@ -96,8 +96,8 @@ function statNum(n) {
 	return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-/* 初始化图表并登记，供窗口缩放时统一 resize
-   失败时把原因写进 STAT_ERRORS 并输出到控制台，避免"图表空白且无任何线索" */
+/* 初始化圖表並登記，供視窗縮放時統一 resize
+   失敗時把原因寫進 STAT_ERRORS 並輸出到控制台，避免「圖表空白且無任何線索」 */
 function statInit(el, option) {
 	var chart;
 	if(typeof echarts == 'undefined' || !el) {
@@ -109,25 +109,25 @@ function statInit(el, option) {
 	} catch(e) {
 		STAT_ERRORS.push((e && e.message ? e.message : String(e)));
 		if(window.console && console.warn) {
-			console.warn('[stat.js] 图表初始化失败：', STAT_ERRORS[STAT_ERRORS.length - 1]);
+			console.warn('[stat.js] 圖表初始化失敗：', STAT_ERRORS[STAT_ERRORS.length - 1]);
 		}
 		return null;
 	}
 	if(STAT_CHARTS.indexOf(chart) < 0) {
 		STAT_CHARTS.push(chart);
 	}
-	// 裁剪版 echarts 对不支持的图表类型不会报错，只是永远不建画布，这里补一条可见提示
+	// 裁切版 echarts 對不支援的圖表類型不會錯誤，只是永遠不建畫布，這裡補一條可見提示
 	if(el && el.querySelector && !el.querySelector('canvas')) {
 		var t = option && option.series && option.series[0] && option.series[0].type;
-		STAT_ERRORS.push('图表类型 ' + t + ' 未渲染（当前 echarts 构建可能不支持该类型）');
+		STAT_ERRORS.push('圖表類型 ' + t + ' 未繪製（目前 echarts 建置可能不支援該類型）');
 		if(window.console && console.warn) {
-			console.warn('[stat.js] 图表类型 ' + t + ' 未渲染，请确认 echarts 构建是否包含该类型');
+			console.warn('[stat.js] 圖表類型 ' + t + ' 未繪製，請確認 echarts 建置是否包含該類型');
 		}
 	}
 	return chart;
 }
 
-/* 折线 / 面积 */
+/* 折線 / 面積 */
 function statLine(el, xdata, series, opt) {
 	opt = opt || {};
 	statInit(el, {
@@ -141,7 +141,7 @@ function statLine(el, xdata, series, opt) {
 	});
 }
 
-/* 环形饼图（占比类） */
+/* 環形圓餅圖（佔比類） */
 function statPie(el, data, opt) {
 	opt = opt || {};
 	statInit(el, {
@@ -162,7 +162,7 @@ function statPie(el, data, opt) {
 	});
 }
 
-/* 横向条形排行（TOP 榜） */
+/* 橫向條形排行（TOP 榜） */
 function statBarH(el, cats, vals, opt) {
 	opt = opt || {};
 	statInit(el, {
@@ -184,9 +184,9 @@ function statBarH(el, cats, vals, opt) {
 	});
 }
 
-/* 环形进度（指数/完成率类）
-   Discuz 自带的 echarts 精简构建不含 gauge 图表，仪表盘会自动降级到这里；
-   pie 是全量构建都支持的基础类型，因此用双层饼图模拟仪表指针 + 中心数值 */
+/* 環形進度（指數/完成率類）
+   Discuz 自帶的 echarts 精簡建置不含 gauge 圖表，儀表板會自動降級到這裡；
+   pie 是全量建置都支援的基础類型，因此用雙層圓餅圖模擬儀表指標 + 中心數值 */
 function statRing(el, value, max, opt) {
 	opt = opt || {};
 	var val = Math.max(0, Number(value) || 0);
@@ -219,15 +219,15 @@ function statRing(el, value, max, opt) {
 	});
 }
 
-/* 仪表盘（指数类）
-   活跃指数这类综合指标没有固定上限（Discuz 的公式是加权后 ×1500 再累加），
-   因此量程必须自适应：默认取 max(10, 值×1.5)，保证指针始终落在约 2/3 处；
-   需要固定量程时由调用方传 opt.max 覆盖 */
+/* 儀表板（指數類）
+   活躍指數這類綜合指標沒有固定上限（Discuz 的公式是加權後 ×1500 再累加），
+   因此量程必須自適應：預設取 max(10, 值×1.5)，確保指標始終落在約 2/3 處；
+   需要固定量程時由呼叫方傳 opt.max 覆蓋 */
 function statGauge(el, value, opt) {
 	opt = opt || {};
 	var val = Number(value) || 0;
 	var max = opt.max || Math.max(10, Math.ceil(val * 1.5));
-	// 精简构建没有 gauge 图表时降级成环形进度，视觉与语义都保留
+	// 精簡建置沒有 gauge 圖表時降級成環形進度，視覺與語義都保留
 	if(!statSupports('gauge')) {
 		statRing(el, val, max, opt);
 		return;
@@ -256,11 +256,11 @@ function statGauge(el, value, opt) {
 	});
 }
 
-/* 空数据态（中文，替代原英文硬编码） */
+/* 空資料態（中文，替代原英文硬編碼） */
 function statNoData(el, text) {
 	statInit(el, {
 		title: {
-			text: text || '所选时间段内没有数据',
+			text: text || '所選時間區段內沒有資料',
 			left: 'center', top: 'middle',
 			textStyle: { fontSize: 14, fontWeight: 400, color: STAT_INK.label }
 		}
@@ -268,8 +268,8 @@ function statNoData(el, text) {
 }
 
 /**
- * 趋势图（原函数增强版）
- * 签名不变：drawstatchart(url, height, titleOption, obj)
+ * 趨勢圖（原函式增強版）
+ * 簽名不變：drawstatchart(url, height, titleOption, obj)
  */
 function drawstatchart(url, height, titleOption, obj) {
 	obj = obj || $('statchart');
@@ -313,9 +313,9 @@ function drawstatchart(url, height, titleOption, obj) {
 			toolbox: {
 				right: 16, top: 0, itemSize: 14,
 				feature: {
-					magicType: { type: ['line', 'bar', 'stack'], title: { line: '折线图', bar: '柱状图', stack: '堆叠' } },
-					saveAsImage: { title: '保存为图片', pixelRatio: 2 },
-					restore: { title: '还原' }
+					magicType: { type: ['line', 'bar', 'stack'], title: { line: '折線圖', bar: '長條圖', stack: '堆疊' } },
+					saveAsImage: { title: '儲存為圖片', pixelRatio: 2 },
+					restore: { title: '還原' }
 				}
 			},
 			series: [],
@@ -326,7 +326,7 @@ function drawstatchart(url, height, titleOption, obj) {
 		var rex = x.XMLHttpRequest.responseXML, reax = rex.getElementsByTagName('xaxis')[0].childNodes;
 		if (!reax.length) {
 			option['title'] = {
-				text: '所选时间段内没有数据，请调整统计项或时间范围', padding: [10, 50],
+				text: '所選時間區段內沒有資料，請調整統計項目或時間範圍', padding: [10, 50],
 				textAlign: 'center', textVerticalAlign: 'center',
 				left: '50%', top: '50%', backgroundColor: STAT_INK.grid
 			};
@@ -360,7 +360,7 @@ function drawstatchart(url, height, titleOption, obj) {
 	});
 }
 
-/* 窗口缩放时统一 resize（去抖） */
+/* 視窗縮放時統一 resize（去抖） */
 if(window.addEventListener) {
 	window.addEventListener('resize', function() {
 		if(STAT_RESIZE_TIMER) {
