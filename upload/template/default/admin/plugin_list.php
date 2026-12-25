@@ -4,7 +4,7 @@
 <!--{/block}-->
 <!--{block col2}-->
 <h3 <!--{if !$plugin['available']}-->class="light"<!--{/if}--> style="font-size:16px">
-	$name $version <span class="smallfont">(<a href="{ADMINSCRIPT}?action=cloudaddons&frame=no&id={$plugin['identifier']}.plugin" style="color: #555;" target="_blank" title="{$lang['cloudaddons_linkto']}">{$plugin['identifier']}</a>)</span>
+	$name $version <span class="smallfont">({$plugin['identifier']})</span>
 	<!--{if $updateinfo}--><b>$updateinfo</b><!--{/if}-->
 	<!--{if $plugin['description'] || $plugin['modules']['extra']['intro']}-->
 		<a href="javascript:;" onclick="display('intro_{$plugin['pluginid']}')" class="memo w1000hide">{$lang['plugins_home']}</a>
@@ -18,7 +18,6 @@
 	<!--{if $plugin['copyright']}-->
 		{$lang['author']}: $copyright
 	<!--{/if}-->
-	<a href="{ADMINSCRIPT}?action=cloudaddons&frame=no&id={$plugin['identifier']}.plugin&from=comment" target="_blank" title="{$lang['cloudaddons_linkto']}">{$lang['plugins_visit']}</a>
 	</span>
 </p>
 <p>$submenuitems</p>

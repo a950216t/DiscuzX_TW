@@ -46,6 +46,9 @@ class menu_loader {
 			}
 		}
 		$menuData = $_G['cache']['admin']['platform'][PLATFORM] ?? [];
+		if(isset($menuData['menu']['cloudaddons'])) {
+			unset($menuData['menu']['cloudaddons']);
+		}
 		if(!empty($menuData['location'])) {
 			dheader('location: '.$menuData['location']);
 		}

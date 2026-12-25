@@ -58,9 +58,5 @@ if(empty($action) || $frames != null) {
 	require_once $f;
 } else {
 	cpheader();
-	if($action == 'cloudaddons') {
-		cpmsg('cloudaddons_noaccess', '', 'error');
-	} else {
-		cpmsg('action_noaccess', '', 'error');
-	}
+	cpmsg('action_noaccess', '', 'error');
 }

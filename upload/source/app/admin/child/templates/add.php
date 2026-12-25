@@ -67,7 +67,6 @@ if(!submitcheck('addsubmit')) {
 	showsubmenu('styles_admin', [
 		['templates_add', 'templates&operation=add', 1],
 		['nav_templates', 'templates&operation=admin', 0],
-		['cloudaddons_style_link', 'cloudaddons&frame=no&operation=templates&from=more', 0, 1],
 	]);
 	showtips('templates_add_tips');
 

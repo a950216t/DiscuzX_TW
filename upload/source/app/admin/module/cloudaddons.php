@@ -17,15 +17,7 @@ if(!$admincp->isfounder) {
 	cpmsg('noaccess_isfounder', '', 'error');
 }
 
-if(!$operation || in_array($operation, ['plugins', 'templates'])) {
-	require_once childfile('cloudaddons/location');
-} else {
-	$file = childfile('cloudaddons/'.$operation);
-	if(!file_exists($file)) {
-		cpmsg('undefined_action');
-	}
-	require_once $file;
-}
+cpmsg('undefined_action', '', 'error');
 
 function dir_clear($dir) {
 	if($directory = @dir($dir)) {

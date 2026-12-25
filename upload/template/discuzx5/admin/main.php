@@ -55,17 +55,6 @@ $shownotice
 					$topmenus
 				</ul>
 				<div class="frameuinfo" >
-					<!--{if $sitevip}-->
-						<div id="_siteVip"></div>
-						<script>
-							_attachEvent(window, 'load', function () {
-								var _as = document.createElement("script");
-								_as.src = "https://addon.dismall.com/api/sitevip/?$sitevip";
-								var _s = document.getElementsByTagName("script")[0];
-								_s.parentNode.insertBefore(_as, _s);
-							}, document);
-						</script>
-					<!--{/if}-->
 					<div id="frameuinfo" onmouseover="showMenu({'ctrlid':this.id, 'pos':'34'});" >
 						<p class="greet"><em>{$_G['member']['username']}</em><br />$cpadmingroup</p>
 						{$useravt}
@@ -110,15 +99,15 @@ $shownotice
 		</div>
 		<div id="footerbars">
 				<span>
-					<a href="https://code.dismall.com/" class="lightlink2" target="_blank">$lang['discuz_git']</a>
+					<a href="https://code.dismall.com/" class="lightlink2" target="_blank" rel="noreferrer">$lang['discuz_git']</a>
 					<i>|</i>
-					<a href="https://www.discuz.vip/" class="lightlink2" target="_blank">$lang['discussion_area']</a>
+					<a href="https://www.discuz.vip/" class="lightlink2" target="_blank" rel="noreferrer">$lang['discussion_area']</a>
 					<i>|</i>
-					<a href="https://www.dismall.com/" class="lightlink2" target="_blank">$lang['app_discussion']</a>
+					<a href="https://www.dismall.com/" class="lightlink2" target="_blank" rel="noreferrer">$lang['app_discussion']</a>
 					<i>|</i>
 					<a href="javascript:;" onmouseover="showMenu({'ctrlid':this.id});" id="qr">$lang['discuz_qrcode']</a>
 				</span>
-			<p>Powered by <a href="https://www.discuz.vip/" target="_blank" class="lightlink2">Discuz! $_G['setting']['version']</a> {lang copyright}</p>
+			<p>Powered by <a href="https://www.discuz.vip/" target="_blank" rel="noreferrer" class="lightlink2">Discuz! $_G['setting']['version']</a> {lang copyright}</p>
 		</div>
 		<div id="qr_menu" style="display: none;"><img src="static/image/admincp/discuz_qr.jpg" width="120" /></div>
 		<div id="favbars" style="display: none">

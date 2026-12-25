@@ -279,14 +279,7 @@ function show_releasetips() {
 		table_common_setting::t()->update('siterelease', $releasehash);
 		table_common_setting::t()->update('sitereleasetips', 1);
 		$sitereleasetips = 1;
-		require_once libfile('function/cloudaddons');
-		$newversion = json_decode(cloudaddons_open('&mod=app&ac=upgrade'), true);
-		if(!empty($newversion['newversion'])) {
-			$newversion['updatetime'] = $_G['timestamp'];
-			table_common_setting::t()->update_setting('cloudaddons_newversion', ((CHARSET == 'utf-8') ? $newversion : json_encode($newversion)));
-		} else {
-			$newversion = [];
-		}
+		$newversion = [];
 		require_once libfile('function/cache');
 		updatecache('setting');
 	}
@@ -474,24 +467,6 @@ function show_sysinfo() {
 	showboxheader('home_sys_info', 'listbox', 'id="home_sys_info"');
 
 	$newver = '';
-	if(isfounder()) {
-		loadcache('newver');
-		if(empty($_G['cache']['newver']) || TIMESTAMP - $_G['cache']['newver']['t'] > 86400 * 5) {
-			$u = new admin\class_upgrade();
-			[, $remote, $new] = $u->getVersion(true);
-			savecache('newver', [
-				't' => TIMESTAMP,
-				'remote' => $remote,
-				'new' => $new,
-			]);
-		} else {
-			$remote = $_G['cache']['newver']['remote'];
-			$new = $_G['cache']['newver']['new'];
-		}
-		if($new) {
-			$newver = ' &raquo; <a class="newver" href="'.ADMINSCRIPT.'?action=founder&operation=upgrade">'.$remote.'</a>';
-		}
-	}
 
 	// ── Software Versions ──
 	showboxrow($hc, ['class="dcol"'], ['<span class="sysinfo-label">'.cplang('home_version').'</span>']);
@@ -567,21 +542,16 @@ function show_news() {
 
 	showboxheader('discuz_news', 'listbox', 'id="discuz_news"');
 
+	$tips = '';
 	if(!empty($newversion['newversion'])) {
 		$downlist = [];
 		foreach($newversion['newversion']['downlist'] as $key => $value) {
-			$downlist[] = '<a href="'.diconv($value['url'], 'utf-8', CHARSET).'" target="_blank">'.discuzcode(strip_tags(diconv($value['title'], 'utf-8', CHARSET)), 1, 0).'</a>';
+			$downlist[] = '<a href="'.diconv($value['url'], 'utf-8', CHARSET).'" target="_blank" rel="noreferrer">'.discuzcode(strip_tags(diconv($value['title'], 'utf-8', CHARSET)), 1, 0).'</a>';
 		}
 
-		$tips = '';
 		if(!empty($downlist)) {
 			$tips = implode('&#x3001;', $downlist);
 		}
-
-		if(empty($newversion['newversion']['qqqun'])) {
-			$newversion['newversion']['qqqun'] = '73'.'210'.'36'.'90';
-		}
-		$tips .= '<span style="color:var(--admincp-fc)">'.cplang('qq_group').': '.$newversion['newversion']['qqqun'].'</span>';
 	}
 
 	echo '<div class="news-list">';
@@ -590,13 +560,15 @@ function show_news() {
 		foreach($newversion['news'] as $v) {
 			$date = discuzcode(strip_tags($v['date']), 1, 0);
 			$title = discuzcode(strip_tags(diconv($v['title'], 'utf-8', CHARSET)), 1, 0);
-			echo '<div class="news-item"><span class="news-date">'.$date.'</span><a class="news-title" href="'.$v['url'].'" target="_blank">'.$title.'</a></div>';
+			echo '<div class="news-item"><span class="news-date">'.$date.'</span><a class="news-title" href="'.$v['url'].'" target="_blank" rel="noreferrer">'.$title.'</a></div>';
 		}
 	} else {
-		echo '<div class="news-item"><a class="news-title" href="https://www.dismall.com/" target="_blank">'.cplang('log_in_to_update').'</a></div>';
-		echo '<div class="news-item"><a class="news-title" href="https://gitee.com/3dming/DiscuzL/attach_files" target="_blank">'.cplang('download_latest').'</a></div>';
+		echo '<div class="news-item"><a class="news-title" href="https://www.dismall.com/" target="_blank" rel="noreferrer">'.cplang('log_in_to_update').'</a></div>';
+		echo '<div class="news-item"><a class="news-title" href="https://gitee.com/3dming/DiscuzL/attach_files" target="_blank" rel="noreferrer">'.cplang('download_latest').'</a></div>';
 	}
-	echo '<div class="news-item">'.$tips.'</div>';
+	if($tips) {
+		echo '<div class="news-item">'.$tips.'</div>';
+	}
 	echo '</div>';
 
 	showboxfooter();
@@ -658,7 +630,7 @@ function show_forever_thanks() {
 		'ONEXIN' => 'ONEXIN',
 	];
 	foreach($gitTeam as $id => $name) {
-		$gitTeamStr .= '<a href="https://gitee.com/'.$id.'" class="lightlink2" target="_blank">'.$name.'</a>';
+		$gitTeamStr .= '<a href="https://gitee.com/'.$id.'" class="lightlink2" target="_blank" rel="noreferrer">'.$name.'</a>';
 	}
 	$devTeamStr = '';
 	$devTeam = [
@@ -676,7 +648,7 @@ function show_forever_thanks() {
 		'875919' => 'Jie \'tom115701\' Zhang',
 	];
 	foreach($devTeam as $id => $name) {
-		$devTeamStr .= '<a href="https://discuz.dismall.com/home.php?mod=space&uid='.$id.'" class="lightlink2" target="_blank">'.$name.'</a>';
+		$devTeamStr .= '<a href="https://discuz.dismall.com/home.php?mod=space&uid='.$id.'" class="lightlink2" target="_blank" rel="noreferrer">'.$name.'</a>';
 	}
 	$devSkins = [
 		'294092' => 'Fangming \'Lushnis\' Li',
@@ -685,7 +657,7 @@ function show_forever_thanks() {
 	];
 	$devSkinsStr = '';
 	foreach($devSkins as $id => $name) {
-		$devSkinsStr .= '<a href="https://discuz.dismall.com/home.php?mod=space&uid='.$id.'" class="lightlink2" target="_blank">'.$name.'</a>';
+		$devSkinsStr .= '<a href="https://discuz.dismall.com/home.php?mod=space&uid='.$id.'" class="lightlink2" target="_blank" rel="noreferrer">'.$name.'</a>';
 	}
 	$devThanksStr = '';
 	$devThanks = [
@@ -710,7 +682,7 @@ function show_forever_thanks() {
 		'7155' => 'Gregry',
 	];
 	foreach($devThanks as $id => $name) {
-		$devThanksStr .= '<a href="https://discuz.dismall.com/home.php?mod=space&uid='.$id.'" class="lightlink2" target="_blank">'.$name.'</a>';
+		$devThanksStr .= '<a href="https://discuz.dismall.com/home.php?mod=space&uid='.$id.'" class="lightlink2" target="_blank" rel="noreferrer">'.$name.'</a>';
 	}
 
 	showboxheader('home_dev', 'listbox fixpadding', 'id="home_dev"');
@@ -718,7 +690,7 @@ function show_forever_thanks() {
 	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('contributors'), $gitTeamStr]);
 	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('home_forever'), '<a href="javascript:display(\'history\')">'.cplang('view').'</a>']);
 	showtagheader('div', 'history');
-	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('home_dev_manager'), '<a href="https://discuz.dismall.com/home.php?mod=space&uid=1" class="lightlink2" target="_blank">'.cplang('dev_manager').'</a>']);
+	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('home_dev_manager'), '<a href="https://discuz.dismall.com/home.php?mod=space&uid=1" class="lightlink2" target="_blank" rel="noreferrer">'.cplang('dev_manager').'</a>']);
 	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('home_dev_team'), $devTeamStr]);
 	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('home_dev_skins'), $devSkinsStr]);
 	showboxrow('', ['class="dcol d-1 lineheight"', 'class="dcol lineheight team"'], [cplang('home_dev_thanks'), $devThanksStr]);

@@ -23,7 +23,7 @@ if(!$templatearray) {
 			$addonids[$k] = $a[1].'.template';
 		}
 	}
-	$checkresult = dunserialize(cloudaddons_upgradecheck($addonids));
+	$checkresult = [];
 	savecache('addoncheck_template', $checkresult);
 	foreach($addonids as $k => $addonid) {
 		if(isset($checkresult[$addonid])) {
@@ -36,13 +36,6 @@ if(!$templatearray) {
 		}
 	}
 }
-foreach($result as $id => $row) {
-	if($row['result'] == 0) {
-		$errarray[] = '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$id.'&from=newver" target="_blank">'.$templatearray[$row['id']]['name'].'</a>';
-	} elseif($row['result'] == 2) {
-		$newarray[] = '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$id.'&from=newver" target="_blank">'.$templatearray[$row['id']]['name'].($row['newver'] ? ' -> '.$row['newver'] : '').'</a>';
-	}
-}
 if(!$newarray && !$errarray) {
 	cpmsg('styles_validator_noupdate', '', 'error');
 } else {
@@ -50,9 +43,7 @@ if(!$newarray && !$errarray) {
 	showsubmenu('styles_admin', [
 		['styles_list', 'styles', 0],
 		['styles_import', 'styles&operation=import', 0],
-		['plugins_validator', 'styles&operation=upgradecheck', 1],
-		['cloudaddons_style_link', 'cloudaddons&frame=no&operation=templates&from=more', 0, 1],
-	], '<a href="https://www.dismall.com/?from=templates_question" target="_blank" class="rlink">'.$lang['templates_question'].'</a>');
+	]);
 	showtableheader();
 	if($newarray) {
 		showtitle('styles_validator_newversion');

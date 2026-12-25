@@ -13,64 +13,20 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 
 if(!submitcheck('submit')) {
 
-	$recommendaddon = dunserialize($_G['setting']['cloudaddons_recommendaddon']);
-	if(empty($recommendaddon['updatetime']) || abs($_G['timestamp'] - $recommendaddon['updatetime']) > 7200 || (isset($_GET['checknew']) && $_G['formhash'] == $_GET['formhash'])) {
-		$update_recommendaddon = true;
-	}
+	$recommendaddon = [];
+	$update_recommendaddon = false;
 
 	loadcache(['plugin', 'pluginsetting']);
 	$outputsubmit = false;
 	$plugins = $addonids = $pluginlist = [];
 	$plugins = table_common_plugin::t()->fetch_all_data();
-	if(empty($_G['cookie']['addoncheck_plugin'])) {
-		foreach($plugins as $plugin) {
-			$addonids[$plugin['pluginid']] = $plugin['identifier'].'.plugin';
-		}
-		$checkresult = dunserialize(cloudaddons_upgradecheck($addonids));
-		savecache('addoncheck_plugin', $checkresult);
-		dsetcookie('addoncheck_plugin', 1, 7200);
-	} else {
-		loadcache('addoncheck_plugin');
-		$checkresult = $_G['cache']['addoncheck_plugin'];
-	}
-
-	loadwitframe();
-	$baseConf = Lib\Core::GetSetting();
-	if($baseConf) {
-		$witPlugins = witframe_plugin::pluginList();
-		$apis = witframe_plugin::getApis($witPlugins);
-		if($apis) {
-			$title = '<div class="boxheader">'.cplang('cloudaddons_witframe_link').'</div>';
-			foreach($apis as $plugin) {
-				$pluginlist['witframe'][$plugin['path']] = $title.'<div class="boxbody">'.showboxrow('', ['class="dcol"', 'class="dcol d-1"', 'class="plugin_control"'],
-						[
-							'<img src="'.$plugin['appIcon'].'" onerror="this.src=\''.STATICURL.'image/admincp/plugin_logo.png\';this.onerror=null" width="80" height="80" align="left" />',
-							'<h3 class="light" style="font-size:16px">'.dhtmlspecialchars($plugin['appName']).' <span class="smallfont">(<a href="'.$plugin['appUrl'].'" style="color: #555;" target="_blank">'.$plugin['path'].'</a>)</span></h3>'.
-							'<p><span class="light">'.($plugin['sellerName'] ? cplang('author').': '.dhtmlspecialchars($plugin['sellerName']) : '').'</p>'.
-							'<p><a href="'.ADMINSCRIPT.'?action=plugins&operation=witframeConfig&do='.$plugin['path'].'">'.$lang['config'].'</a></p>'
-						], true).'</div>';
-				$title = '';
-			}
-		}
-		$newSetting = witframe_plugin::getSettingValue($apis);
-		if(serialize($newSetting) != serialize($_G['setting']['witframe_plugins'])) {
-			updatecache('setting');
-		}
-	}
+	$checkresult = [];
 
 	$updatecount = 0;
 	$splitavailable = $addonids = [];
 	foreach($plugins as $plugin) {
 		$addonid = $plugin['identifier'].'.plugin';
 		$updateinfo = $newver = $sysver = '';
-		if(is_array($checkresult) && isset($checkresult[$addonid])) {
-			list(, $newver, $sysver) = explode(':', $checkresult[$addonid]);
-		}
-		if(!empty($sysver) && $sysver > $plugin['version']) {
-			$updateinfo = '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$addonid.'&from=newver" title="'.$lang['plugins_online_update'].'" target="_blank"><font color="red">'.$lang['plugins_find_newversion'].'<span class="w1000hide w1300hide"> '.$sysver.'</span></font></a>';
-		} elseif(!empty($newver)) {
-			$updateinfo = '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$addonid.'&from=newver" title="'.$lang['plugins_online_update'].'" target="_blank"><font color="red">'.$lang['plugins_find_newversion'].'<span class="w1000hide w1300hide"> '.$newver.'</span></font></a>';
-		}
 		$hookexists = FALSE;
 		$plugin['modules'] = dunserialize($plugin['modules']);
 		$submenuitem = [];
@@ -151,15 +107,12 @@ if(!submitcheck('submit')) {
 	showsubmenu('nav_plugins', [
 		['plugins_list', 'plugins', 1],
 		['plugins_hooklist', 'plugins&operation=hooklist', 0],
-		['plugins_validator'.($updatecount ? '_new' : ''), 'plugins&operation=upgradecheck', 0],
-		['cloudaddons_plugin_link', 'cloudaddons&frame=no&operation=plugins&from=more', 0, 1],
-		['cloudaddons_witframe_link', 'cloudaddons&frame=no&operation=witframe&from=more', 0, 1],
-	], '<a href="https://www.dismall.com/?from=plugins_question" target="_blank" class="rlink">'.$lang['plugins_question'].'</a>', ['updatecount' => $updatecount]);
+	]);
 	showformheader('plugins', 'class="pluginlist"');
 	showboxheader('', 'psetting', '', 1);
 
 	ksort($pluginlist);
-	$pluginlist = (array)$pluginlist['hightlight'] + (array)$pluginlist['witframe'] + (array)$pluginlist['open'] + (array)$pluginlist['close'];
+	$pluginlist = (array)($pluginlist['hightlight'] ?? []) + (array)($pluginlist['open'] ?? []) + (array)($pluginlist['close'] ?? []);
 	echo implode('', $pluginlist);
 	showboxfooter(1);
 
@@ -227,16 +180,10 @@ if(!submitcheck('submit')) {
 
 	showtableheader();
 	if($outputsubmit) {
-		showsubmit('submit', 'submit', '', '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&operation=plugins&from=more" target="_blank">'.cplang('cloudaddons_plugin_link').'</a>');
-	} else {
-		showsubmit('', '', '', '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&operation=plugins&from=more" target="_blank">'.cplang('cloudaddons_plugin_link').'</a>');
+		showsubmit('submit', 'submit');
 	}
 	showtablefooter();
 	showformfooter();
-
-	if($update_recommendaddon) {
-		echo '<script type="text/javascript" src="'.ADMINSCRIPT.'?action=misc&operation=recommendupdate"></script>';
-	}
 
 } else {
 

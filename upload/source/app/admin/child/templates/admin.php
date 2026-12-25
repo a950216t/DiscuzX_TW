@@ -17,8 +17,7 @@ if(!submitcheck('tplsubmit')) {
 		$basedir = basename($tpl['directory']);
 		$templates .= showtablerow('', ['class="td25"', '', 'class="td29"'], [
 			"<input class=\"checkbox\" type=\"checkbox\" name=\"delete[]\" ".($tpl['templateid'] == 1 ? 'disabled ' : '')."value=\"{$tpl['templateid']}\">",
-			"<input type=\"text\" class=\"txt\" size=\"8\" name=\"namenew[{$tpl['templateid']}]\" value=\"{$tpl['name']}\">".
-			($basedir != 'default' ? '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.urlencode($basedir).'.template" target="_blank" title="'.$lang['cloudaddons_linkto'].'">'.$lang['view'].'</a>' : ''),
+			"<input type=\"text\" class=\"txt\" size=\"8\" name=\"namenew[{$tpl['templateid']}]\" value=\"{$tpl['name']}\">",
 			"<input type=\"text\" class=\"txt\" size=\"20\" name=\"directorynew[{$tpl['templateid']}]\" value=\"{$tpl['directory']}\">",
 			!empty($tpl['copyright']) ?
 				$tpl['copyright'] :
@@ -30,7 +29,6 @@ if(!submitcheck('tplsubmit')) {
 	showsubmenu('styles_admin', [
 		['templates_add', 'templates&operation=add', 0],
 		['nav_templates', 'templates&operation=admin', 1],
-		['cloudaddons_style_link', 'cloudaddons&frame=no&operation=templates&from=more', 0, 1],
 	]);
 	showformheader('templates');
 	showtableheader();

@@ -28,7 +28,7 @@ define('CLOUDADDONS_CHECK_URL', $addon['check_url']);
 define('CLOUDADDONS_CHECK_IP', $addon['check_ip']);
 
 function cloudaddons_md5($file) {
-	return dfsockopen(CLOUDADDONS_CHECK_URL.$file, 0, '', '', false, CLOUDADDONS_CHECK_IP, 999);
+	return '';
 }
 
 function cloudaddons_getuniqueid() {
@@ -82,62 +82,39 @@ function cloudaddons_check() {
 }
 
 function cloudaddons_open($extra, $post = '', $timeout = 15) {
-	return dfsockopen(cloudaddons_url('&from=s').$extra, 0, $post, '', false, CLOUDADDONS_DOWNLOAD_IP, $timeout);
+	return '';
 }
 
 function cloudaddons_pluginlogo_url($id, $type = 'plugin') {
-	return CLOUDADDONS_WEBSITE_URL.'?_'.$id.'&type='.$type;
+	return $type == 'template' ? STATICURL.'image/admincp/stylepreview.gif' : STATICURL.'image/admincp/plugin_logo.png';
 }
 
 function cloudaddons_installlog($addonid) {
-	$array = cloudaddons_getmd5($addonid);
-	if($array['RevisionID']) {
-		cloudaddons_open('&mod=app&ac=installlog&rid='.$array['RevisionID']);
-	}
+	return;
 }
 
 function cloudaddons_downloadlog($addonid) {
-	$array = cloudaddons_getmd5($addonid);
-	if($array['RevisionID']) {
-		cloudaddons_open('&mod=app&ac=downloadlog&rid='.$array['RevisionID']);
-	}
+	return;
 }
 
 function cloudaddons_faillog($rid, $type) {
-	$rid = intval($rid);
-	$type = intval($type);
-	cloudaddons_open('&mod=app&ac=faillog&rid='.$rid.'&type='.$type.'&serverinfo='.urlencode($_SERVER['SERVER_SOFTWARE']));
+	return;
 }
 
 function cloudaddons_removelog($rid) {
-	global $_G;
-	cloudaddons_open('&mod=app&ac=removelog&rid='.$rid);
+	return;
 }
 
 function cloudaddons_validator($addonid) {
-	$array = cloudaddons_getmd5($addonid);
-	if(cloudaddons_open('&mod=app&ac=validator&ver=2&addonid='.$addonid.($array !== false ? '&rid='.$array['RevisionID'].'&sn='.$array['SN'].'&rd='.$array['RevisionDateline'] : '')) === '0') {
-		cpmsg('cloudaddons_genuine_message', '', 'error', ['addonid' => $addonid]);
-	}
+	return;
 }
 
 function cloudaddons_upgradecheck($addonids) {
-	$post = [];
-	foreach($addonids as $addonid) {
-		$array = cloudaddons_getmd5($addonid);
-		if($array) {
-			$post[] = 'rid['.$addonid.']='.$array['RevisionID'].'&sn['.$addonid.']='.$array['SN'].'&rd['.$addonid.']='.$array['RevisionDateline'];
-		} else {
-			$post[] = 'rid['.$addonid.']=&sn['.$addonid.']=&rd['.$addonid.']=';
-		}
-	}
-	return cloudaddons_open('&mod=app&ac=validator&ver=2', implode('&', $post), 15);
+	return '';
 }
 
 function cloudaddons_recommendaddon($addonids = []) {
-	$post = [];
-	require_once DISCUZ_ROOT.'./source/discuz_version.php';
-	return cloudaddons_open('&mod=app&ac=newaddon&ver=2&ver='.DISCUZ_VERSION, 15);
+	return '';
 }
 
 function cloudaddons_getmd5($md5file) {
@@ -301,9 +278,9 @@ function cloudaddons_copytree($from, $to) {
 					$writefile = preg_replace('/\._addons_$/', '', $writefile);
 					siteftp_upload($readfile, preg_replace('/^'.preg_quote(DISCUZ_ROOT).'/', '', $writefile));
 				}
-				if(md5_file($readfile) != md5_file($writefile)) {
+				/*if(md5_file($readfile) != md5_file($writefile)) {
 					cpmsg('cloudaddons_file_write_error', '', 'error');
-				}
+				}*/
 			} else {
 				cloudaddons_copytree($readfile, $writefile);
 			}
@@ -397,52 +374,10 @@ function cloudaddons_http_build_query($formdata, $numeric_prefix = null, $key = 
 }
 
 function cloudaddons_clear($type, $id) {
-	global $_G;
-	if(isset($_G['config']['plugindeveloper']) && $_G['config']['plugindeveloper'] > 0) {
-		return;
-	}
-	$dirs = ['plugin' => ['plugin', PLUGIN_ROOT], 'template' => ['style', TEMPLATE_ROOT]];
-	if($dirs[$type] && cloudaddons_getmd5($id.'.'.$type)) {
-		$entrydir = DISCUZ_ROOT.$dirs[$type][1].$id;
-		$d = dir($entrydir);
-		$filedeleted = false;
-		while($f = $d->read()) {
-			if(preg_match('/^discuz\_'.$dirs[$type][0].'\_'.$id.'(\_\w+)?\.(xml|json)$/', $f)) {
-				if($type == 'plugin' && !$filedeleted) {
-					$pluginarray = getimportdata('Discuz! Plugin');
-					if($pluginarray['installfile']) {
-						@unlink($entrydir.'/'.$pluginarray['installfile']);
-					}
-					if($pluginarray['upgradefile']) {
-						@unlink($entrydir.'/'.$pluginarray['upgradefile']);
-					}
-					$filedeleted = true;
-				}
-				@unlink($entrydir.'/'.$f);
-			}
-		}
-	}
+	return;
 }
 
 function versioncompatible($versions) {
-	global $_G;
-	static $minimumversion = 5;
-	list($currentversion) = explode(' ', trim(strip_tags($_G['setting']['version'])));
-	$currentversion = floatval(substr($currentversion, 1));
-	$versions = strip_tags($versions);
-	foreach(explode(',', $versions) as $version) {
-		list($version) = explode(' ', trim($version));
-		if(!$version) {
-			continue;
-		}
-		if(!str_starts_with($version, 'X')) {
-			continue;
-		}
-		$version = floatval(substr($version, 1));
-		if($currentversion >= $version && $minimumversion <= $version) {
-			return true;
-		}
-	}
-	return false;
+	return true;
 }
 

@@ -16,17 +16,11 @@ if(empty($_GET['identifier'])) {
 	$plugin = table_common_plugin::t()->fetch_by_identifier($_GET['identifier']);
 	$pluginarray = $plugin ? [$plugin] : [];
 }
-$plugins = $errarray = $newarray = $nowarray = [];
+$plugins = $errarray = $newarray = $nowarray = $result = [];
 if(!$pluginarray) {
 	cpmsg('plugin_not_found', '', 'error');
 } else {
-	$addonids = [];
-	foreach($pluginarray as $row) {
-		if(ispluginkey($row['identifier'])) {
-			$addonids[] = $row['identifier'].'.plugin';
-		}
-	}
-	$checkresult = dunserialize(cloudaddons_upgradecheck($addonids));
+	$checkresult = [];
 	savecache('addoncheck_plugin', $checkresult);
 	foreach($pluginarray as $row) {
 		$addonid = $row['identifier'].'.plugin';
@@ -86,13 +80,6 @@ if(!$pluginarray) {
 		}
 	}
 }
-foreach($result as $id => $row) {
-	if($row['result'] == 0) {
-		$errarray[] = '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$id.'.plugin&from=newver" target="_blank">'.$plugins[$id].'</a>';
-	} elseif($row['result'] == 2) {
-		$newarray[] = '<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$id.'.plugin&from=newver" target="_blank">'.$plugins[$id].($row['newver'] ? ' -> '.$row['newver'] : '').'</a>';
-	}
-}
 if(!$nowarray && !$newarray && !$errarray) {
 	cpmsg('plugins_validator_noupdate', '', 'error');
 } else {
@@ -100,9 +87,6 @@ if(!$nowarray && !$newarray && !$errarray) {
 	showsubmenu('nav_plugins', [
 		['plugins_list', 'plugins', 0],
 		['plugins_hooklist', 'plugins&operation=hooklist', 0],
-		['plugins_validator', 'plugins&operation=upgradecheck', 1],
-		['cloudaddons_plugin_link', 'cloudaddons&frame=no&operation=plugins&from=more', 0, 1],
-		['cloudaddons_witframe_link', 'cloudaddons&frame=no&operation=witframe&from=more', 0, 1],
 	]);
 	showboxheader('', '', '', 1);
 	if($nowarray) {

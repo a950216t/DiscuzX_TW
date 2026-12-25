@@ -8,13 +8,11 @@
 		<font color="red">New!</font>
 	<!--{/if}-->
 	<span class="smallfont light">
-		(<a href="{ADMINSCRIPT}?action=cloudaddons&frame=no&id={$entry}.plugin" style="color: #555;" target="_blank" title="{$lang['cloudaddons_linkto']}">$entry</a>)
+		($entry)
 	</span>
 </h3>
 <p>
-	<span class="light"><!--{if $entrycopyright}-->{$lang['author']}: {$entrycopyright} | <!--{/if}-->
-	<a href="{ADMINSCRIPT}?action=cloudaddons&frame=no&id={$entry}.plugin&from=comment" target="_blank" title="{$lang['cloudaddons_linkto']}">{$lang['plugins_visit']}</a>
-	</span>
+	<span class="light"><!--{if $entrycopyright}-->{$lang['author']}: {$entrycopyright}<!--{/if}--></span>
 </p>
 <!--{/block}-->
 <!--{block col3}-->

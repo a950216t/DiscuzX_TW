@@ -61,25 +61,11 @@ if($operation == 'enable') {
 			}
 		}
 	}
-	$addonid = $dir.'.plugin';
-	$array = cloudaddons_getmd5($addonid);
-	$array = [];
-	if(preg_match('/^[a-z0-9_\.]+$/i', $addonid) && file_exists(DISCUZ_DATA.'./addonmd5/'.$addonid.'.xml')) {
-		require_once libfile('class/xml');
-		$xml = implode('', @file(DISCUZ_DATA.'./addonmd5/'.$addonid.'.xml'));
-		$array = xml2array($xml);
-	} else {
-		$array = false;
-	}
-	if(dfsockopen(cloudaddons_url('&from=s').'&mod=app&ac=vali'.'dator&ver=2&addonid='.$addonid.($array !== false ? '&rid='.$array['RevisionID'].'&sn='.$array['SN'].'&rd='.$array['RevisionDateline'] : ''), 0, '', '', false, CLOUDADDONS_DOWNLOAD_IP, 15) === '0') {
-		$available = 0;
-	}
 	if($exists) {
 		$plugins = [];
 		foreach(table_common_plugin::t()->fetch_all_by_identifier(array_keys($exists)) as $plugin) {
 			$plugins[] = '<b>'.$plugin['name'].'</b>:'.
 				'&nbsp;<a href="javascript:;" onclick="display(\'conflict_'.$plugin['identifier'].'\')">'.cplang('plugins_conflict_view').'</a>'.
-				'&nbsp;<a href="'.cloudaddons_pluginlogo_url($plugin['identifier']).'" target="_blank">'.cplang('plugins_conflict_info').'</a>'.
 				'<span id="conflict_'.$plugin['identifier'].'" style="display:none"><br />'.implode(',', $exists[$plugin['identifier']]).'</span>';
 		}
 		$conflictplugins = '<div align="left" style="margin: auto 100px; border: 1px solid #DEEEFA;padding: 4px;line-height: 25px;">'.implode('<br />', $plugins).'</div>';

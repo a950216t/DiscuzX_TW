@@ -21,17 +21,9 @@ foreach($pluginarray as $row) {
 		$vers[$row['identifier'].'.plugin'] = $row['version'];
 	}
 }
-$checkresult = dunserialize(cloudaddons_upgradecheck($addonids));
+$checkresult = [];
 savecache('addoncheck_plugin', $checkresult);
 $newversion = 0;
-if(is_array($checkresult)) {
-	foreach($checkresult as $addonid => $value) {
-		list(, $newver, $sysver) = explode(':', $value);
-		if($sysver && $sysver > $vers[$addonid] || $newver) {
-			$newversion++;
-		}
-	}
-}
 include template('common/header_ajax');
 if($newversion) {
 	$lang = lang('forum/misc');

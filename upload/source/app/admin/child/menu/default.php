@@ -214,10 +214,6 @@ class menu_default {
 			['menu_upgrade', 'founder_upgrade', 0, 'isfounder'],
 		];
 
-		$menu['cloudaddons'] = [
-			['menu_addons', 'cloudaddons&frame=no', '_blank', 'isfounder'],
-		];
-
 		$return = [
 			'system' => [
 				'name' => cplang('home_welcome', ['bbname' => getglobal('setting/bbname')]),

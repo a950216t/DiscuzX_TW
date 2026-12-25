@@ -17,9 +17,7 @@ if(!submitcheck('importsubmit') && empty($_GET['dir'])) {
 	showsubmenu('styles_admin', [
 		['styles_list', 'styles', 0],
 		['styles_import', 'styles&operation=import', 1],
-		$isfounder ? ['plugins_validator'.($updatecount ? '_new' : ''), 'styles&operation=upgradecheck', 0] : [],
-		$isfounder ? ['cloudaddons_style_link', 'cloudaddons&frame=no&operation=templates&from=more', 0, 1] : [],
-	], '<a href="https://www.dismall.com/?from=templates_question" target="_blank" class="rlink">'.$lang['templates_question'].'</a>');
+	]);
 	showformheader('styles&operation=import', 'enctype');
 	showtableheader('');
 	showimportdata();
@@ -29,9 +27,8 @@ if(!submitcheck('importsubmit') && empty($_GET['dir'])) {
 	showformfooter();
 
 } else {
-	if(!is_dir(DISCUZ_TEMPLATE($_GET['dir']))) {
-		echo '<script type="text/javascript">top.location.href=\''.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$_GET['dir'].'.template&from=recommendaddon\';</script>';
-		exit;
+	if(!empty($_GET['dir']) && !is_dir(DISCUZ_TEMPLATE($_GET['dir']))) {
+		cpmsg('style_not_found', 'action=styles', 'error');
 	}
 	require_once libfile('function/importdata');
 	$restore = !empty($_GET['restore']) ? $_GET['restore'] : 0;

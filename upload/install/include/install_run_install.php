@@ -369,9 +369,8 @@ if($method == 'show_license') {
 		echo '<a href="'.$default_appurl.'" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-7h6v7"/></svg>'.$lang['finish_btn_direct'].'</a>';
 		echo '</p>';
 
-		echo '<p class="btng btng_two">';
+		echo '<p class="btng">';
 		echo '<a href="'.$default_appurl.'/admin.php" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>'.$lang['finish_btn_admin'].'</a>';
-		echo '<a href="'.$default_appurl.'/admin.php?action=cloudaddons&frame=no&from=newinstall" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M16.5 13v7M13 16.5h7"/></svg>'.$lang['finish_btn_cloudaddon'].'</a>';
 		echo '</p></div>';
 		show_footer();
 	}

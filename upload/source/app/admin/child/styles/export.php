@@ -16,16 +16,6 @@ if(!$stylearray) {
 	cpmsg('styles_export_invalid', '', 'error');
 }
 
-$addonid = '';
-if(preg_match('/^.?\/template\/([a-z]+[a-z0-9_]*)$/', $stylearray['directory'], $a) && $a[1] != 'default') {
-	$addonid = $a[1].'.template';
-}
-
-if(($isplugindeveloper && $isfounder) || !$addonid || !cloudaddons_getmd5($addonid)) {
-	if(ispluginkey(basename($stylearray['directory']))) {
-		cpheader();
-		cloudaddons_validator(basename($stylearray['directory']).'.template');
-	}
 	foreach(table_common_stylevar::t()->fetch_all_by_styleid($id) as $style) {
 		$stylearray['style'][$style['variable']] = $style['substitute'];
 	}
@@ -38,7 +28,3 @@ if(($isplugindeveloper && $isfounder) || !$addonid || !cloudaddons_getmd5($addon
 
 	$stylearray['version'] = strip_tags($_G['setting']['version']);
 	exportdata('Discuz! Style', basename($stylearray['directory']), $stylearray);
-} else {
-	cpheader();
-	cpmsg('styles_export_invalid', '', 'error');
-}

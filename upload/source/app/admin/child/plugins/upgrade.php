@@ -15,7 +15,6 @@ $modules = dunserialize($plugin['modules']);
 $dir = substr($plugin['directory'], 0, -1);
 
 if(!$_GET['confirmed']) {
-	cloudaddons_validator($dir.'.plugin');
 	$file = getimportfilename(DISCUZ_PLUGIN($dir).'/discuz_plugin_'.$dir.($modules['extra']['installtype'] ? '_'.$modules['extra']['installtype'] : ''));
 	$upgrade = false;
 	if($file) {
@@ -65,27 +64,9 @@ if(!$_GET['confirmed']) {
 
 	} else {
 
-		$addonid = $plugin['identifier'].'.plugin';
-		$checkresult = dunserialize(cloudaddons_upgradecheck([$addonid]));
-
-		if(is_array($checkresult) && isset($checkresult[$addonid])) {
-			list($return, $newver, $sysver) = explode(':', $checkresult[$addonid]);
-		} else {
-			$newver = $sysver = '';
-		}
-
-		cloudaddons_installlog($pluginarray['plugin']['identifier'].'.plugin');
 		dsetcookie('addoncheck_plugin', '', -1);
 
-		cloudaddons_clear('plugin', $dir);
-
-		if(!empty($sysver) && $sysver > $plugin['version']) {
-			cpmsg('plugins_config_upgrade_new', '', 'succeed', ['newver' => $sysver, 'addonid' => $addonid]);
-		} elseif(!empty($newver)) {
-			cpmsg('plugins_config_upgrade_new', '', 'succeed', ['newver' => $newver, 'addonid' => $addonid]);
-		} else {
-			cpmsg('plugins_config_upgrade_missed', 'action=plugins', 'succeed');
-		}
+		cpmsg('plugins_config_upgrade_missed', 'action=plugins', 'succeed');
 
 	}
 
@@ -96,8 +77,6 @@ if(!$_GET['confirmed']) {
 	if(!$importfile) {
 		cpmsg('plugin_file_error', '', 'error');
 	}
-
-	cloudaddons_validator($dir.'.plugin');
 
 	$importtxt = @implode('', file($importfile));
 	$pluginarray = getimportdata('Discuz! Plugin');

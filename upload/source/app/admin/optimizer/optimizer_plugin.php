@@ -30,15 +30,9 @@ class optimizer_plugin {
 				$addonids[] = $row['identifier'].'.plugin';
 			}
 		}
-		$checkresult = dunserialize(cloudaddons_upgradecheck($addonids));
+		$checkresult = [];
 		savecache('addoncheck_plugin', $checkresult);
 		$newversion = 0;
-		foreach($checkresult as $value) {
-			list(, $newver) = explode(':', $value);
-			if($newver) {
-				$newversion++;
-			}
-		}
 
 		if($newversion) {
 			$return = ['status' => 1, 'type' => 'header', 'lang' => lang('optimizer', 'optimizer_plugin_new_plugin', ['newversion' => $newversion])];

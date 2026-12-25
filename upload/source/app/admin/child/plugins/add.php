@@ -17,8 +17,8 @@ if(!$isplugindeveloper) {
 if(!submitcheck('addsubmit')) {
 	shownav('plugin');
 	showsubmenu('nav_plugins', [
+		['plugins_list', 'plugins', 0],
 		['plugins_add', 'plugins&operation=add', 1],
-		['cloudaddons_plugin_link', 'cloudaddons&frame=no&operation=plugins&from=more', 0, 1],
 	]);
 	showtips('plugins_add_tips');
 

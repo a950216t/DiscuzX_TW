@@ -15,11 +15,9 @@ if(submitcheck('importsubmit') || isset($_GET['dir'])) {
 		cpmsg('undefined_action');
 	}
 	if(!is_dir(DISCUZ_PLUGIN($_GET['dir']))) {
-		echo '<script type="text/javascript">top.location.href=\''.ADMINSCRIPT.'?action=cloudaddons&frame=no&id='.$_GET['dir'].'.plugin&from=recommendaddon\';</script>';
-		exit;
+		cpmsg('plugin_file_error', 'action=plugins', 'error');
 	}
 	if(!isset($_GET['installtype'])) {
-		cloudaddons_validator($_GET['dir'].'.plugin');
 		$pdir = DISCUZ_PLUGIN($_GET['dir']);
 		$d = dir($pdir);
 		$xmls = '';
@@ -72,10 +70,6 @@ if(submitcheck('importsubmit') || isset($_GET['dir'])) {
 			exit;
 		}
 		$addonid = $dir.'.plugin';
-		$array = cloudaddons_getmd5($addonid);
-		if(cloudaddons_open('&mod=app&ac=validator&ver=2&addonid='.$addonid.($array !== false ? '&rid='.$array['RevisionID'].'&sn='.$array['SN'].'&rd='.$array['RevisionDateline'] : '')) === '0') {
-			cpmsg('c'.'lou'.'dad'.'dons'.'_genu'.'ine_m'.'essa'.'ge', '', 'error', ['addonid' => $addonid]);
-		}
 	}
 
 	if(!ispluginkey($pluginarray['plugin']['identifier'])) {
@@ -100,10 +94,6 @@ if(submitcheck('importsubmit') || isset($_GET['dir'])) {
 			$installlang = load_installlang($dir);
 			@include $filename;
 		}
-	}
-
-	if(!versioncompatible($pluginarray['version'])) {
-		cpmsg('plugins_import_version_invalid', 'action=plugins', 'error', ['cur_version' => $pluginarray['version'], 'set_version' => $_G['setting']['version']]);
 	}
 
 	$pluginid = plugininstall($pluginarray, $installtype);

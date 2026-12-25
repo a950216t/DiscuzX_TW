@@ -3,11 +3,7 @@
 <div class="template_box">
 	<div class="template_top">
 		<h3 class="template_name">
-			<!--{if $addonids[$id]}-->
-				<a href="{ADMINSCRIPT}?action=cloudaddons&frame=no&id={$identifier}.template" target="_blank" title="{$style['copyright']}">$style[tplname]</a>
-			<!--{else}-->
-				$style['tplname']
-			<!--{/if}-->
+			$style['tplname']
 		</h3>
 		<!--{if $style['version']}--><span class="template_version"> $style['version']</span><!--{/if}-->
 		{$updatestring[$addonids[$style['styleid']]]}
@@ -49,9 +45,6 @@
 				<div class="template_menu_top">
 					<div class="template_control">
 						<a href="{ADMINSCRIPT}?action=styles&operation=upgrade&id=$id" class="control_btn" ><img src="./static/image/admincp/svg/upgrade.svg">{$lang['plugins_config_upgrade']}</a>
-						<!--{if $isfounder && $addonids[$id]}-->
-						<a href="{ADMINSCRIPT}?action=cloudaddons&frame=no&id={$identifier}.template&from=comment" target="_blank" class="control_btn"><img src="./static/image/admincp/svg/comment.svg">{$lang['plugins_visit']}</a>
-						<!--{/if}-->
 					</div>
 					<div class="template_control">
 						<a href="{ADMINSCRIPT}?action=styles&operation=edit&id={$id}" class="control_btn" ><img src="./static/image/admincp/svg/edit.svg">{$lang['edit']}</a>
@@ -65,9 +58,7 @@
 						<!--{if $isplugindeveloper && $isfounder}-->
 						<a href="{ADMINSCRIPT}?action=styles&operation=editvar&id=$id" class="control_btn"><img src="./static/image/admincp/svg/design.svg">{$lang['plugins_editlink']}</a>
 						<!--{/if}-->
-						<!--{if ($isplugindeveloper && $isfounder) || !$addonids[$style['styleid']] || !cloudaddons_getmd5($addonids[$style['styleid']])}-->
 						<a href="{ADMINSCRIPT}?action=styles&operation=export&id=$id" class="control_btn"><img src="./static/image/admincp/svg/export.svg">$lang['export']</a>
-						<!--{/if}-->
 					</div>
 				</div>
 			</div>

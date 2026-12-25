@@ -44,15 +44,9 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 		if(!$restoreid) {
 			$dir = str_replace(['/', '\\'], '', $dir);
 			$templatedir = DISCUZ_TEMPLATE('./template/'.$dir);
-			if($validate) {
-				cloudaddons_validator($dir.'.template');
-			}
 		} else {
 			$templatedir = DISCUZ_TEMPLATE($dir);
 			$dir = basename($dir);
-			if($validate) {
-				cloudaddons_validator($dir.'.template');
-			}
 		}
 		$searchdir = dir($templatedir);
 		$stylearrays = [];
@@ -69,9 +63,6 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 	}
 
 	foreach($stylearrays as $stylearray) {
-		if(empty($ignoreversion) && !versioncompatible($stylearray['version'])) {
-			cpmsg('styles_import_version_invalid', 'action=styles', 'error', ['cur_version' => $stylearray['version'], 'set_version' => $_G['setting']['version']]);
-		}
 		$styleidnew = 0;
 		if(!$restoreid) {
 			$renamed = 0;

@@ -57,32 +57,8 @@ if(!submitcheck('stylesubmit')) {
 	}
 
 	uasort($narray, 'filemtimesort');
-	$recommendaddon = dunserialize($_G['setting']['cloudaddons_recommendaddon']);
-	if(empty($recommendaddon['updatetime']) || abs($_G['timestamp'] - $recommendaddon['updatetime']) > 7200 || (isset($_GET['checknew']) && $_G['formhash'] == $_GET['formhash'])) {
-		$update_recommendaddon = true;
-	}
-	if(!empty($recommendaddon['templates']) && is_array($recommendaddon['templates'])) {
-		$count = 0;
-		foreach($recommendaddon['templates'] as $key => $value) {
-			if(!empty($value['identifier']) && !is_dir($dir.'/'.$value['identifier'])) {
-				$narray[$i] = [
-					'styleid' => '',
-					'available' => '',
-					'name' => diconv($value['name'], 'utf-8', CHARSET),
-					'directory' => './template/'.$value['identifier'],
-					'tplname' => diconv($value['tplname'], 'utf-8', CHARSET),
-					'filemtime' => $value['updatetime'],
-					'stylecount' => $value['stylecount'],
-					'down' => 1,
-				];
-				$i--;
-				$count++;
-				if(!empty($recommendaddon['templateshownum']) && $count >= $recommendaddon['templateshownum']) {
-					break;
-				}
-			}
-		}
-	}
+	$recommendaddon = [];
+	$update_recommendaddon = false;
 	$sarray += $narray;
 
 	$stylelist = '';
@@ -112,32 +88,16 @@ if(!submitcheck('stylesubmit')) {
 		$stylelist .= $row;
 	}
 
-	if(empty($_G['cookie']['addoncheck_template'])) {
-		$checkresult = dunserialize(cloudaddons_upgradecheck($addonids));
-		savecache('addoncheck_template', $checkresult);
-		dsetcookie('addoncheck_template', 1, 3600);
-	} else {
-		loadcache('addoncheck_template');
-		$checkresult = $_G['cache']['addoncheck_template'];
-	}
+	$checkresult = [];
 
 	$updatecount = 0;
 	$newvers = '';
-	foreach($checkresult as $addonid => $value) {
-		list($return, $newver) = explode(':', $value);
-		if($newver) {
-			$updatecount++;
-			$newvers .= "if($('update_$addonid')) $('update_$addonid').innerHTML=' <a href=\"".ADMINSCRIPT."?action=cloudaddons&frame=no&id=$addonid&from=newver\" target=\"_blank\"><font color=\"red\">".cplang('styles_find_newversion')." $newver</font></a>';";
-		}
-	}
 
 	shownav('template', 'styles_list');
 	showsubmenu('styles_admin', [
 		['styles_list', 'styles', 1],
 		['styles_import', 'styles&operation=import', 0],
-		$isfounder ? ['plugins_validator'.($updatecount ? '_new' : ''), 'styles&operation=upgradecheck', 0] : [],
-		$isfounder ? ['cloudaddons_style_link', 'cloudaddons&frame=no&operation=templates&from=more', 0, 1] : [],
-	], '<a href="https://www.dismall.com/?from=templates_question" target="_blank" class="rlink">'.$lang['templates_question'].'</a>', ['updatecount' => $updatecount]);
+	]);
 	showtips('styles_home_tips');
 	showformheader('styles');
 	showhiddenfields(['updatecsscache' => 0]);
@@ -145,15 +105,9 @@ if(!submitcheck('stylesubmit')) {
 	echo $stylelist;
 	showboxfooter();
 	showtableheader();
-	showsubmit('stylesubmit', 'submit', 'del', '<input onclick="this.form.updatecsscache.value=1" type="submit" class="btn" name="stylesubmit" value="'.cplang('styles_csscache_update').'">'.($isfounder ? '&nbsp;&nbsp;<a href="'.ADMINSCRIPT.'?action=cloudaddons&frame=no&operation=templates&from=more" target="_blank">'.cplang('cloudaddons_style_link').'</a>' : ''));
+	showsubmit('stylesubmit', 'submit', 'del', '<input onclick="this.form.updatecsscache.value=1" type="submit" class="btn" name="stylesubmit" value="'.cplang('styles_csscache_update').'">');
 	showtablefooter();
 	showformfooter();
-	if($newvers) {
-		echo '<script type="text/javascript">'.$newvers.'</script>';
-	}
-	if($update_recommendaddon) {
-		echo '<script type="text/javascript" src="'.ADMINSCRIPT.'?action=misc&operation=recommendupdate"></script>';
-	}
 
 } else {
 
@@ -176,14 +130,6 @@ if(!submitcheck('stylesubmit')) {
 			$defaultnew = $_GET['defaultnew'.$dfid];
 			if(is_numeric($defaultnew) && isset($sarray[$defaultnew])) {
 				if(!in_array($defaultnew, $defaultids)) {
-					if(basename($sarray[$defaultnew]['directory']) != 'default' && ispluginkey(basename($sarray[$defaultnew]['directory']))) {
-						cpheader();
-						$addonid = basename($sarray[$defaultnew]['directory']).'.template';
-						$array = cloudaddons_getmd5($addonid);
-						if(cloudaddons_open('&mod=app&ac=validator&ver=2&addonid='.$addonid.($array !== false ? '&rid='.$array['RevisionID'].'&sn='.$array['SN'].'&rd='.$array['RevisionDateline'] : '')) === '0') {
-							cpmsg('clo'.'uda'.'ddon'.'s_gen'.'uine_'.'mes'.'sage', '', 'error', ['addonid' => $addonid]);
-						}
-					}
 					$defaultids[] = $defaultnew;
 				}
 				table_common_setting::t()->update_setting('styleid'.$dfid, $defaultnew);

@@ -18,7 +18,6 @@ $dir = $style['directory'];
 
 require_once libfile('function/cloudaddons');
 $templatedir = DISCUZ_TEMPLATE($style['directory']);
-cloudaddons_validator(basename($dir).'.template');
 $searchdir = dir($templatedir);
 $stylearrays = $oldstylevars = $oldstylevarextras = [];
 while($searchentry = $searchdir->read()) {
